@@ -1,30 +1,55 @@
 {
   "expo": {
-    "name": "neurotrack",
+    "name": "NeuroTrack",
     "slug": "neurotrack",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#F0F6FF"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.neurotrack.app"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#F0F6FF"
       },
-      "predictiveBackGestureEnabled": false
+      "package": "com.neurotrack.app"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow NeuroTrack to access your photos for handwriting analysis.",
+          "cameraPermission": "Allow NeuroTrack to use your camera."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow NeuroTrack to access your microphone for the reading test."
+        }
+      ]
+    ],
+    "scheme": "neurotrack",
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {}
     }
   }
 }
