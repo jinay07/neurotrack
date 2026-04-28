@@ -1,19 +1,39 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, Dimensions, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Colors } from '../../constants/colors';
-import { useAppStore } from '../../store/useAppStore';
-import { TestResult } from '../../types';
+import { useAppStore } from '../store/useAppStore';
+import { ExerciseLog, TestResult } from '../types';
 import { StatusBar } from 'expo-status-bar';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Ionicons } from '@expo/vector-icons';
-
-const screenWidth = Dimensions.get('window').width;
+import { usePathname, useRouter } from 'expo-router';
 
 export default function ProgressScreen() {
-  const { recentTests, exerciseLogs, user } = useAppStore();
+  const { recentTests, exerciseLogs, profile, selectedInsightsDate } = useAppStore();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
+  const pathname = usePathname();
   const [selectedDisorder, setSelectedDisorder] = useState<string>('all');
+  const [selectedHistoryType, setSelectedHistoryType] = useState<'tests' | 'exercises'>('tests');
+  const isStandaloneProgressPage = pathname === '/progress-details';
+  const activeInsightsDate = selectedInsightsDate ?? new Date();
+  const navTitle = pathname === '/streaks' ? 'My Streaks' : 'My Progress';
+
+  const getTotalDays = () => {
+    if (!profile?.createdAt) return 1;
+    const created = new Date(profile.createdAt);
+    const createdDay = new Date(created.getFullYear(), created.getMonth(), created.getDate());
+    const today = new Date();
+    const todayDay = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const diffTime = todayDay.getTime() - createdDay.getTime();
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    return Math.max(1, diffDays + 1);
+  };
+
+  const getDayProgress = (count: number, totalDays: number) => {
+    if (totalDays === 0) return 0;
+    return Math.round((count / totalDays) * 100);
+  };
 
   const filteredTests = selectedDisorder === 'all'
     ? recentTests
@@ -21,7 +41,7 @@ export default function ProgressScreen() {
 
   const filteredExercises = selectedDisorder === 'all'
     ? exerciseLogs
-    : exerciseLogs.filter(e => e.disorder === selectedDisorder);
+    : exerciseLogs.filter((e: ExerciseLog) => e.disorder === selectedDisorder);
 
 
   const categories = [
@@ -56,7 +76,7 @@ export default function ProgressScreen() {
   };
 
   const calculateProgress = (disorder: string) => {
-    const eCount = exerciseLogs.filter(e => e.disorder === disorder).length;
+    const eCount = exerciseLogs.filter((e: ExerciseLog) => e.disorder === disorder).length;
     return {
       exercises: Math.min(100, eCount * 25),
       total: Math.min(100, eCount * 25)
@@ -69,6 +89,23 @@ export default function ProgressScreen() {
     return '#FFD600'; // Yellow
   };
 
+  const getSelectedDateLogs = () => {
+    const selectedDay = activeInsightsDate.toDateString();
+    return exerciseLogs.filter((log: ExerciseLog) => new Date(log.completedAt).toDateString() === selectedDay);
+  };
+
+  const calculateDailyOverallProgress = () => {
+    const selectedDayLogs = getSelectedDateLogs();
+    if (selectedDayLogs.length === 0) return 0;
+    return Math.min(100, selectedDayLogs.length * 10);
+  };
+
+  const getDailyCategoryProgress = (disorder: 'adhd' | 'dyslexia' | 'dysgraphia' | 'asd') => {
+    const selectedDayLogs = getSelectedDateLogs();
+    const count = selectedDayLogs.filter((log: ExerciseLog) => log.disorder === disorder).length;
+    return Math.min(100, count * 25);
+  };
+
   return (
     <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
       <StatusBar style="dark" />
@@ -76,8 +113,14 @@ export default function ProgressScreen() {
       {/* Nav header — matches dyslexia pattern */}
       <View style={{ paddingTop: insets.top, backgroundColor: '#FFFFFF' }}>
         <View style={styles.navBar}>
-          <View style={styles.navSpacer} />
-          <Text style={styles.navTitle}>My Progress</Text>
+          {isStandaloneProgressPage ? (
+            <TouchableOpacity onPress={() => router.back()} style={styles.navBackBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+              <Ionicons name="chevron-back" size={26} color="#111" />
+            </TouchableOpacity>
+          ) : (
+            <View style={styles.navSpacer} />
+          )}
+          <Text style={styles.navTitle}>{navTitle}</Text>
           <View style={styles.navSpacer} />
         </View>
       </View>
@@ -116,76 +159,104 @@ export default function ProgressScreen() {
           })}
         </View>
 
-        {/* Global Progress Breakdown (Only visible on 'All History') */}
-        {selectedDisorder === 'all' && (
-          <View style={{ marginBottom: 24 }}>
-            <View style={styles.cardShadow}>
-              <View style={[styles.cardInner, { padding: 20 }]}>
-                <Text style={[styles.historyHeading, { marginTop: 0, marginBottom: 12 }]}>Universal Progress</Text>
-                
-                <Text style={styles.subHeading}>Daily Exercises</Text>
-                <View style={styles.progressGrid}>
-                  <View style={styles.progressCol}>
-                    <Text style={styles.progressLabel}>Reading Ex: {Math.min(100, exerciseLogs.filter(e => e.disorder === 'dyslexia').length * 25)}%</Text>
-                    <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${Math.min(100, exerciseLogs.filter(e => e.disorder === 'dyslexia').length * 25)}%`, backgroundColor: getProgressColor(Math.min(100, exerciseLogs.filter(e => e.disorder === 'dyslexia').length * 25)) }]} /></View>
-                  </View>
-                  <View style={styles.progressCol}>
-                    <Text style={styles.progressLabel}>Handwriting Ex: {Math.min(100, exerciseLogs.filter(e => e.disorder === 'dysgraphia').length * 25)}%</Text>
-                    <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${Math.min(100, exerciseLogs.filter(e => e.disorder === 'dysgraphia').length * 25)}%`, backgroundColor: getProgressColor(Math.min(100, exerciseLogs.filter(e => e.disorder === 'dysgraphia').length * 25)) }]} /></View>
-                  </View>
-                  <View style={styles.progressCol}>
-                    <Text style={styles.progressLabel}>Social Ex: {Math.min(100, exerciseLogs.filter(e => e.disorder === 'asd').length * 25)}%</Text>
-                    <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${Math.min(100, exerciseLogs.filter(e => e.disorder === 'asd').length * 25)}%`, backgroundColor: getProgressColor(Math.min(100, exerciseLogs.filter(e => e.disorder === 'asd').length * 25)) }]} /></View>
-                  </View>
-                  <View style={styles.progressCol}>
-                    <Text style={styles.progressLabel}>Focus Ex: {Math.min(100, exerciseLogs.filter(e => e.disorder === 'adhd').length * 25)}%</Text>
-                    <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${Math.min(100, exerciseLogs.filter(e => e.disorder === 'adhd').length * 25)}%`, backgroundColor: getProgressColor(Math.min(100, exerciseLogs.filter(e => e.disorder === 'adhd').length * 25)) }]} /></View>
-                  </View>
+        <View style={{ marginBottom: 24 }}>
+          <View style={styles.cardShadow}>
+            <View style={[styles.cardInner, { padding: 20 }]}>
+              <Text style={[styles.historyHeading, { marginTop: 0, marginBottom: 12 }]}>
+                Daily Progress for {activeInsightsDate.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
+              </Text>
+
+              <View style={{ marginBottom: 16 }}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
+                  <Text style={styles.progressLabel}>Overall Daily Progress</Text>
+                  <Text style={[styles.progressLabel, { color: getProgressColor(calculateDailyOverallProgress()), fontWeight: '700' }]}>
+                    {calculateDailyOverallProgress()}%
+                  </Text>
+                </View>
+                <View style={styles.progressBarBg}>
+                  <View
+                    style={[
+                      styles.progressBarFill,
+                      {
+                        width: `${calculateDailyOverallProgress()}%`,
+                        backgroundColor: getProgressColor(calculateDailyOverallProgress()),
+                      },
+                    ]}
+                  />
+                </View>
+              </View>
+
+              <View style={styles.progressGrid}>
+                <View style={styles.progressCol}>
+                  <Text style={styles.progressLabel}>Reading: {getDailyCategoryProgress('dyslexia')}%</Text>
+                  <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${getDailyCategoryProgress('dyslexia')}%`, backgroundColor: getProgressColor(getDailyCategoryProgress('dyslexia')) }]} /></View>
+                </View>
+                <View style={styles.progressCol}>
+                  <Text style={styles.progressLabel}>Handwriting: {getDailyCategoryProgress('dysgraphia')}%</Text>
+                  <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${getDailyCategoryProgress('dysgraphia')}%`, backgroundColor: getProgressColor(getDailyCategoryProgress('dysgraphia')) }]} /></View>
+                </View>
+                <View style={styles.progressCol}>
+                  <Text style={styles.progressLabel}>Social: {getDailyCategoryProgress('asd')}%</Text>
+                  <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${getDailyCategoryProgress('asd')}%`, backgroundColor: getProgressColor(getDailyCategoryProgress('asd')) }]} /></View>
+                </View>
+                <View style={styles.progressCol}>
+                  <Text style={styles.progressLabel}>Focus: {getDailyCategoryProgress('adhd')}%</Text>
+                  <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${getDailyCategoryProgress('adhd')}%`, backgroundColor: getProgressColor(getDailyCategoryProgress('adhd')) }]} /></View>
                 </View>
               </View>
             </View>
           </View>
-        )}
+        </View>
 
-        {/* Disorder Progress Summary (Only visible for specific category) */}
-        {selectedDisorder !== 'all' && (
-          <View style={{ marginBottom: 24 }}>
-            <View style={styles.cardShadow}>
-              <View style={[styles.cardInner, { padding: 20 }]}>
-                <Text style={styles.historyHeading}>Category Summary</Text>
-                
-                <View style={{ marginBottom: 16 }}>
-                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 }}>
-                    <Text style={styles.progressLabel}>Skill Mastery</Text>
-                    <Text style={[styles.progressLabel, { color: Colors.primary, fontWeight: '700' }]}>
-                      {calculateProgress(selectedDisorder).total}%
-                    </Text>
-                  </View>
-                  <View style={styles.progressBarBg}>
-                    <View style={[styles.progressBarFill, { 
-                      width: `${calculateProgress(selectedDisorder).total}%`,
-                      backgroundColor: getProgressColor(calculateProgress(selectedDisorder).total)
-                    }]} />
-                  </View>
+        <View style={{ marginBottom: 24 }}>
+          <View style={styles.cardShadow}>
+            <View style={[styles.cardInner, { padding: 20 }]}>
+              <Text style={[styles.historyHeading, { marginTop: 0, marginBottom: 12 }]}>Universal Progress</Text>
+
+              <Text style={styles.subHeading}>Overall Engagement ({getTotalDays()} days tracking)</Text>
+              <View style={styles.progressGrid}>
+                <View style={styles.progressCol}>
+                  <Text style={styles.progressLabel}>Reading: {getDayProgress(exerciseLogs.filter((e: ExerciseLog) => e.disorder === 'dyslexia').length, getTotalDays())}%</Text>
+                  <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${getDayProgress(exerciseLogs.filter((e: ExerciseLog) => e.disorder === 'dyslexia').length, getTotalDays())}%`, backgroundColor: getProgressColor(getDayProgress(exerciseLogs.filter((e: ExerciseLog) => e.disorder === 'dyslexia').length, getTotalDays())) }]} /></View>
                 </View>
-
-                <View style={{ flexDirection: 'row', gap: 20 }}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={[styles.progressLabel, { fontSize: 11 }]}>Total Exercises Completed</Text>
-                    <Text style={{ fontSize: 16, fontWeight: '700', color: '#333' }}>
-                      {exerciseLogs.filter(e => e.disorder === selectedDisorder).length} Done
-                    </Text>
-                  </View>
+                <View style={styles.progressCol}>
+                  <Text style={styles.progressLabel}>Handwriting: {getDayProgress(exerciseLogs.filter((e: ExerciseLog) => e.disorder === 'dysgraphia').length, getTotalDays())}%</Text>
+                  <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${getDayProgress(exerciseLogs.filter((e: ExerciseLog) => e.disorder === 'dysgraphia').length, getTotalDays())}%`, backgroundColor: getProgressColor(getDayProgress(exerciseLogs.filter((e: ExerciseLog) => e.disorder === 'dysgraphia').length, getTotalDays())) }]} /></View>
+                </View>
+                <View style={styles.progressCol}>
+                  <Text style={styles.progressLabel}>Social: {getDayProgress(exerciseLogs.filter((e: ExerciseLog) => e.disorder === 'asd').length, getTotalDays())}%</Text>
+                  <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${getDayProgress(exerciseLogs.filter((e: ExerciseLog) => e.disorder === 'asd').length, getTotalDays())}%`, backgroundColor: getProgressColor(getDayProgress(exerciseLogs.filter((e: ExerciseLog) => e.disorder === 'asd').length, getTotalDays())) }]} /></View>
+                </View>
+                <View style={styles.progressCol}>
+                  <Text style={styles.progressLabel}>Focus: {getDayProgress(exerciseLogs.filter((e: ExerciseLog) => e.disorder === 'adhd').length, getTotalDays())}%</Text>
+                  <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${getDayProgress(exerciseLogs.filter((e: ExerciseLog) => e.disorder === 'adhd').length, getTotalDays())}%`, backgroundColor: getProgressColor(getDayProgress(exerciseLogs.filter((e: ExerciseLog) => e.disorder === 'adhd').length, getTotalDays())) }]} /></View>
                 </View>
               </View>
             </View>
           </View>
-        )}
+        </View>
 
         {/* Timeline of both tests and exercises */}
         <Text style={styles.historyHeading}>Detailed History</Text>
-        
-        {filteredTests.length === 0 && filteredExercises.length === 0 ? (
+
+        <View style={styles.historyToggleWrap}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() => setSelectedHistoryType('tests')}
+            style={[styles.historyToggleButton, selectedHistoryType === 'tests' && styles.historyToggleButtonActive]}
+          >
+            <Text style={[styles.historyToggleButtonText, selectedHistoryType === 'tests' && styles.historyToggleButtonTextActive]}>Tests</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() => setSelectedHistoryType('exercises')}
+            style={[styles.historyToggleButton, selectedHistoryType === 'exercises' && styles.historyToggleButtonActive]}
+          >
+            <Text style={[styles.historyToggleButtonText, selectedHistoryType === 'exercises' && styles.historyToggleButtonTextActive]}>Exercises</Text>
+          </TouchableOpacity>
+        </View>
+
+        {selectedHistoryType === 'tests' && filteredTests.length === 0 ? (
           <View style={styles.cardShadow}>
             <View style={[styles.cardInner, styles.emptyState]}>
               <View style={styles.emptyIconGroup}>
@@ -201,20 +272,34 @@ export default function ProgressScreen() {
               </View>
               <Text style={styles.emptyTitle}>No History Yet</Text>
               <Text style={styles.emptySubtitle}>
-                Complete exercises or take a screening test to start tracking progress here.
+                Take a screening test to start tracking test progress here.
               </Text>
             </View>
           </View>
-        ) : (
-          [...filteredTests.map(t => ({ ...t, type: 'test' as const, dateValue: new Date(t.date).getTime() })),
-           ...filteredExercises.map(e => ({ ...e, type: 'exercise' as const, dateValue: new Date(e.completedAt).getTime() }))]
-          .sort((a, b) => b.dateValue - a.dateValue)
-          .map((item, index) => {
-            const isTest = item.type === 'test';
-            const meta = disorderMeta[item.disorder];
-            
-            if (isTest) {
-              const test = item as typeof filteredTests[0];
+        ) : selectedHistoryType === 'exercises' && filteredExercises.length === 0 ? (
+          <View style={styles.cardShadow}>
+            <View style={[styles.cardInner, styles.emptyState]}>
+              <View style={styles.emptyIconGroup}>
+                <View style={[styles.emptyIcon, { backgroundColor: '#FCE4EC', transform: [{ rotate: '-8deg' }, { translateX: 10 }] }]}>
+                  <MaterialCommunityIcons name="puzzle-outline" size={26} color="#C2185B" />
+                </View>
+                <View style={[styles.emptyIcon, { backgroundColor: '#FFF3E0', transform: [{ scale: 1.1 }] }]}>
+                  <MaterialCommunityIcons name="brain" size={30} color="#EF6C00" />
+                </View>
+                <View style={[styles.emptyIcon, { backgroundColor: '#E3F2FD', transform: [{ rotate: '8deg' }, { translateX: -10 }] }]}>
+                  <MaterialCommunityIcons name="book-open-variant" size={26} color="#1565C0" />
+                </View>
+              </View>
+              <Text style={styles.emptyTitle}>No History Yet</Text>
+              <Text style={styles.emptySubtitle}>
+                Complete exercises to start tracking exercise progress here.
+              </Text>
+            </View>
+          </View>
+        ) : selectedHistoryType === 'tests' ? (
+          filteredTests
+            .map((test: TestResult, index: number) => {
+              const meta = disorderMeta[test.disorder];
               const risk = getRiskColors(test.riskLevel);
               return (
                 <View key={`test-${index}`} style={{ marginBottom: 16 }}>
@@ -251,8 +336,11 @@ export default function ProgressScreen() {
                   </View>
                 </View>
               );
-            } else {
-              const exercise = item as typeof filteredExercises[0];
+            })
+        ) : (
+          filteredExercises
+            .map((exercise: ExerciseLog, index: number) => {
+              const meta = disorderMeta[exercise.disorder];
               return (
                 <View key={`exercise-${index}`} style={{ marginBottom: 16 }}>
                   <View style={styles.cardShadow}>
@@ -273,8 +361,7 @@ export default function ProgressScreen() {
                   </View>
                 </View>
               );
-            }
-          })
+            })
         )}
       </ScrollView>
     </View>
@@ -299,6 +386,12 @@ const styles = StyleSheet.create({
   },
   navSpacer: {
     width: 44,
+  },
+  navBackBtn: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 
   // ── Filter chips ──────────────────────────────────────────────
@@ -326,6 +419,33 @@ const styles = StyleSheet.create({
     color: '#666',
   },
   chipTextActive: {
+    color: '#FFFFFF',
+  },
+  historyToggleWrap: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 16,
+  },
+  historyToggleButton: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+    borderRadius: 12,
+    paddingVertical: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  historyToggleButtonActive: {
+    backgroundColor: '#196450',
+    borderColor: '#196450',
+  },
+  historyToggleButtonText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#666',
+  },
+  historyToggleButtonTextActive: {
     color: '#FFFFFF',
   },
 

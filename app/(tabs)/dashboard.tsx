@@ -1,26 +1,208 @@
-import { useEffect, useState } from 'react';
-import { View, Text, ScrollView, RefreshControl, Image, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import {
+  Animated,
+  Dimensions,
+  Easing,
+  View,
+  Text,
+  ScrollView,
+  RefreshControl,
+  TouchableOpacity,
+  StyleSheet,
+  Modal,
+} from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BlurView } from 'expo-blur';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Colors } from '../../constants/colors';
 import { useAppStore } from '../../store/useAppStore';
 import { getDashboardData } from '../../services/firebase/firestore';
-import { MaterialCommunityIcons, FontAwesome5 } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
+import { Ionicons } from '@expo/vector-icons';
 
-const { width } = Dimensions.get('window');
+const { height: screenHeight } = Dimensions.get('window');
 
 export default function DashboardScreen() {
-  const { user, profile, recentTests, exerciseLogs, setRecentTests, setExerciseLogs, setProfile } = useAppStore();
+  const {
+    user,
+    profile,
+    recentTests,
+    exerciseLogs,
+    signupDate,
+    setSignupDate,
+    selectedInsightsDate,
+    setSelectedInsightsDate,
+    setRecentTests,
+    setExerciseLogs,
+    setProfile,
+  } = useAppStore();
+
   const [refreshing, setRefreshing] = useState(false);
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
+  // ─── Calendar ────────────────────────────────────────────────────────────
+  const todayBase = new Date();
+  todayBase.setHours(0, 0, 0, 0);
+  const signInBase = signupDate
+    ? new Date(signupDate.getFullYear(), signupDate.getMonth(), signupDate.getDate())
+    : profile?.createdAt
+      ? new Date(new Date(profile.createdAt).getFullYear(), new Date(profile.createdAt).getMonth(), new Date(profile.createdAt).getDate())
+      : todayBase;
+  const activeSelectedDate = selectedInsightsDate ?? todayBase;
+
+  const [calendarVisible, setCalendarVisible] = useState(false);
+  const [pendingDate, setPendingDate] = useState<Date>(new Date(activeSelectedDate));
+  const [calMonth, setCalMonth] = useState(activeSelectedDate.getMonth());
+  const [calYear, setCalYear] = useState(activeSelectedDate.getFullYear());
+  const slideAnim = useRef(new Animated.Value(screenHeight * 0.46)).current;
+
+  const MONTH_NAMES = [
+    'January','February','March','April','May','June',
+    'July','August','September','October','November','December',
+  ];
+
+  const formatDisplayDate = (d: Date) => {
+    if (d.toDateString() === todayBase.toDateString()) return 'Today';
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  };
+
+  const handleOpenCalendar = () => {
+    setPendingDate(new Date(activeSelectedDate));
+    setCalMonth(activeSelectedDate.getMonth());
+    setCalYear(activeSelectedDate.getFullYear());
+    setCalendarVisible(true);
+    slideAnim.setValue(screenHeight * 0.46);
+    Animated.spring(slideAnim, {
+      toValue: 0,
+      damping: 24,
+      stiffness: 180,
+      mass: 0.85,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const handleDone = () => {
+    setSelectedInsightsDate(new Date(pendingDate));
+    Animated.timing(slideAnim, {
+      toValue: screenHeight * 0.46,
+      duration: 240,
+      easing: Easing.in(Easing.ease),
+      useNativeDriver: true,
+    }).start(() => {
+      setCalendarVisible(false);
+    });
+  };
+
+  const handleCancel = () => {
+    Animated.timing(slideAnim, {
+      toValue: screenHeight * 0.46,
+      duration: 240,
+      easing: Easing.in(Easing.ease),
+      useNativeDriver: true,
+    }).start(() => {
+      setCalendarVisible(false);
+    });
+  };
+
+  const minMonthDate = new Date(signInBase.getFullYear(), signInBase.getMonth(), 1);
+  const prevMonth = () => {
+    const previous = new Date(calYear, calMonth - 1, 1);
+    if (previous < minMonthDate) return;
+    if (calMonth === 0) {
+      setCalMonth(11);
+      setCalYear(y => y - 1);
+    } else {
+      setCalMonth(m => m - 1);
+    }
+  };
+
+  const isPrevDisabled =
+    calYear < signInBase.getFullYear() ||
+    (calYear === signInBase.getFullYear() && calMonth <= signInBase.getMonth());
+
+  const isNextDisabled =
+    calYear > todayBase.getFullYear() ||
+    (calYear === todayBase.getFullYear() && calMonth >= todayBase.getMonth());
+
+  const nextMonth = () => {
+    if (isNextDisabled) return;
+    if (calMonth === 11) {
+      setCalMonth(0);
+      setCalYear(y => y + 1);
+    } else {
+      setCalMonth(m => m + 1);
+    }
+  };
+
+  const renderDays = () => {
+    const daysInMonth  = new Date(calYear, calMonth + 1, 0).getDate();
+    const firstWeekDay = new Date(calYear, calMonth, 1).getDay();
+    const cells: React.ReactElement[] = [];
+
+    for (let i = 0; i < firstWeekDay; i++) {
+      cells.push(<View key={`empty-${i}`} style={calStyles.dayCell} />);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(calYear, calMonth, day);
+      date.setHours(0, 0, 0, 0);
+
+      const isFuture   = date > todayBase;
+      const isBeforeSignup = date < signInBase;
+      const isDisabled = isFuture || isBeforeSignup;
+      const isSelected = pendingDate.toDateString() === date.toDateString();
+      const isToday    = date.toDateString() === todayBase.toDateString();
+
+      cells.push(
+        <TouchableOpacity
+          key={`day-${day}`}
+          style={calStyles.dayCell}
+          onPress={() => {
+            if (!isDisabled) {
+              setPendingDate(new Date(date));
+            }
+          }}
+          disabled={isDisabled}
+          activeOpacity={0.7}
+        >
+          <View
+            style={[
+              calStyles.dayInner,
+              isSelected && calStyles.daySelected,
+              !isSelected && isToday && calStyles.dayToday,
+            ]}
+          >
+            <Text
+              style={[
+                calStyles.dayText,
+                isSelected  && calStyles.dayTextSelected,
+                isDisabled && calStyles.dayTextDisabled,
+              ]}
+            >
+              {day}
+            </Text>
+          </View>
+        </TouchableOpacity>
+      );
+    }
+
+    return cells;
+  };
+  // ─────────────────────────────────────────────────────────────────────────
+
+  const selectedDate = activeSelectedDate;
+  const todayDateString = selectedDate.toDateString();
+
   const loadData = async () => {
     if (!user) return;
     try {
-      const { profile: p, recentTests: tests, exerciseLogs: logs } = await getDashboardData(user.uid);
+      const {
+        profile: p,
+        recentTests: tests,
+        exerciseLogs: logs,
+      } = await getDashboardData(user.uid);
       if (p) setProfile(p);
       setRecentTests(tests);
       setExerciseLogs(logs);
@@ -33,84 +215,175 @@ export default function DashboardScreen() {
     loadData();
   }, [user]);
 
+  useEffect(() => {
+    if (profile?.createdAt) {
+      const createdAt = new Date(profile.createdAt);
+      const normalizedSignupDate = new Date(
+        createdAt.getFullYear(),
+        createdAt.getMonth(),
+        createdAt.getDate()
+      );
+      setSignupDate(normalizedSignupDate);
+
+      if (!selectedInsightsDate || selectedInsightsDate < normalizedSignupDate || selectedInsightsDate > todayBase) {
+        setSelectedInsightsDate(todayBase);
+      }
+    }
+  }, [profile?.createdAt]);
+
   const onRefresh = async () => {
     setRefreshing(true);
     await loadData();
     setRefreshing(false);
   };
 
-  const getDisplayName = () => {
-    if (!profile) return 'User';
-    if (profile.parentRole === 'parent') return profile.parentName?.split(' ')[0] || 'Parent';
-    if (profile.parentRole === 'teacher') return (profile as any).teacherName?.split(' ')[0] || 'Teacher';
-    if (profile.parentRole === 'other' && profile.otherRoleDesc) {
-      return (profile as any)[`${profile.otherRoleDesc.split(' ')[0].toLowerCase()}Name`]?.split(' ')[0] || 'User';
-    }
-    return (profile as any).otherName?.split(' ')[0] || 'User';
-  };
-
   const categoriesList = [
-    { id: 'dyslexia',   title: 'Reading',    subtitle: 'Reading & Spelling', icon: 'book-open-variant', color: '#E8F5E9', iconColor: '#2E7D32' },
-    { id: 'dysgraphia', title: 'Handwriting', subtitle: 'Writing Analysis',   icon: 'lead-pencil',       color: '#FFF3E0', iconColor: '#EF6C00' },
-    { id: 'asd',        title: 'Social',     subtitle: 'Social Patterns',    icon: 'puzzle-outline',    color: '#E3F2FD', iconColor: '#1565C0' },
-    { id: 'adhd',       title: 'Focus',      subtitle: 'Focus & Attention',  icon: 'lightning-bolt',    color: '#FCE4EC', iconColor: '#C2185B' },
+    { id: 'dyslexia',   title: 'Reading',     subtitle: 'Reading & Spelling', icon: 'book-open-variant', color: '#E8F5E9', iconColor: '#2E7D32' },
+    { id: 'dysgraphia', title: 'Handwriting',  subtitle: 'Writing Analysis',   icon: 'lead-pencil',       color: '#FFF3E0', iconColor: '#EF6C00' },
+    { id: 'asd',        title: 'Social',       subtitle: 'Social Patterns',    icon: 'puzzle-outline',    color: '#E3F2FD', iconColor: '#1565C0' },
+    { id: 'adhd',       title: 'Focus',        subtitle: 'Focus & Attention',  icon: 'lightning-bolt',    color: '#FCE4EC', iconColor: '#C2185B' },
   ];
 
   const calculateOverallProgress = () => {
-    if (exerciseLogs.length === 0) return 0;
-    const exerciseScore = exerciseLogs.length * 10; // 10% per exercise
-    return Math.min(100, exerciseScore);
+    const dayLogs = exerciseLogs.filter(
+      l => new Date(l.completedAt).toDateString() === todayDateString
+    );
+    if (dayLogs.length === 0) return 0;
+    return Math.min(100, dayLogs.length * 10);
   };
 
   const getCatProgress = (cat: 'focus' | 'reading' | 'handwriting' | 'social') => {
-    let eCount = 0;
-    
-    switch(cat) {
-      case 'focus':
-        eCount = exerciseLogs.filter(e => e.disorder === 'adhd').length;
-        break;
-      case 'reading':
-        eCount = exerciseLogs.filter(e => e.disorder === 'dyslexia').length;
-        break;
-      case 'handwriting':
-        eCount = exerciseLogs.filter(e => e.disorder === 'dysgraphia').length;
-        break;
-      case 'social':
-        eCount = exerciseLogs.filter(e => e.disorder === 'asd').length;
-        break;
-    }
-    return Math.min(100, eCount * 25);
+    const dayLogs = exerciseLogs.filter(
+      l => new Date(l.completedAt).toDateString() === todayDateString
+    );
+    const disorderMap = {
+      focus: 'adhd',
+      reading: 'dyslexia',
+      handwriting: 'dysgraphia',
+      social: 'asd',
+    };
+    return Math.min(100, dayLogs.filter(e => e.disorder === disorderMap[cat]).length * 25);
   };
 
-  const getProgressColor = (value: number) => {
-    if (value > 100) return '#C62828'; // Red
-    if (value > 60) return '#2E7D32';  // Green
-    return '#FFD600'; // Yellow
+  const getProgressColor = (v: number) => {
+    if (v > 100) return '#C62828';
+    if (v > 60)  return '#2E7D32';
+    return '#FFD600';
   };
 
   const overallProgress = calculateOverallProgress();
-  const progressColor = getProgressColor(overallProgress);
+  const progressColor   = getProgressColor(overallProgress);
 
   return (
     <View style={styles.container}>
       <StatusBar style="light" />
-      
-      {/* Dark Header Background */}
+
+      {/* ── Calendar Modal — placed at ROOT level, outside ScrollView ── */}
+      <Modal
+        visible={calendarVisible}
+        transparent
+        animationType="none"
+        statusBarTranslucent
+        onRequestClose={handleCancel}
+      >
+        <View style={calStyles.overlay}>
+          <BlurView intensity={3} tint="dark" style={StyleSheet.absoluteFillObject} />
+          {/* Tap outside to dismiss */}
+          <TouchableOpacity
+            style={calStyles.dismissArea}
+            activeOpacity={1}
+            onPress={handleCancel}
+          />
+
+          <Animated.View
+            style={[
+              calStyles.sheet,
+              { transform: [{ translateY: slideAnim }] },
+            ]}
+          >
+            {/* Month navigation */}
+            <View style={calStyles.monthRow}>
+              <TouchableOpacity
+                onPress={prevMonth}
+                disabled={isPrevDisabled}
+                hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
+                style={calStyles.monthArrowButton}
+              >
+                <Ionicons
+                  name="chevron-back"
+                  size={22}
+                  color={isPrevDisabled ? '#CFCFCF' : '#1A1A1A'}
+                />
+              </TouchableOpacity>
+
+              <Text style={calStyles.monthLabel}>{MONTH_NAMES[calMonth]}</Text>
+
+              <TouchableOpacity
+                onPress={nextMonth}
+                disabled={isNextDisabled}
+                hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
+                style={calStyles.monthArrowButton}
+              >
+                <Ionicons
+                  name="chevron-forward"
+                  size={22}
+                  color={isNextDisabled ? '#CFCFCF' : '#1A1A1A'}
+                />
+              </TouchableOpacity>
+            </View>
+
+            {/* Weekday headers */}
+            <View style={calStyles.weekRow}>
+              {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d, i) => (
+                <View key={`wk-${i}`} style={calStyles.dayCell}>
+                  <Text style={calStyles.weekLabel}>{d}</Text>
+                </View>
+              ))}
+            </View>
+
+            {/* Days grid */}
+            <View style={calStyles.grid}>{renderDays()}</View>
+
+            {/* Cancel / Done */}
+            <View style={calStyles.actionRow}>
+              <TouchableOpacity
+                style={calStyles.cancelBtn}
+                onPress={handleCancel}
+                activeOpacity={0.8}
+              >
+                <Text style={calStyles.cancelText}>Cancel</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={calStyles.doneBtn}
+                onPress={handleDone}
+                activeOpacity={0.8}
+              >
+                <Text style={calStyles.doneText}>Done</Text>
+              </TouchableOpacity>
+            </View>
+          </Animated.View>
+        </View>
+      </Modal>
+      {/* ─────────────────────────────────────────────────────────────── */}
+
+      {/* Dark Header */}
       <View style={[styles.darkHeader, { paddingTop: insets.top + 20 }]}>
         <View style={styles.promoContent}>
           <Text style={styles.promoTitle}>NeuroTrack Premium</Text>
-          <Text style={styles.promoSubtitle}>Unlock deep insights & personalized plans for your child.</Text>
+          <Text style={styles.promoSubtitle}>
+            Unlock deep insights & personalized plans for your child.
+          </Text>
           <TouchableOpacity style={styles.promoButton}>
             <Text style={styles.promoButtonText}>Upgrade Now</Text>
           </TouchableOpacity>
         </View>
-        {/* Placeholder for 3D graphic */}
         <View style={styles.promoGraphic}>
           <Text style={{ fontSize: 50 }}>🎁</Text>
         </View>
       </View>
 
-      {/* Main Overlapping Content */}
+      {/* Main gradient sheet */}
       <LinearGradient
         colors={['#C8E6E2', '#FFFFFF', '#EDE8F5', '#F0D9E0']}
         locations={[0, 0.4, 0.75, 1]}
@@ -118,32 +391,50 @@ export default function DashboardScreen() {
         end={{ x: 0, y: 1 }}
         style={styles.mainSheet}
       >
-        <ScrollView 
+        <ScrollView
           contentContainerStyle={{ paddingBottom: 120 }}
           showsVerticalScrollIndicator={true}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
         >
-          {/* Top Profile Row */}
+          {/* Profile Row */}
           <View style={styles.profileRow}>
-            <TouchableOpacity style={styles.avatar} onPress={() => router.push('/profile' as any)}>
+            <TouchableOpacity
+              style={styles.avatar}
+              onPress={() => router.push('/profile' as any)}
+            >
               <MaterialCommunityIcons name="account-outline" size={24} color="#555" />
             </TouchableOpacity>
-            
+
             <View style={styles.headerRight}>
+              {/* Free Plan badge */}
               <View style={styles.badge}>
                 <MaterialCommunityIcons name="crown-outline" size={16} color="#196450" />
                 <Text style={styles.badgeText}>Free Plan</Text>
               </View>
-              <TouchableOpacity style={styles.todayDropdown}>
-                <Text style={styles.todayText}>Today</Text>
-                <MaterialCommunityIcons name="chevron-down" size={16} color="#333" />
+
+              {/* Today / date picker button */}
+              <TouchableOpacity
+                style={styles.badge}
+                onPress={handleOpenCalendar}
+                activeOpacity={0.7}
+              >
+                <MaterialCommunityIcons name="calendar" size={16} color="#196450" />
+                <Text style={styles.badgeText}>{formatDisplayDate(selectedDate)}</Text>
+                <MaterialCommunityIcons
+                  name="chevron-down"
+                  size={14}
+                  color="#196450"
+                  style={{ marginLeft: 2 }}
+                />
               </TouchableOpacity>
             </View>
           </View>
 
           <Text style={styles.sectionTitle}>Your Activities</Text>
 
-          {/* Main Activity Card (like Track Food) */}
+          {/* Main Activity Card */}
           <View style={styles.mainCard}>
             <View style={styles.mainCardHeader}>
               <View style={styles.mainCardIcon}>
@@ -151,66 +442,89 @@ export default function DashboardScreen() {
               </View>
               <View style={styles.mainCardTitleContainer}>
                 <Text style={styles.mainCardTitle}>Daily Exercises</Text>
-                <Text style={styles.mainCardSubtitle}>{exerciseLogs.length} Completed</Text>
+                <Text style={styles.mainCardSubtitle}>
+                  {
+                    exerciseLogs.filter(
+                      l => new Date(l.completedAt).toDateString() === todayDateString
+                    ).length
+                  }{' '}
+                  Completed
+                </Text>
               </View>
               <TouchableOpacity style={styles.iconBtn}>
                 <MaterialCommunityIcons name="history" size={20} color="#555" />
               </TouchableOpacity>
-              <TouchableOpacity style={styles.iconBtnFilled}>
+              <TouchableOpacity
+                style={styles.iconBtnFilled}
+                onPress={() => router.push('/progress' as any)}
+              >
                 <MaterialCommunityIcons name="plus" size={20} color="#fff" />
               </TouchableOpacity>
             </View>
 
-            {/* Overall Progress Bar */}
+            {/* Overall progress */}
             <View style={{ marginBottom: 20 }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
                 <Text style={styles.progressLabel}>Overall Progress</Text>
-                <Text style={[styles.progressLabel, { color: progressColor, fontWeight: '700' }]}>{overallProgress}%</Text>
+                <Text style={[styles.progressLabel, { color: progressColor, fontWeight: '700' }]}>
+                  {overallProgress}%
+                </Text>
               </View>
               <View style={styles.progressBarBg}>
-                <View style={[styles.progressBarFill, { width: `${Math.min(100, overallProgress)}%`, backgroundColor: progressColor }]} />
+                <View
+                  style={[
+                    styles.progressBarFill,
+                    { width: `${Math.min(100, overallProgress)}%`, backgroundColor: progressColor },
+                  ]}
+                />
               </View>
-              {overallProgress > 100 && (
-                <Text style={{ fontSize: 11, color: '#C62828', fontWeight: '600', marginTop: 4 }}>
-                  Maximum daily goal exceeded! 🚀
-                </Text>
-              )}
             </View>
 
-            {/* Detailed Progress Bars */}
+            {/* Category progress */}
             <View style={styles.progressGrid}>
-              <View style={styles.progressCol}>
-                <Text style={styles.progressLabel}>Focus: {getCatProgress('focus')}%</Text>
-                <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${getCatProgress('focus')}%`, backgroundColor: getProgressColor(getCatProgress('focus')) }]} /></View>
-              </View>
-              <View style={styles.progressCol}>
-                <Text style={styles.progressLabel}>Reading: {getCatProgress('reading')}%</Text>
-                <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${getCatProgress('reading')}%`, backgroundColor: getProgressColor(getCatProgress('reading')) }]} /></View>
-              </View>
-              <View style={styles.progressCol}>
-                <Text style={styles.progressLabel}>Handwriting: {getCatProgress('handwriting')}%</Text>
-                <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${getCatProgress('handwriting')}%`, backgroundColor: getProgressColor(getCatProgress('handwriting')) }]} /></View>
-              </View>
-              <View style={styles.progressCol}>
-                <Text style={styles.progressLabel}>Social: {getCatProgress('social')}%</Text>
-                <View style={styles.progressBarBg}><View style={[styles.progressBarFill, { width: `${getCatProgress('social')}%`, backgroundColor: getProgressColor(getCatProgress('social')) }]} /></View>
-              </View>
+              {(['focus', 'reading', 'handwriting', 'social'] as const).map(cat => (
+                <View key={cat} style={styles.progressCol}>
+                  <Text style={styles.progressLabel}>
+                    {cat.charAt(0).toUpperCase() + cat.slice(1)}: {getCatProgress(cat)}%
+                  </Text>
+                  <View style={styles.progressBarBg}>
+                    <View
+                      style={[
+                        styles.progressBarFill,
+                        {
+                          width: `${getCatProgress(cat)}%`,
+                          backgroundColor: getProgressColor(getCatProgress(cat)),
+                        },
+                      ]}
+                    />
+                  </View>
+                </View>
+              ))}
             </View>
 
             <TouchableOpacity style={styles.giftBanner}>
               <MaterialCommunityIcons name="gift-outline" size={18} color="#196450" />
-              <Text style={styles.giftBannerText}>Take 2 tests to unlock your first badge</Text>
+              <Text style={styles.giftBannerText}>
+                Take 2 tests to unlock your first badge
+              </Text>
               <MaterialCommunityIcons name="arrow-right-circle-outline" size={20} color="#196450" />
             </TouchableOpacity>
           </View>
 
-          {/* List of other trackers/tests */}
+          {/* Categories list */}
           <View style={styles.listContainer}>
             {categoriesList.map((cat, idx) => (
               <View key={cat.id}>
-                <TouchableOpacity style={styles.listItem} onPress={() => router.push(`/(tabs)/tests` as any)}>
+                <TouchableOpacity
+                  style={styles.listItem}
+                  onPress={() => router.push('/(tabs)/tests' as any)}
+                >
                   <View style={[styles.listIconBox, { borderColor: cat.color }]}>
-                    <MaterialCommunityIcons name={cat.icon as any} size={20} color={cat.iconColor} />
+                    <MaterialCommunityIcons
+                      name={cat.icon as any}
+                      size={20}
+                      color={cat.iconColor}
+                    />
                   </View>
                   <View style={styles.listTextContainer}>
                     <Text style={styles.listTitle}>{cat.title}</Text>
@@ -223,27 +537,43 @@ export default function DashboardScreen() {
                 {idx < categoriesList.length - 1 && <View style={styles.divider} />}
               </View>
             ))}
-
-            <TouchableOpacity style={styles.trackMoreBtn}>
-              <View style={styles.trackMoreIcon}>
-                <MaterialCommunityIcons name="plus" size={16} color="#196450" />
-              </View>
-              <Text style={styles.trackMoreText}>Explore More</Text>
-            </TouchableOpacity>
           </View>
 
           <Text style={[styles.sectionTitle, { marginTop: 24 }]}>Recent Results</Text>
-          
+
           {recentTests.length === 0 ? (
             <View style={styles.emptyCard}>
               <View style={styles.emptyIconGroup}>
-                <View style={[styles.emptyCardIcon, { backgroundColor: '#FCE4EC', zIndex: 1, transform: [{ rotate: '-10deg' }, { translateX: 10 }] }]}>
+                <View
+                  style={[
+                    styles.emptyCardIcon,
+                    {
+                      backgroundColor: '#FCE4EC',
+                      zIndex: 1,
+                      transform: [{ rotate: '-10deg' }, { translateX: 10 }],
+                    },
+                  ]}
+                >
                   <MaterialCommunityIcons name="puzzle-outline" size={28} color="#C2185B" />
                 </View>
-                <View style={[styles.emptyCardIcon, { backgroundColor: '#FFF3E0', zIndex: 3, transform: [{ scale: 1.1 }] }]}>
+                <View
+                  style={[
+                    styles.emptyCardIcon,
+                    { backgroundColor: '#FFF3E0', zIndex: 3, transform: [{ scale: 1.1 }] },
+                  ]}
+                >
                   <MaterialCommunityIcons name="brain" size={32} color="#EF6C00" />
                 </View>
-                <View style={[styles.emptyCardIcon, { backgroundColor: '#E3F2FD', zIndex: 1, transform: [{ rotate: '10deg' }, { translateX: -10 }] }]}>
+                <View
+                  style={[
+                    styles.emptyCardIcon,
+                    {
+                      backgroundColor: '#E3F2FD',
+                      zIndex: 1,
+                      transform: [{ rotate: '10deg' }, { translateX: -10 }],
+                    },
+                  ]}
+                >
                   <MaterialCommunityIcons name="book-open-variant" size={28} color="#1565C0" />
                 </View>
               </View>
@@ -251,7 +581,10 @@ export default function DashboardScreen() {
               <Text style={styles.emptySubtitle}>
                 Take a screening test for your child to get detailed feedback & suggestions.
               </Text>
-              <TouchableOpacity style={styles.emptyBtn} onPress={() => router.push('/(tabs)/tests')}>
+              <TouchableOpacity
+                style={styles.emptyBtn}
+                onPress={() => router.push('/(tabs)/tests')}
+              >
                 <Text style={styles.emptyBtnText}>Screen Now</Text>
               </TouchableOpacity>
             </View>
@@ -259,26 +592,54 @@ export default function DashboardScreen() {
             recentTests.slice(0, 3).map((test, index) => (
               <View key={index} style={styles.resultCard}>
                 <View style={styles.resultDetails}>
-                   <Text style={styles.resultTitle}>{test.disorder.toUpperCase()}</Text>
-                   <Text style={styles.resultDate}>{new Date(test.date).toLocaleDateString()}</Text>
+                  <Text style={styles.resultTitle}>{test.disorder.toUpperCase()}</Text>
+                  <Text style={styles.resultDate}>
+                    {new Date(test.date).toLocaleDateString()}
+                  </Text>
                 </View>
-                <View style={[styles.riskBadge, { backgroundColor: test.riskLevel === 'High' ? '#FFEBEE' : test.riskLevel === 'Medium' ? '#FFF3E0' : '#E8F5E9' }]}>
-                   <Text style={[styles.riskText, { color: test.riskLevel === 'High' ? '#C62828' : test.riskLevel === 'Medium' ? '#EF6C00' : '#2E7D32' }]}>{test.riskLevel} Risk</Text>
+                <View
+                  style={[
+                    styles.riskBadge,
+                    {
+                      backgroundColor:
+                        test.riskLevel === 'High'
+                          ? '#FFEBEE'
+                          : test.riskLevel === 'Medium'
+                          ? '#FFF3E0'
+                          : '#E8F5E9',
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.riskText,
+                      {
+                        color:
+                          test.riskLevel === 'High'
+                            ? '#C62828'
+                            : test.riskLevel === 'Medium'
+                            ? '#EF6C00'
+                            : '#2E7D32',
+                      },
+                    ]}
+                  >
+                    {test.riskLevel} Risk
+                  </Text>
                 </View>
               </View>
             ))
           )}
-
         </ScrollView>
       </LinearGradient>
     </View>
   );
 }
 
+// ─── Main Styles ──────────────────────────────────────────────────────────────
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#292831', // Dark header background
+    backgroundColor: '#292831',
   },
   darkHeader: {
     paddingHorizontal: 24,
@@ -304,7 +665,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   promoButton: {
-    backgroundColor: '#E7C873', // Yellow button like in image
+    backgroundColor: '#E7C873',
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 8,
@@ -363,20 +724,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     fontSize: 12,
     marginLeft: 6,
-  },
-  todayDropdown: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#EAECEF',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-  },
-  todayText: {
-    color: '#333',
-    fontWeight: '600',
-    fontSize: 13,
-    marginRight: 4,
   },
   sectionTitle: {
     fontSize: 18,
@@ -537,25 +884,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#F0F0F0',
     marginLeft: 60,
   },
-  trackMoreBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 12,
-  },
-  trackMoreIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#F0F9F6',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  trackMoreText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#196450',
-    marginLeft: 16,
-  },
   emptyCard: {
     backgroundColor: '#FFFFFF',
     marginHorizontal: 20,
@@ -648,5 +976,114 @@ const styles = StyleSheet.create({
   riskText: {
     fontSize: 12,
     fontWeight: '700',
-  }
+  },
+});
+
+// ─── Calendar Styles ──────────────────────────────────────────────────────────
+const calStyles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    justifyContent: 'flex-end',
+  },
+  dismissArea: {
+    flex: 1,
+  },
+  sheet: {
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 25,
+    borderTopRightRadius: 25,
+    paddingTop: 24,
+    paddingHorizontal: 20,
+    paddingBottom: 36,
+  },
+  monthRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 24,
+    gap: 10,
+  },
+  monthArrowButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 24,
+    height: 24,
+  },
+  monthLabel: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#111',
+  },
+  weekRow: {
+    flexDirection: 'row',
+    marginBottom: 10,
+  },
+  weekLabel: {
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#111',
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginBottom: 30,
+  },
+  dayCell: {
+    width: '14.2857%',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  dayInner: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  daySelected: {
+    backgroundColor: '#196450',
+  },
+  dayToday: {
+    backgroundColor: '#C8E0DA',
+  },
+  dayText: {
+    fontSize: 16,
+    color: '#111',
+    fontWeight: '400',
+  },
+  dayTextSelected: {
+    color: '#FFFFFF',
+    fontWeight: '700',
+  },
+  dayTextDisabled: {
+    color: '#D2D2D2',
+  },
+  actionRow: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  cancelBtn: {
+    flex: 1,
+    paddingVertical: 17,
+    borderRadius: 14,
+    backgroundColor: '#F0F0F0',
+    alignItems: 'center',
+  },
+  cancelText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#196450',
+  },
+  doneBtn: {
+    flex: 1,
+    paddingVertical: 17,
+    borderRadius: 14,
+    backgroundColor: '#196450',
+    alignItems: 'center',
+  },
+  doneText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
 });

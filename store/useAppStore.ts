@@ -11,6 +11,14 @@ interface AppState {
   profile: UserProfile | null;
   setProfile: (profile: UserProfile | null) => void;
 
+  // Signup date
+  signupDate: Date | null;
+  setSignupDate: (date: Date | null) => void;
+
+  // Shared analytics date
+  selectedInsightsDate: Date | null;
+  setSelectedInsightsDate: (date: Date) => void;
+
   // Tests
   recentTests: TestResult[];
   setRecentTests: (tests: TestResult[]) => void;
@@ -40,6 +48,12 @@ export const useAppStore = create<AppState>((set) => ({
   profile: null,
   setProfile: (profile) => set({ profile }),
 
+  signupDate: null,
+  setSignupDate: (date) => set({ signupDate: date }),
+
+  selectedInsightsDate: null,
+  setSelectedInsightsDate: (date) => set({ selectedInsightsDate: date }),
+
   recentTests: [],
   setRecentTests: (tests) => set({ recentTests: tests }),
   addTestResult: (test) =>
@@ -60,6 +74,8 @@ export const useAppStore = create<AppState>((set) => ({
     set({
       user: null,
       profile: null,
+      signupDate: null,
+      selectedInsightsDate: null,
       recentTests: [],
       latestResult: null,
       exerciseLogs: [],

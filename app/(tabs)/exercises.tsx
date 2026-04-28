@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors } from '../../constants/colors';
@@ -15,18 +15,9 @@ export default function ExercisesScreen() {
   const [selectedDisorder, setSelectedDisorder] = useState<string>('all');
   const [isSavingId, setIsSavingId] = useState<string | null>(null);
 
-  const primaryNeed = useMemo(() => {
-    if (recentTests.length === 0) return 'all';
-    const highRisk = recentTests.find(t => t.riskLevel === 'High');
-    if (highRisk) return highRisk.disorder;
-    const medRisk = recentTests.find(t => t.riskLevel === 'Medium');
-    if (medRisk) return medRisk.disorder;
-    return recentTests[0].disorder;
-  }, [recentTests]);
-
-  useState(() => {
-    setSelectedDisorder(primaryNeed);
-  });
+  useEffect(() => {
+    setSelectedDisorder('all');
+  }, []);
 
   const filteredExercises = useMemo(() => {
     if (selectedDisorder === 'all') return EXERCISES;
@@ -129,16 +120,6 @@ export default function ExercisesScreen() {
             );
           })}
         </ScrollView>
-
-        {/* Primary-need banner — dashboard-style */}
-        {selectedDisorder === primaryNeed && selectedDisorder !== 'all' && (
-          <View style={styles.recommendBanner}>
-            <MaterialCommunityIcons name="lightbulb-outline" size={20} color="#196450" />
-            <Text style={styles.recommendBannerText}>
-              These exercises are highly recommended based on your recent screening results.
-            </Text>
-          </View>
-        )}
 
         {/* Exercise cards */}
         {filteredExercises.map((exercise) => {

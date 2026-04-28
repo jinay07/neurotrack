@@ -1,105 +1,132 @@
 import React from 'react';
-import { View, TouchableOpacity, Text, StyleSheet, Platform, Dimensions } from 'react-native';
+import { View, TouchableOpacity, Text, StyleSheet, Platform } from 'react-native';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { AddSheetOverlay } from '../../app/(tabs)/add';
 
 export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
+  const [isAddVisible, setIsAddVisible] = React.useState(false);
+
+  const renderTab = (route: any, index: number) => {
+    const { options } = descriptors[route.key];
+    const label =
+      options.tabBarLabel !== undefined
+        ? options.tabBarLabel
+        : options.title !== undefined
+          ? options.title
+          : route.name;
+
+    const isFocused = state.index === index;
+
+    const onPress = () => {
+      const event = navigation.emit({
+        type: 'tabPress',
+        target: route.key,
+        canPreventDefault: true,
+      });
+
+      if (!isFocused && !event.defaultPrevented) {
+        navigation.navigate(route.name, route.params);
+      }
+    };
+
+    const onLongPress = () => {
+      navigation.emit({
+        type: 'tabLongPress',
+        target: route.key,
+      });
+    };
+
+    let iconName = 'home-outline';
+    let IconComponent: any = Ionicons;
+
+    if (route.name === 'dashboard') {
+      iconName = isFocused ? 'home' : 'home-outline';
+    } else if (route.name === 'tests') {
+      iconName = isFocused ? 'clipboard' : 'clipboard-outline';
+    } else if (route.name === 'exercises') {
+      iconName = isFocused ? 'extension-puzzle' : 'extension-puzzle-outline';
+    } else if (route.name === 'streaks') {
+      iconName = isFocused ? 'flame' : 'flame-outline';
+    }
+
+    return (
+      <TouchableOpacity
+        key={route.key}
+        accessibilityRole="button"
+        accessibilityState={isFocused ? { selected: true } : {}}
+        accessibilityLabel={options.tabBarAccessibilityLabel}
+        testID={(options as any).tabBarTestID}
+        onPress={onPress}
+        onLongPress={onLongPress}
+        style={styles.tabItem}
+        activeOpacity={0.8}
+      >
+        <IconComponent
+          name={iconName}
+          size={24}
+          color={isFocused ? '#196450' : '#8E9190'}
+        />
+        <Text style={[
+          styles.tabLabel,
+          { color: isFocused ? '#196450' : '#8E9190', fontWeight: isFocused ? '700' : '600' }
+        ]}>
+          {label as string}
+        </Text>
+      </TouchableOpacity>
+    );
+  };
+
+  const renderAddButton = () => (
+    <TouchableOpacity
+      key="add-button"
+      accessibilityRole="button"
+      onPress={() => setIsAddVisible(true)}
+      style={styles.addButtonContainer}
+      activeOpacity={0.8}
+    >
+      <View style={styles.addButton}>
+        <MaterialCommunityIcons name="plus" size={30} color="#FFFFFF" />
+      </View>
+    </TouchableOpacity>
+  );
+
+  // Filter out the 'add' route if it still exists in the state
+  const sideRoutes = state.routes.filter(r => r.name !== 'add');
+  const leftTabs = sideRoutes.slice(0, 2);
+  const rightTabs = sideRoutes.slice(2);
 
   return (
-    <View style={[styles.container, { paddingBottom: Platform.OS === 'ios' ? Math.max(insets.bottom, 16) : 16 }]}>
-      <View style={styles.tabBar}>
-        {state.routes.map((route, index) => {
-          const { options } = descriptors[route.key];
-          const label =
-            options.tabBarLabel !== undefined
-              ? options.tabBarLabel
-              : options.title !== undefined
-              ? options.title
-              : route.name;
-
-          const isFocused = state.index === index;
-
-          const onPress = () => {
-            const event = navigation.emit({
-              type: 'tabPress',
-              target: route.key,
-              canPreventDefault: true,
-            });
-
-            if (!isFocused && !event.defaultPrevented) {
-              navigation.navigate(route.name, route.params);
-            }
-          };
-
-          const onLongPress = () => {
-            navigation.emit({
-              type: 'tabLongPress',
-              target: route.key,
-            });
-          };
-
-          if (route.name === 'add') {
-            return (
-              <TouchableOpacity
-                key={index}
-                accessibilityRole="button"
-                accessibilityState={isFocused ? { selected: true } : {}}
-                accessibilityLabel={options.tabBarAccessibilityLabel}
-                testID={(options as any).tabBarTestID}
-                onPress={onPress}
-                style={styles.addButtonContainer}
-                activeOpacity={0.8}
-              >
-                <View style={styles.addButton}>
-                  <MaterialCommunityIcons name="plus" size={26} color="#FFFFFF" />
-                </View>
-              </TouchableOpacity>
-            );
-          }
-
-          let iconName = 'home-outline';
-          let IconComponent: any = Ionicons;
-
-          if (route.name === 'dashboard') {
-            iconName = isFocused ? 'home' : 'home-outline';
-          } else if (route.name === 'tests') { // Tests
-            iconName = isFocused ? 'clipboard' : 'clipboard-outline';
-          } else if (route.name === 'exercises') { // Exercises
-            iconName = isFocused ? 'extension-puzzle' : 'extension-puzzle-outline';
-          } else if (route.name === 'progress') { // Progress
-            iconName = isFocused ? 'stats-chart' : 'stats-chart-outline';
-          }
-
-          return (
-            <TouchableOpacity
-              key={index}
-              accessibilityRole="button"
-              accessibilityState={isFocused ? { selected: true } : {}}
-              accessibilityLabel={options.tabBarAccessibilityLabel}
-              testID={(options as any).tabBarTestID}
-              onPress={onPress}
-              onLongPress={onLongPress}
-              style={styles.tabItem}
-              activeOpacity={0.8}
-            >
-              <IconComponent 
-                 name={iconName} 
-                 size={24}   
-                 color={isFocused ? '#196450' : '#8E9190'} 
-              />
-              <Text style={[
-                styles.tabLabel, 
-                { color: isFocused ? '#196450' : '#8E9190', fontWeight: isFocused ? '700' : '600' }
-              ]}>
-                {label as string}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
+    <>
+      {isAddVisible ? (
+        <View style={styles.addOverlayContainer} pointerEvents="box-none">
+          <AddSheetOverlay
+            onClose={() => setIsAddVisible(false)}
+            onNavigate={(route) => {
+              setIsAddVisible(false);
+              router.push(route as any);
+            }}
+          />
+        </View>
+      ) : null}
+      <View
+        style={[
+          styles.container,
+          { paddingBottom: Platform.OS === 'ios' ? Math.max(insets.bottom, 16) : 16 },
+        ]}
+        pointerEvents="box-none"
+      >
+        <View style={styles.tabBar}>
+          {leftTabs.map((route) => renderTab(route, state.routes.indexOf(route)))}
+          {renderAddButton()}
+          {rightTabs.map((route) => renderTab(route, state.routes.indexOf(route)))}
+        </View>
       </View>
-    </View>
+    </>
   );
 }
 
@@ -111,6 +138,14 @@ const styles = StyleSheet.create({
     right: 0,
     paddingHorizontal: 16,
     backgroundColor: 'transparent',
+  },
+  addOverlayContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 100,
   },
   tabBar: {
     flexDirection: 'row',

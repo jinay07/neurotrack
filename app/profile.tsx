@@ -1,15 +1,15 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import { useAppStore } from '../store/useAppStore';
-import { Colors } from '../constants/colors';
 import { useRouter } from 'expo-router';
 import { signOut } from '../services/firebase/auth';
 
 export default function ProfileScreen() {
   const { profile, user, reset } = useAppStore();
   const router = useRouter();
+  const insets = useSafeAreaInsets();
 
   const handleLogout = () => {
     signOut().then(() => {
@@ -32,18 +32,20 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="chevron-back" size={28} color="#333" />
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>Profile</Text>
-        <View style={{ width: 40 }} />
+      <View style={{ paddingTop: insets.top, backgroundColor: '#FAF8F4' }}>
+        <View style={styles.navBar}>
+          <TouchableOpacity onPress={() => router.back()} style={styles.navBackBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+            <Ionicons name="chevron-back" size={26} color="#111" />
+          </TouchableOpacity>
+          <Text style={styles.navTitle}>Profile</Text>
+          <View style={styles.navSpacer} />
+        </View>
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.profileCard}>
           <View style={styles.avatarLarge}>
-            <MaterialCommunityIcons name="account" size={48} color="#999" />
+            <MaterialCommunityIcons name="account" size={44} color="#7A7A7A" />
           </View>
           <Text style={styles.name}>{getDisplayName()}</Text>
           <View style={styles.roleBadge}>
@@ -101,100 +103,106 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#FAF8F4',
   },
-  header: {
+  navBar: {
+    height: 44,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingHorizontal: 8,
   },
-  backBtn: {
-    padding: 8,
-    borderRadius: 8,
-    backgroundColor: '#FFF',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
+  navBackBtn: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#333',
+  navTitle: {
+    flex: 1,
+    textAlign: 'center',
+    fontSize: 17,
+    fontWeight: '600',
+    color: '#111',
+    letterSpacing: -0.2,
+  },
+  navSpacer: {
+    width: 44,
   },
   scrollContent: {
-    padding: 20,
-    paddingBottom: 40,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 36,
   },
   profileCard: {
     alignItems: 'center',
     backgroundColor: '#FFF',
     borderRadius: 20,
-    padding: 24,
-    marginBottom: 24,
+    paddingHorizontal: 24,
+    paddingVertical: 28,
+    marginBottom: 20,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    elevation: 6,
   },
   avatarLarge: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: '#F0F0F0',
+    width: 86,
+    height: 86,
+    borderRadius: 43,
+    backgroundColor: '#F1F3F5',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 16,
   },
   name: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: '800',
-    color: '#333',
-    marginBottom: 8,
+    color: '#202124',
+    marginBottom: 10,
+    letterSpacing: -0.3,
   },
   roleBadge: {
     backgroundColor: '#E6F4F1',
-    paddingVertical: 4,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    marginBottom: 8,
+    paddingVertical: 5,
+    paddingHorizontal: 14,
+    borderRadius: 16,
+    marginBottom: 10,
   },
   roleText: {
     color: '#196450',
     fontWeight: '700',
-    fontSize: 12,
+    fontSize: 12.5,
   },
   emailText: {
     color: '#777',
-    fontSize: 14,
+    fontSize: 14.5,
+    textAlign: 'center',
   },
   section: {
     backgroundColor: '#FFF',
     borderRadius: 20,
     padding: 20,
-    marginBottom: 24,
+    marginBottom: 18,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    elevation: 5,
   },
   sectionTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#333',
-    marginBottom: 16,
+    fontSize: 17,
+    fontWeight: '800',
+    color: '#222',
+    marginBottom: 14,
+    letterSpacing: -0.2,
   },
   infoRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 14,
   },
   infoText: {
-    fontSize: 15,
-    color: '#444',
+    fontSize: 15.5,
+    color: '#3F3F3F',
     marginLeft: 12,
     flex: 1,
   },
@@ -216,7 +224,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#FFEBEE',
-    paddingVertical: 16,
+    paddingVertical: 15,
     borderRadius: 16,
   },
   logoutText: {

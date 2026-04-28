@@ -106,7 +106,6 @@ function StepChildDetails({
   const genders: { id: ChildGender; label: string }[] = [
     { id: 'boy', label: 'Boy' },
     { id: 'girl', label: 'Girl' },
-    { id: 'nonbinary', label: 'Non-binary' },
     { id: 'prefer_not_to_say', label: 'Prefer not to say' },
   ];
   
@@ -186,13 +185,24 @@ function StepConcerns({
     { id: 'dysgraphia', label: 'Dysgraphia', desc: 'Handwriting & writing difficulties', color: Colors.dysgraphia, icon: 'pen-nib' },
     { id: 'autism', label: 'Autism (ASD)', desc: 'Social & sensory processing', color: Colors.asd, icon: 'brain' },
     { id: 'adhd', label: 'ADHD', desc: 'Attention & hyperactivity', color: Colors.adhd, icon: 'bolt' },
+    { id: 'unsure', label: "I'm Not Sure", desc: "I don't know what my child or student is going through", color: '#7F8C8D', icon: 'question-circle' },
   ];
 
   const toggle = (id: PrimaryConcern) => {
-    if (concerns.includes(id)) {
-      setConcerns(concerns.filter((c) => c !== id));
+    if (id === 'unsure') {
+      if (concerns.includes('unsure')) {
+        setConcerns([]);
+      } else {
+        setConcerns(['unsure']);
+      }
+      return;
+    }
+
+    let newConcerns = concerns.filter(c => c !== 'unsure');
+    if (newConcerns.includes(id)) {
+      setConcerns(newConcerns.filter((c) => c !== id));
     } else {
-      setConcerns([...concerns, id]);
+      setConcerns([...newConcerns, id]);
     }
   };
 
@@ -220,7 +230,7 @@ function StepConcerns({
                 <Text style={s.concernDesc}>{item.desc}</Text>
               </View>
               <Ionicons
-                name={isSelected ? "checkmark-circle" : "ellipse-outline"}
+                name={isSelected ? "checkbox" : "square-outline"}
                 size={24}
                 color={isSelected ? item.color : "#ccc"}
               />

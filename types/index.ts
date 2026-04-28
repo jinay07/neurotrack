@@ -4,8 +4,8 @@ export type Disorder = 'dysgraphia' | 'dyslexia' | 'asd' | 'adhd';
 export type RiskLevel = 'Low' | 'Medium' | 'High';
 
 export type ParentRole = 'parent' | 'teacher' | 'therapist' | 'caregiver' | 'other';
-export type ChildGender = 'boy' | 'girl' | 'nonbinary' | 'prefer_not_to_say';
-export type PrimaryConcern = 'dyslexia' | 'dysgraphia' | 'autism' | 'adhd';
+export type ChildGender = 'boy' | 'girl' | 'prefer_not_to_say';
+export type PrimaryConcern = 'dyslexia' | 'dysgraphia' | 'autism' | 'adhd' | 'unsure';
 export type AppLanguage = 'English' | 'Hindi' | 'Tamil' | 'Telugu' | 'Kannada' | 'Malayalam' | 'Gujarati' | 'Bengali' | 'Marathi' | 'Other';
 
 export interface UserProfile {

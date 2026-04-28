@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
-import { 
+import {
   Nunito_400Regular,
   Nunito_600SemiBold,
   Nunito_700Bold,

@@ -21,12 +21,7 @@ export default function TabLayout() {
           title: 'Tests',
         }}
       />
-      <Tabs.Screen
-        name="add"
-        options={{
-          title: '', // Custom tab bar ignores this for 'add' route
-        }}
-      />
+
       <Tabs.Screen
         name="exercises"
         options={{
@@ -34,9 +29,15 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="progress"
+        name="streaks"
         options={{
-          title: 'Progress',
+          title: 'Streaks',
+        }}
+      />
+      <Tabs.Screen
+        name="add"
+        options={{
+          href: null,
         }}
       />
     </Tabs>
