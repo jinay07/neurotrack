@@ -107,7 +107,7 @@ export default function ASDScreen() {
 
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 60 }}
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={true}
         style={{ flex: 1, backgroundColor: '#FFFFFF' }}
       >
         {/* Section heading */}

@@ -147,8 +147,8 @@ const StartItem = React.memo(({ scrollY }: { scrollY: Animated.Value }) => {
 
       {/* Small state (when scrolled) */}
       <Animated.View style={[StyleSheet.absoluteFill, { alignItems: 'center', opacity: smallStateOpacity }]} pointerEvents="none">
-        {/* Line above positioned at absolute top */}
-        <Animated.View style={[styles.line, { position: 'absolute', top: 0, opacity: smallStateOpacity }]} />
+        {/* Line above positioned above the small icon */}
+        <Animated.View style={[styles.line, { position: 'absolute', top: 45, opacity: smallStateOpacity }]} />
         
         <View style={{ marginTop: 86, alignItems: 'center' }}>
           <SmallLightningBadge />
@@ -218,7 +218,7 @@ const DayItem = React.memo(({ item, index, scrollY, currentStreak }: {
       })
     : scrollY.interpolate({
         inputRange: [centeredAt - ITEM_HEIGHT, centeredAt, centeredAt + ITEM_HEIGHT],
-        outputRange: [-45, 0, 45],
+        outputRange: [-0, 0, 45],
         extrapolate: 'clamp'
       });
 
@@ -442,8 +442,8 @@ const styles = StyleSheet.create({
   absoluteCenter: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
   textArea: { width: '100%', alignItems: 'center', paddingTop: 10, minHeight: TEXT_AREA },
 
-  lineAbove: { width: 1, height: 20, borderRadius: 1, marginBottom: -15, marginTop: 10 },
-  lineBelow: { width: 1, height: 20, borderRadius: 1, marginTop: -5 },
+  lineAbove: { width: 1, height: 25, borderRadius: 1, marginBottom: -25, marginTop: 25 },
+  lineBelow: { width: 1, height: 25, borderRadius: 1, marginTop: -5 },
   line: { width: 1, height: 20, backgroundColor: '#d0d0d0', borderRadius: 1 },
 
   // Small icons

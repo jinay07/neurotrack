@@ -1004,7 +1004,7 @@ const calStyles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 24,
-    gap: 10,
+    gap: 85,
   },
   monthArrowButton: {
     alignItems: 'center',

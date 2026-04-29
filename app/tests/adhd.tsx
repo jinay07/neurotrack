@@ -247,7 +247,7 @@ export default function ADHDScreen() {
             </View>
           </View>
 
-          <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 60 }} showsVerticalScrollIndicator={false} style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
+          <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 60 }} showsVerticalScrollIndicator={true} style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
             <View style={{ marginTop: 16, marginBottom: 20 }}>
               <Text style={styles.sectionTitle}>Focus & Memory Test</Text>
               <Text style={styles.sectionSubtitle}>Two parts for attention & working memory</Text>
@@ -260,11 +260,6 @@ export default function ADHDScreen() {
               </Text>
             </View>
 
-            <View style={styles.heroContainer}>
-              <View style={styles.heroIconCircle}>
-                <MaterialCommunityIcons name="lightning-bolt" size={44} color="#7B1FA2" />
-              </View>
-            </View>
 
             {/* Part 1 */}
             <View style={{ marginBottom: 16 }}>
@@ -487,7 +482,7 @@ export default function ADHDScreen() {
             </View>
           </View>
 
-          <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 60 }} showsVerticalScrollIndicator={false}>
+          <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 60 }} showsVerticalScrollIndicator={true}>
             <View style={styles.doneHeader}>
               <View style={styles.doneIconCircle}>
                 <Ionicons name="checkmark-circle" size={64} color="#196450" />
