@@ -54,6 +54,8 @@ export interface DyslexiaResult {
   spellingMistakes: number;
   errorAnalysis: string[];
   aiExplanation?: string;
+  transcription?: string;
+  expectedText?: string;
   date: string;
 }
 

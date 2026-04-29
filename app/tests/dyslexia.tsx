@@ -3,7 +3,7 @@ import { View, Text, ScrollView, Alert, TouchableOpacity, TextInput, StyleSheet 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Audio } from 'expo-av';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import { Colors } from '../../constants/colors';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
@@ -25,6 +25,7 @@ export default function DyslexiaScreen() {
   // Data State
   const [transcription, setTranscription] = useState('');
   const [spellingAnswers, setSpellingAnswers] = useState<string[]>(Array(5).fill(''));
+  const [revealedSpellingIndex, setRevealedSpellingIndex] = useState<number | null>(null);
 
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -113,7 +114,7 @@ export default function DyslexiaScreen() {
     setIsProcessing(true);
 
     try {
-      const result = analyzeDyslexia(
+      const result = await analyzeDyslexia(
         transcription,
         expectedText,
         currentSpellingWords,
@@ -251,10 +252,10 @@ export default function DyslexiaScreen() {
                       {isProcessing
                         ? 'Processing Audio...'
                         : isRecording
-                        ? 'Recording... Tap to Stop'
-                        : transcription
-                        ? 'Recording Saved ✅'
-                        : 'Tap to Start Recording'}
+                          ? 'Recording... Tap to Stop'
+                          : transcription
+                            ? 'Recording Saved ✅'
+                            : 'Tap to Start Recording'}
                     </Text>
                     {isRecording && (
                       <View style={styles.recordingIndicator}>
@@ -316,11 +317,32 @@ export default function DyslexiaScreen() {
                             isNext && styles.spellingRowNext,
                           ]}
                         >
-                          <View style={[styles.stepBullet, isNext && styles.stepBulletDim]}>
-                            <Text style={[styles.stepBulletText, isNext && styles.stepBulletTextDim]}>{index + 1}</Text>
-                          </View>
-                          <TextInput
-                            ref={(el) => { inputRefs.current[index] = el; }}
+                          <View style={styles.spellingInputWrapper}>
+                            <View style={styles.spellingHeaderRow}>
+                              <View style={[styles.stepBullet, isNext && styles.stepBulletDim]}>
+                                <Text style={[styles.stepBulletText, isNext && styles.stepBulletTextDim]}>{index + 1}</Text>
+                              </View>
+                              <TouchableOpacity 
+                                style={styles.spellingWordContainer}
+                                onPress={() => setRevealedSpellingIndex(revealedSpellingIndex === index ? null : index)}
+                                activeOpacity={0.7}
+                              >
+                                <Ionicons 
+                                  name={revealedSpellingIndex === index ? "eye-outline" : "eye-off-outline"} 
+                                  size={14} 
+                                  color="#196450" 
+                                />
+                                <Text style={styles.spellingWordLabel}>
+                                  {revealedSpellingIndex === index ? `Read Aloud: ` : "Tap to show word"}
+                                </Text>
+                                {revealedSpellingIndex === index && (
+                                  <Text style={styles.spellingWordTarget}>{word}</Text>
+                                )}
+                              </TouchableOpacity>
+                            </View>
+                            
+                            <TextInput
+                              ref={(el) => { inputRefs.current[index] = el; }}
                             style={[styles.spellingInput, isNext && styles.spellingInputDim]}
                             placeholder="Type word here..."
                             placeholderTextColor="#BDBDBD"
@@ -341,7 +363,7 @@ export default function DyslexiaScreen() {
                                 (_x, y) => {
                                   scrollViewRef.current?.scrollTo({ y: y - 120, animated: true });
                                 },
-                                () => {}
+                                () => { }
                               );
                             }}
                             onChangeText={(text) => {
@@ -350,6 +372,7 @@ export default function DyslexiaScreen() {
                               setSpellingAnswers(newAnswers);
                             }}
                           />
+                          </View>
                           {spellingAnswers[index].trim().length > 0 && !isNext && (
                             <Ionicons name="checkmark-circle" size={20} color="#196450" />
                           )}
@@ -659,12 +682,44 @@ const styles = StyleSheet.create({
   },
   spellingList: {
     padding: 20,
-    gap: 14,
+    gap: 20,
   },
   spellingRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
+  },
+  spellingInputWrapper: {
+    flex: 1,
+    gap: 10,
+  },
+  spellingHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  spellingWordContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F0F9F6',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#C8E6C9',
+    gap: 6,
+  },
+  spellingWordLabel: {
+    fontSize: 12,
+    color: '#666',
+    fontWeight: '600',
+  },
+  spellingWordTarget: {
+    fontSize: 14,
+    color: '#196450',
+    fontWeight: '800',
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
   },
   stepBullet: {
     width: 28,
@@ -680,7 +735,6 @@ const styles = StyleSheet.create({
     color: '#196450',
   },
   spellingInput: {
-    flex: 1,
     backgroundColor: '#F7F7F7',
     borderWidth: 1.5,
     borderColor: '#E8E8E8',

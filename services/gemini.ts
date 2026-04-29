@@ -1,7 +1,7 @@
 import { GEMINI_API_KEY } from '../gemini.config';
 import { Disorder, RiskLevel } from '../types';
 
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`;
 
 interface GeminiResponse {
   candidates: Array<{
@@ -84,7 +84,7 @@ export const transcribeAudio = async (base64Audio: string): Promise<string> => {
             },
             {
               inlineData: {
-                mimeType: 'audio/m4a',
+                mimeType: 'audio/mp4', // Usually .m4a works as audio/mp4 for Gemini
                 data: base64Audio,
               },
             },
@@ -95,7 +95,9 @@ export const transcribeAudio = async (base64Audio: string): Promise<string> => {
   });
 
   if (!response.ok) {
-    throw new Error('Transcription failed');
+    const errorText = await response.text();
+    console.error('Gemini API Error:', errorText);
+    throw new Error(`Transcription failed: ${response.status} ${response.statusText}`);
   }
 
   const data: GeminiResponse = await response.json();

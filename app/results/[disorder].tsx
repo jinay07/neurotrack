@@ -94,7 +94,7 @@ export default function ResultScreen() {
       case 'asd': {
         const asdResult = latestResult as any;
         const answers = asdResult.answers || [];
-        
+
         // Eye contact is question index 0
         let eyeContactLabel = 'N/A';
         if (answers.length > 0) {
@@ -141,7 +141,7 @@ export default function ResultScreen() {
     Medium: { light: '#FFFBEB', text: '#D97706', solid: '#F59E0B' }, // Amber
     Low: { light: '#F0FDF4', text: '#16A34A', solid: '#22C55E' },    // Green
   };
-  
+
   const riskStyle = riskColors[latestResult.riskLevel] ?? riskColors['Low'];
   const metrics = getMetricCards();
   const insights = getInsightsList();
@@ -163,15 +163,15 @@ export default function ResultScreen() {
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        
+
         {/* Risk Level Card */}
         <Animated.View entering={FadeInDown.duration(500).delay(100)} style={styles.card}>
           <View style={styles.riskBadgeContainer}>
-             <View style={[styles.riskBadge, { backgroundColor: riskStyle.light }]}>
-               <Text style={[styles.riskBadgeText, { color: riskStyle.solid }]}>RISK LEVEL: {latestResult.riskLevel.toUpperCase()}</Text>
-             </View>
+            <View style={[styles.riskBadge, { backgroundColor: riskStyle.light }]}>
+              <Text style={[styles.riskBadgeText, { color: riskStyle.solid }]}>RISK LEVEL: {latestResult.riskLevel.toUpperCase()}</Text>
+            </View>
           </View>
-          
+
           <View style={styles.meterContainer}>
             <RiskMeter score={latestResult.score} riskLevel={latestResult.riskLevel} size={width * 0.65} />
           </View>
@@ -226,6 +226,29 @@ export default function ResultScreen() {
           </View>
         </Animated.View>
 
+        {/* Transcription Details (Dyslexia only) */}
+        {latestResult.disorder === 'dyslexia' && (latestResult as any).transcription && (
+          <Animated.View entering={FadeInDown.duration(500).delay(350)} style={styles.card}>
+            <View style={styles.cardHeader}>
+              <Text style={styles.cardTitle}>Reading Transcript</Text>
+            </View>
+
+            <View style={{ marginBottom: 16 }}>
+              <Text style={{ fontSize: 12, color: '#6B7280', fontWeight: '700', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>Expected Text</Text>
+              <View style={{ backgroundColor: '#F9FAFB', padding: 16, borderRadius: 16, borderWidth: 1, borderColor: '#F3F4F6' }}>
+                <Text style={{ fontSize: 15, color: '#4B5563', lineHeight: 24, fontStyle: 'italic' }}>"{(latestResult as any).expectedText}"</Text>
+              </View>
+            </View>
+
+            <View>
+              <Text style={{ fontSize: 12, color: '#6B7280', fontWeight: '700', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>Speech-to-Text</Text>
+              <View style={{ backgroundColor: '#F0F9F6', padding: 16, borderRadius: 16, borderWidth: 1, borderColor: '#C8E6C9' }}>
+                <Text style={{ fontSize: 15, color: '#196450', lineHeight: 24, fontWeight: '500' }}>"{(latestResult as any).transcription}"</Text>
+              </View>
+            </View>
+          </Animated.View>
+        )}
+
         {/* Buttons */}
         <Animated.View entering={FadeInUp.duration(500).delay(400)} style={styles.actionsContainer}>
           <TouchableOpacity
@@ -235,12 +258,12 @@ export default function ResultScreen() {
             disabled={isSaving || isGenerating}
           >
             {isSaving ? (
-               <ActivityIndicator color="#FFFFFF" size="small" />
+              <ActivityIndicator color="#FFFFFF" size="small" />
             ) : (
-               <>
-                 <Text style={styles.primaryBtnText}>Save &amp; See Exercises</Text>
-                 <Text style={{ fontSize: 16, marginLeft: 6 }}>👉</Text>
-               </>
+              <>
+                <Text style={styles.primaryBtnText}>Save &amp; See Exercises</Text>
+                <Text style={{ fontSize: 16, marginLeft: 6 }}>👉</Text>
+              </>
             )}
           </TouchableOpacity>
 
