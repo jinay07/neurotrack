@@ -502,10 +502,13 @@ export default function DashboardScreen() {
               ))}
             </View>
 
-            <TouchableOpacity style={styles.giftBanner}>
+            <TouchableOpacity 
+              style={styles.giftBanner}
+              onPress={() => router.push('/(tabs)/streaks' as any)}
+            >
               <MaterialCommunityIcons name="gift-outline" size={18} color="#196450" />
               <Text style={styles.giftBannerText}>
-                Take 2 tests to unlock your first badge
+                Maintain a 2-day streak to earn your first milestone badge!
               </Text>
               <MaterialCommunityIcons name="arrow-right-circle-outline" size={20} color="#196450" />
             </TouchableOpacity>

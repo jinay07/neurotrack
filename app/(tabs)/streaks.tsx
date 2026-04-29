@@ -1,717 +1,498 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { useNavigation, useRouter } from 'expo-router';
+import React, { useCallback, useRef, useMemo, useEffect } from 'react';
 import {
-  Animated,
-  Easing,
-  Platform,
-  Pressable,
-  SafeAreaView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-  useWindowDimensions,
+  View, Text, TouchableOpacity, StyleSheet,
+  Dimensions, Platform, Animated,
 } from 'react-native';
-import type { ScrollView as RNScrollView } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import Svg, { Polygon, Path, Defs, LinearGradient as SvgGradient, Stop } from 'react-native-svg';
+import { useAppStore, calculateStreakAndPoints } from '../../store/useAppStore';
 
-const HERO_TOP_FADE_RATIO = 0.22;
-const HERO_TRANSLATE_RATIO = 0.5;
-const HERO_BADGE_OFFSET = 110;
-const PEEK_SIZE = 90;
+const { width, height } = Dimensions.get('window');
+const ITEM_HEIGHT = 300;
 
-type DayData = {
-  day: number;
-  completed: boolean;
-  isToday: boolean;
-  progress: number;
-  milestone: boolean;
-};
+// Days that use hexagon icon (milestone days)
+const HEXAGON_DAYS = new Set([2, 5, 7, 10, 12, 14, 17, 19, 21, 24, 26, 28]);
 
-function getDaysInMonth(now = new Date()) {
+function getDaysInCurrentMonth() {
+  const now = new Date();
   return new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
 }
 
-function isMilestone(day: number) {
-  return day === 2 || day === 5 || day % 7 === 0 || (day > 7 && day % 5 === 0);
+function buildDaysList() {
+  const count = getDaysInCurrentMonth();
+  const days: Array<{ id: string; dayNum: number; isHexagon: boolean }> = [];
+  for (let i = 1; i <= count; i++) {
+    days.push({ id: String(i), dayNum: i, isHexagon: HEXAGON_DAYS.has(i) });
+  }
+  return days;
 }
 
-function buildMonthData(): DayData[] {
-  const now = new Date();
-  const totalDays = getDaysInMonth(now);
-  const today = now.getDate();
+// ─── SVG Components ──────────────────────────────────────────────────────────
 
-  return Array.from({ length: totalDays }, (_, index) => {
-    const day = index + 1;
-    return {
-      day,
-      completed: day < today,
-      isToday: day === today,
-      progress: day < today ? 100 : day === today ? 45 : 0,
-      milestone: isMilestone(day),
-    };
-  });
+function LightningBoltBadge({ size = 180 }: { size?: number }) {
+  const s = size;
+  return (
+    <View style={{ width: s, height: s * 1.11, alignItems: 'center', justifyContent: 'center' }}>
+      <Svg width={s} height={s * 1.11} viewBox="0 0 180 200">
+        <Defs>
+          <SvgGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#ffffff" stopOpacity="1" />
+            <Stop offset="1" stopColor="#e8eaf6" stopOpacity="1" />
+          </SvgGradient>
+        </Defs>
+        <Polygon points="90,8 170,52 170,148 90,192 10,148 10,52" fill="url(#hg)" stroke="#1a237e" strokeWidth="6" />
+        <Path d="M102,30 L68,100 L92,100 L78,170 L112,90 L88,90 Z" fill="#1a237e" opacity="0.15" />
+        <Path d="M100,32 L66,102 L90,102 L76,168 L110,88 L86,88 Z" fill="#1a237e" />
+      </Svg>
+    </View>
+  );
 }
 
-function clamp(value: number, min: number, max: number) {
-  return Math.max(min, Math.min(max, value));
+function SmallLightningBadge() {
+  return (
+    <View style={styles.smallHexContainer}>
+      <Svg width={50} height={55} viewBox="0 0 180 200">
+        <Defs>
+          <SvgGradient id="hg2" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#ffffff" stopOpacity="1" />
+            <Stop offset="1" stopColor="#e8eaf6" stopOpacity="1" />
+          </SvgGradient>
+        </Defs>
+        <Polygon points="90,8 170,52 170,148 90,192 10,148 10,52" fill="url(#hg2)" stroke="#ffffff" strokeWidth="8" />
+        <Path d="M100,32 L66,102 L90,102 L76,168 L110,88 L86,88 Z" fill="#1a237e" />
+      </Svg>
+    </View>
+  );
 }
 
-const Sparkle = ({ size, style }: { size: number; style?: object }) => (
-  <View style={[styles.sparkleBox, { width: size, height: size }, style]}>
-    <View style={[styles.sparkleStroke, { width: size * 0.12, height: size }]} />
-    <View style={[styles.sparkleStroke, { width: size, height: size * 0.12 }]} />
-    <View
-      style={[
-        styles.sparkleDiagonal,
-        {
-          width: size * 0.1,
-          height: size * 0.75,
-          transform: [{ rotate: '45deg' }],
-        },
-      ]}
-    />
-    <View
-      style={[
-        styles.sparkleDiagonal,
-        {
-          width: size * 0.1,
-          height: size * 0.75,
-          transform: [{ rotate: '-45deg' }],
-        },
-      ]}
-    />
-  </View>
-);
-
-const LightningIcon = ({ size = 24, color = '#203A9D' }: { size?: number; color?: string }) => (
-  <View style={{ width: size, height: size * 1.35, alignItems: 'center', justifyContent: 'center' }}>
-    <View
-      style={{
-        width: 0,
-        height: 0,
-        borderLeftWidth: size * 0.38,
-        borderRightWidth: size * 0.14,
-        borderBottomWidth: size * 0.62,
-        borderStyle: 'solid',
-        borderLeftColor: 'transparent',
-        borderRightColor: 'transparent',
-        borderBottomColor: color,
-        marginBottom: -size * 0.06,
-      }}
-    />
-    <View
-      style={{
-        width: 0,
-        height: 0,
-        borderLeftWidth: size * 0.14,
-        borderRightWidth: size * 0.38,
-        borderTopWidth: size * 0.62,
-        borderStyle: 'solid',
-        borderLeftColor: 'transparent',
-        borderRightColor: 'transparent',
-        borderTopColor: color,
-      }}
-    />
-  </View>
-);
-
-const LockIcon = ({ size = 24, color = '#fff' }: { size?: number; color?: string }) => (
-  <View style={{ width: size, height: size * 1.15, alignItems: 'center', justifyContent: 'center' }}>
-    <View
-      style={{
-        width: size * 0.55,
-        height: size * 0.45,
-        borderTopLeftRadius: size * 0.28,
-        borderTopRightRadius: size * 0.28,
-        borderWidth: size * 0.12,
-        borderColor: color,
-        borderBottomWidth: 0,
-        marginBottom: -size * 0.04,
-      }}
-    />
-    <View
-      style={{
-        width: size * 0.88,
-        height: size * 0.62,
-        backgroundColor: color,
-        borderRadius: size * 0.1,
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
-    >
-      <View
-        style={{
-          width: size * 0.18,
-          height: size * 0.18,
-          borderRadius: size * 0.09,
-          backgroundColor: 'rgba(0,0,0,0.22)',
-        }}
-      />
+function SparkleIcon({ style }: { style?: object }) {
+  return (
+    <View style={[styles.sparkleStar, style]}>
+      <View style={styles.sparkleH} /><View style={styles.sparkleV} />
+      <View style={styles.sparkleDiag1} /><View style={styles.sparkleDiag2} />
     </View>
-  </View>
-);
+  );
+}
 
-const HexShape = ({
-  size,
-  fillColor,
-  borderColor,
-  children,
-}: {
-  size: number;
-  fillColor: string;
-  borderColor?: string;
-  children?: React.ReactNode;
-}) => (
-  <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-    {borderColor ? (
-      <>
-        <View style={{ position: 'absolute', width: size + 7, height: (size + 7) * 0.58, backgroundColor: borderColor }} />
-        <View style={{ position: 'absolute', width: (size + 7) * 0.866, height: (size + 7) * 0.866, backgroundColor: borderColor, transform: [{ rotate: '30deg' }], borderRadius: 5 }} />
-        <View style={{ position: 'absolute', width: (size + 7) * 0.866, height: (size + 7) * 0.866, backgroundColor: borderColor, transform: [{ rotate: '-30deg' }], borderRadius: 5 }} />
-      </>
-    ) : null}
+function CityScape() {
+  const W = width; const H = 160;
+  const arcCy = H + 55, arcRx = W * 0.56, arcRy = 72;
+  const arcBase = (x: number) => {
+    const ratio = Math.min(Math.abs(x - W / 2) / arcRx, 1);
+    return arcCy - arcRy * Math.sqrt(1 - ratio * ratio);
+  };
+  const buildings = [
+    { cx: W * 0.01, bw: 44, bh: 95 }, { cx: W * 0.06, bw: 30, bh: 68 },
+    { cx: W * 0.13, bw: 38, bh: 82 }, { cx: W * 0.19, bw: 26, bh: 58 },
+    { cx: W * 0.25, bw: 34, bh: 70 }, { cx: W * 0.31, bw: 22, bh: 44 },
+    { cx: W * 0.38, bw: 28, bh: 38 }, { cx: W * 0.44, bw: 20, bh: 30 },
+    { cx: W * 0.50, bw: 26, bh: 28 }, { cx: W * 0.56, bw: 20, bh: 30 },
+    { cx: W * 0.62, bw: 28, bh: 38 }, { cx: W * 0.69, bw: 22, bh: 44 },
+    { cx: W * 0.75, bw: 34, bh: 70 }, { cx: W * 0.81, bw: 26, bh: 58 },
+    { cx: W * 0.87, bw: 38, bh: 82 }, { cx: W * 0.94, bw: 30, bh: 68 },
+    { cx: W * 0.99, bw: 44, bh: 95 },
+  ];
+  const trees = [W * 0.28, W * 0.35, W * 0.65, W * 0.72];
+  const clouds = [{ cx: W * 0.12, cy: 28 }, { cx: W * 0.38, cy: 18 }, { cx: W * 0.72, cy: 22 }];
+  const bf = 'rgba(55,71,160,0.55)', bf2 = 'rgba(63,81,181,0.35)', tf = 'rgba(70,90,200,0.45)', cf = 'rgba(255,255,255,0.18)';
+  return (
+    <Svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+      <Path d={`M0,${H} L0,${arcBase(0)} ${buildings.map(b => `L${b.cx},${arcBase(b.cx)}`).join(' ')} L${W},${arcBase(W)} L${W},${H} Z`} fill={bf2} />
+      {buildings.map((b, i) => { const base = arcBase(b.cx), top = base - b.bh * 0.7, left = b.cx - b.bw * 0.6, bw = b.bw * 1.2; return <Path key={`b${i}`} d={`M${left},${base} L${left},${top} L${left + bw},${top} L${left + bw},${base} Z`} fill={bf2} />; })}
+      {buildings.map((b, i) => { const base = arcBase(b.cx), top = base - b.bh, left = b.cx - b.bw / 2; return <Path key={`f${i}`} d={`M${left},${base} L${left},${top} L${left + b.bw},${top} L${left + b.bw},${base} Z`} fill={bf} />; })}
+      {trees.map((tx, i) => { const base = arcBase(tx); return <Path key={`t${i}`} d={`M${tx},${base} L${tx},${base - 22} M${tx - 9},${base - 14} Q${tx},${base - 34} ${tx + 9},${base - 14} Z`} stroke={tf} strokeWidth="3" fill={tf} />; })}
+      {clouds.map((c, i) => <Path key={`c${i}`} d={`M${c.cx - 18},${c.cy + 8} Q${c.cx - 18},${c.cy - 2} ${c.cx - 8},${c.cy - 2} Q${c.cx - 6},${c.cy - 14} ${c.cx + 4},${c.cy - 12} Q${c.cx + 8},${c.cy - 20} ${c.cx + 18},${c.cy - 14} Q${c.cx + 28},${c.cy - 12} ${c.cx + 24},${c.cy - 2} Q${c.cx + 30},${c.cy} ${c.cx + 28},${c.cy + 8} Z`} fill={cf} />)}
+    </Svg>
+  );
+}
 
-    <View style={{ position: 'absolute', width: size, height: size * 0.58, backgroundColor: fillColor }} />
-    <View style={{ position: 'absolute', width: size * 0.866, height: size * 0.866, backgroundColor: fillColor, transform: [{ rotate: '30deg' }], borderRadius: 4 }} />
-    <View style={{ position: 'absolute', width: size * 0.866, height: size * 0.866, backgroundColor: fillColor, transform: [{ rotate: '-30deg' }], borderRadius: 4 }} />
+// ─── List Items ───────────────────────────────────────────────────────────────
 
-    <View style={{ zIndex: 10 }}>{children}</View>
-  </View>
-);
+const LINE_H = 32;
+const ICON_AREA = 160; // height reserved for icon
+const TEXT_AREA = 80;  // height reserved for text below icon
 
-const CityBuildings = () => (
-  <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', height: 110 }}>
-    {[32, 25, 40, 28, 48, 35, 26, 42, 30, 22, 38].map((h, i) => (
-      <View
-        key={i}
-        style={{
-          width: i === 4 ? 50 : 30,
-          height: h,
-          backgroundColor: 'rgba(255,255,255,0.16)',
-          marginHorizontal: 2,
-          borderTopLeftRadius: 3,
-          borderTopRightRadius: 3,
-          alignSelf: 'flex-end',
-        }}
-      />
-    ))}
-    <View style={{ position: 'absolute', bottom: -4, left: 18 }}>
-      <View style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: 'rgba(255,255,255,0.18)' }} />
-      <View style={{ width: 2, height: 8, backgroundColor: 'rgba(255,255,255,0.18)', alignSelf: 'center' }} />
-    </View>
-    <View style={{ position: 'absolute', bottom: -4, right: 24 }}>
-      <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(255,255,255,0.18)' }} />
-      <View style={{ width: 2, height: 10, backgroundColor: 'rgba(255,255,255,0.18)', alignSelf: 'center' }} />
-    </View>
-  </View>
-);
+// StartItem: shows big lightning bolt on blue screen, shrinks to small hex + "Start" label when scrolled
+const StartItem = React.memo(({ scrollY }: { scrollY: Animated.Value }) => {
+  const idx = 0;
+  const centeredAt = 0;
+  const iRange = [(idx - 1) * ITEM_HEIGHT, idx * ITEM_HEIGHT, (idx + 1) * ITEM_HEIGHT];
 
-const StartBadge = () => (
-  <View style={{ alignItems: 'center', paddingTop: 18, paddingBottom: 6 }}>
-    <HexShape size={66} fillColor="#FFFFFF" borderColor="#3949AB">
-      <LightningIcon size={22} color="#3949AB" />
-    </HexShape>
-    <Text style={styles.startLabel}>Start</Text>
-  </View>
-);
+  const scale = scrollY.interpolate({ inputRange: iRange, outputRange: [0.38, 1, 0.38], extrapolate: 'clamp' });
+  const blueContentOpacity = scrollY.interpolate({ inputRange: [0, ITEM_HEIGHT * 0.4], outputRange: [1, 0], extrapolate: 'clamp' });
+  const smallStateOpacity = scrollY.interpolate({ inputRange: [0, ITEM_HEIGHT * 0.45], outputRange: [0, 1], extrapolate: 'clamp' });
 
-const HeroSection = ({ scrollY, height }: { scrollY: Animated.Value; height: number }) => {
-  const opacity = scrollY.interpolate({
-    inputRange: [0, height * HERO_TOP_FADE_RATIO],
-    outputRange: [1, 0],
-    extrapolate: 'clamp',
-  });
-
-  const translateY = scrollY.interpolate({
-    inputRange: [0, height * HERO_TRANSLATE_RATIO],
-    outputRange: [0, -45],
-    extrapolate: 'clamp',
+  const itemTranslateY = scrollY.interpolate({
+    inputRange: [centeredAt, centeredAt + ITEM_HEIGHT],
+    outputRange: [0, 45],
+    extrapolate: 'clamp'
   });
 
   return (
-    <View style={StyleSheet.absoluteFill}>
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: '#5C6BC0' }]} />
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: '#3949AB', opacity: 0.48 }]} />
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: '#22338D', opacity: 0.18 }]} />
-
-      <Animated.View style={{ flex: 1, alignItems: 'center', paddingTop: 96, opacity, transform: [{ translateY }] }}>
-        <Text style={styles.heroTitle}>Welcome to Health Streaks!</Text>
-
-        <View style={styles.heroBadgeWrap}>
-          <View style={styles.heroBadgeGlow} />
-          <HexShape size={168} fillColor="#FFFFFF" borderColor="#203A9D">
-            <View style={{ marginTop: 4 }}>
-              <LightningIcon size={54} color="#203A9D" />
-            </View>
-          </HexShape>
-        </View>
-
-        <Text style={styles.heroTitle2}>Restart your Streak</Text>
-        <Text style={styles.heroBody}>Start tracking again to earn points</Text>
-
-        <Pressable style={styles.faqButton} android_ripple={{ color: 'rgba(57,73,171,0.12)' }}>
+    <Animated.View style={[styles.itemContainer, { transform: [{ translateY: itemTranslateY }] }]}>
+      {/* Big blue-screen state */}
+      <Animated.View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center', opacity: blueContentOpacity }]} pointerEvents="none">
+        <Animated.View style={{ transform: [{ scale }] }}>
+          <LightningBoltBadge size={180} />
+        </Animated.View>
+        <Text style={styles.restartTitle}>Restart your Streak</Text>
+        <Text style={styles.restartSubtitle}>Start tracking again to earn points</Text>
+        <TouchableOpacity style={styles.faqButton} activeOpacity={0.85}>
           <Text style={styles.faqText}>FAQ</Text>
-        </Pressable>
+        </TouchableOpacity>
       </Animated.View>
 
-      <Sparkle size={16} style={{ position: 'absolute', top: 220, left: 50 }} />
-      <Sparkle size={20} style={{ position: 'absolute', top: 215, right: 45 }} />
-      <Sparkle size={12} style={{ position: 'absolute', top: 320, left: 35 }} />
-      <Sparkle size={14} style={{ position: 'absolute', top: 360, right: 38 }} />
-      <Sparkle size={10} style={{ position: 'absolute', top: 290, left: 100 }} />
-      <Sparkle size={12} style={{ position: 'absolute', top: 295, right: 95 }} />
-
-      <View style={{ position: 'absolute', bottom: 180, left: 30, width: 50, height: 22, borderRadius: 11, backgroundColor: 'rgba(255,255,255,0.18)' }} />
-      <View style={{ position: 'absolute', bottom: 187, left: 55, width: 30, height: 16, borderRadius: 8, backgroundColor: 'rgba(255,255,255,0.18)' }} />
-      <View style={{ position: 'absolute', bottom: 178, right: 60, width: 40, height: 18, borderRadius: 9, backgroundColor: 'rgba(255,255,255,0.18)' }} />
-
-      <View style={{ position: 'absolute', bottom: 70, left: 0, right: 0 }}>
-        <CityBuildings />
-      </View>
-
-      <View style={styles.heroDay1Wrap}>
-        <View style={styles.heroLockCircle}>
-          <LockIcon size={22} color="#FFFFFF" />
+      {/* Small state (when scrolled) */}
+      <Animated.View style={[StyleSheet.absoluteFill, { alignItems: 'center', opacity: smallStateOpacity }]} pointerEvents="none">
+        {/* Line above positioned at absolute top */}
+        <Animated.View style={[styles.line, { position: 'absolute', top: 0, opacity: smallStateOpacity }]} />
+        
+        <View style={{ marginTop: 86, alignItems: 'center' }}>
+          <SmallLightningBadge />
+          <Text style={[styles.smallLabel, { marginTop: 4, transform: [{ scale: 0.8 }] }]}>Start</Text>
         </View>
-        <Text style={styles.heroDay1Text}>Day 1</Text>
-      </View>
-
-      <View style={styles.heroBottomLine} />
-    </View>
+      </Animated.View>
+    </Animated.View>
   );
-};
+});
 
-const DayNode = ({
-  day,
-  active,
-  nodeHeight,
-}: {
-  day: number;
-  active: boolean;
-  nodeHeight: number;
+const DayItem = React.memo(({ item, index, scrollY, currentStreak }: {
+  item: { id: string; dayNum: number; isHexagon: boolean };
+  index: number;
+  scrollY: Animated.Value;
+  currentStreak: number;
 }) => {
-  const milestone = isMilestone(day);
-  const animValue = useRef(new Animated.Value(active ? 1 : 0)).current;
-  const subtitleOpacity = useRef(new Animated.Value(active ? 1 : 0)).current;
-  const prevActive = useRef(active);
+  const centeredAt = index * ITEM_HEIGHT;
+  const isUnlocked = item.dayNum <= currentStreak;
+  const iconName = isUnlocked ? "checkmark-sharp" : "lock-closed";
 
-  useEffect(() => {
-    if (prevActive.current === active) return;
-    prevActive.current = active;
+  const subTextOpacity = scrollY.interpolate({
+    inputRange: [centeredAt - 80, centeredAt, centeredAt + 80],
+    outputRange: [0, 1, 0], extrapolate: 'clamp',
+  });
 
-    if (active) {
-      Animated.spring(animValue, {
-        toValue: 1,
-        useNativeDriver: true,
-        tension: 55,
-        friction: 7,
-      }).start();
+  // Icon cross-fade: small ↔ big
+  const bigIconOpacity = scrollY.interpolate({
+    inputRange: [centeredAt - 80, centeredAt, centeredAt + 80],
+    outputRange: [0, 1, 0], extrapolate: 'clamp',
+  });
+  const smallIconOpacity = scrollY.interpolate({
+    inputRange: [centeredAt - 80, centeredAt, centeredAt + 80],
+    outputRange: [1, 0, 1], extrapolate: 'clamp',
+  });
 
-      subtitleOpacity.setValue(0);
-      const timer = setTimeout(() => {
-        Animated.timing(subtitleOpacity, {
-          toValue: 1,
-          duration: 380,
-          easing: Easing.out(Easing.cubic),
-          useNativeDriver: true,
-        }).start();
-      }, 340);
+  // Text color crossfade to support useNativeDriver: true
+  const whiteTextOpacity = item.dayNum === 1
+    ? scrollY.interpolate({ inputRange: [0, ITEM_HEIGHT * 0.4], outputRange: [1, 0], extrapolate: 'clamp' })
+    : 0;
+  const blackTextOpacity = item.dayNum === 1
+    ? scrollY.interpolate({ inputRange: [0, ITEM_HEIGHT * 0.4], outputRange: [0, 1], extrapolate: 'clamp' })
+    : 1;
 
-      return () => clearTimeout(timer);
-    }
+  // Line color crossfade
+  const whiteLineOpacity = index <= 1
+    ? scrollY.interpolate({ inputRange: [0, ITEM_HEIGHT * 0.6], outputRange: [1, 0], extrapolate: 'clamp' })
+    : 0;
+  const grayLineOpacity = index <= 1
+    ? scrollY.interpolate({ inputRange: [0, ITEM_HEIGHT * 0.6], outputRange: [0, 1], extrapolate: 'clamp' })
+    : 1;
 
-    Animated.spring(animValue, {
-      toValue: 0,
-      useNativeDriver: true,
-      tension: 70,
-      friction: 8,
-    }).start();
-    subtitleOpacity.setValue(0);
-  }, [active, animValue, subtitleOpacity]);
+  const lineAboveOpacity = scrollY.interpolate({
+    inputRange: [centeredAt - ITEM_HEIGHT, centeredAt, centeredAt + ITEM_HEIGHT],
+    outputRange: [0, 0, 1], extrapolate: 'clamp',
+  });
 
-  const LARGE = milestone ? 152 : 165;
-  const SMALL = milestone ? 50 : 46;
-  const scale = animValue.interpolate({ inputRange: [0, 1], outputRange: [SMALL / LARGE, 1] });
-  const labelScale = animValue.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1.35] });
-  const labelTranslateY = animValue.interpolate({ inputRange: [0, 1], outputRange: [0, 7] });
+  const lineBelowOpacity = scrollY.interpolate({
+    inputRange: [centeredAt - ITEM_HEIGHT, centeredAt, centeredAt + ITEM_HEIGHT],
+    outputRange: [1, 0, 0], extrapolate: 'clamp',
+  });
 
-  const subtitle = milestone
-    ? `Earn ${day} points on achieving milestone`
-    : 'Keep tracking to unlock your streak';
+  const itemTranslateY = index === 1
+    ? scrollY.interpolate({
+        inputRange: [0, centeredAt, centeredAt + ITEM_HEIGHT],
+        outputRange: [0, 0, 45], // Day 1 strictly anchors at 0 on blue screen, only moves down when above center
+        extrapolate: 'clamp'
+      })
+    : scrollY.interpolate({
+        inputRange: [centeredAt - ITEM_HEIGHT, centeredAt, centeredAt + ITEM_HEIGHT],
+        outputRange: [-45, 0, 45],
+        extrapolate: 'clamp'
+      });
+
+  // Translate text up closer to small icon when uncentered
+  const textTranslateY = scrollY.interpolate({
+    inputRange: [(index - 1) * ITEM_HEIGHT, centeredAt, (index + 1) * ITEM_HEIGHT],
+    outputRange: [-60, 0, -60],
+    extrapolate: 'clamp',
+  });
+
+  let subText = '';
+  if (isUnlocked) {
+    subText = item.isHexagon ? `Earned ${item.dayNum} points!` : 'Streak unlocked!';
+  } else {
+    subText = item.isHexagon
+      ? `Earn ${item.dayNum} points on achieving milestone`
+      : 'Keep tracking to unlock your streak';
+  }
 
   return (
-    <View style={[styles.nodeWrap, { height: nodeHeight }]}>
-      <Animated.View style={{ transform: [{ scale }], alignItems: 'center', justifyContent: 'center' }}>
-        {milestone ? (
-          <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-            {active ? <View style={styles.orangeGlow} /> : null}
-            <HexShape size={LARGE} fillColor={active ? '#F5A623' : '#C8A84B'}>
-              <LockIcon size={LARGE * 0.34} color="#FFFFFF" />
-            </HexShape>
-          </View>
+    <Animated.View style={[styles.itemContainer, { transform: [{ translateY: itemTranslateY }] }]}>
+      {/* Line above */}
+      <Animated.View style={[styles.lineAbove, { opacity: lineAboveOpacity, backgroundColor: 'transparent' }]}>
+        <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.7)', borderRadius: 1, opacity: whiteLineOpacity }]} />
+        <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: '#d0d0d0', borderRadius: 1, opacity: grayLineOpacity }]} />
+      </Animated.View>
+
+      {/* Icon area */}
+      <View style={styles.iconArea}>
+        {item.isHexagon ? (
+          <>
+            {/* Small hexagon */}
+            <Animated.View style={[styles.absoluteCenter, { opacity: smallIconOpacity }]}>
+              <View style={styles.smallHexWrap}>
+                <Svg width={50} height={55} viewBox="0 0 80 90" style={{ position: 'absolute' }}>
+                  <Polygon points="40,5 75,25 75,65 40,85 5,65 5,25" fill="#ffb74d" stroke="#ffffff" strokeWidth="4" />
+                </Svg>
+                <Ionicons name={iconName} size={18} color="#ffffff" />
+              </View>
+            </Animated.View>
+            {/* Big hexagon */}
+            <Animated.View style={[styles.absoluteCenter, { opacity: bigIconOpacity }]}>
+              <View style={styles.bigHexWrap}>
+                <Svg width={160} height={180} viewBox="0 0 80 90" style={{ position: 'absolute' }}>
+                  <Defs>
+                    <SvgGradient id={`hxg${item.id}`} x1="0" y1="0" x2="1" y2="1">
+                      <Stop offset="0" stopColor="#ffca6b" stopOpacity="1" />
+                      <Stop offset="1" stopColor="#f5920a" stopOpacity="1" />
+                    </SvgGradient>
+                  </Defs>
+                  <Polygon points="40,5 75,25 75,65 40,85 5,65 5,25" fill={`url(#hxg${item.id})`} stroke="#ffffff" strokeWidth="2" />
+                </Svg>
+                <Ionicons name={iconName} size={52} color="#ffffff" />
+              </View>
+            </Animated.View>
+          </>
         ) : (
-          <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-            {active ? <View style={styles.greyGlow} /> : null}
-            <View style={[styles.lockCircle, { width: LARGE, height: LARGE, borderRadius: LARGE / 2, backgroundColor: active ? '#9E9E9E' : '#B0BEC5' }]}>
-              <LockIcon size={LARGE * 0.37} color="#FFFFFF" />
-            </View>
-          </View>
+          <>
+            {/* Small circle */}
+            <Animated.View style={[styles.absoluteCenter, { opacity: smallIconOpacity }]}>
+              <View style={styles.smallCircle}>
+                <Ionicons name={iconName} size={18} color="#ffffff" />
+              </View>
+            </Animated.View>
+            {/* Big circle */}
+            <Animated.View style={[styles.absoluteCenter, { opacity: bigIconOpacity }]}>
+              <LinearGradient colors={['#dde3e8', '#b0bec5']} style={styles.bigCircle}>
+                <Ionicons name={iconName} size={58} color="#ffffff" />
+              </LinearGradient>
+            </Animated.View>
+          </>
         )}
-      </Animated.View>
+      </View>
 
-      <Animated.Text
-        style={[
-          styles.dayLabel,
-          active && styles.dayLabelFocused,
-          {
-            transform: [{ scale: labelScale }, { translateY: labelTranslateY }],
-            opacity: active ? 1 : 0.9,
-          },
-        ]}
-      >
-        Day {day}
-      </Animated.Text>
-
-      {active ? (
-        <Animated.Text style={[styles.daySubtitle, { opacity: subtitleOpacity }]}>
-          {subtitle}
+      {/* Text area */}
+      <Animated.View style={[styles.textArea, { transform: [{ translateY: textTranslateY }] }]}>
+        <View style={{ width: '100%', alignItems: 'center' }}>
+          <Animated.Text style={[styles.dayLabel, { color: '#ffffff', position: 'absolute', opacity: whiteTextOpacity }]}>
+            {`Day ${item.dayNum}`}
+          </Animated.Text>
+          <Animated.Text style={[styles.dayLabel, { color: '#111111', opacity: blackTextOpacity }]}>
+            {`Day ${item.dayNum}`}
+          </Animated.Text>
+        </View>
+        <Animated.Text style={[styles.subText, { opacity: subTextOpacity }]}>
+          {subText}
         </Animated.Text>
-      ) : null}
-    </View>
-  );
-};
-
-const TopChrome = ({ scrollY, height }: { scrollY: Animated.Value; height: number }) => {
-  const heroOpacity = scrollY.interpolate({
-    inputRange: [0, height * HERO_TOP_FADE_RATIO],
-    outputRange: [1, 0],
-    extrapolate: 'clamp',
-  });
-
-  const timelineOpacity = scrollY.interpolate({
-    inputRange: [height * 0.65, height],
-    outputRange: [0, 1],
-    extrapolate: 'clamp',
-  });
-
-  return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <Animated.View style={[styles.chromeLayer, { opacity: heroOpacity }]}>
-        <View style={styles.chromeLeft}>
-          <View style={[styles.backArrow, styles.backArrowLight]} />
-        </View>
-        <View style={styles.chromeRight}>
-          <View style={[styles.infoRing, styles.infoRingLight]}>
-            <Text style={[styles.infoText, styles.infoTextLight]}>i</Text>
-          </View>
-        </View>
+        
+        {/* Line below */}
+        <Animated.View style={[styles.lineBelow, { opacity: lineBelowOpacity, position: 'absolute', top: 48, backgroundColor: 'transparent' }]}>
+          <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.7)', borderRadius: 1, opacity: whiteLineOpacity }]} />
+          <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: '#d0d0d0', borderRadius: 1, opacity: grayLineOpacity }]} />
+        </Animated.View>
       </Animated.View>
-
-      <Animated.View style={[styles.chromeLayer, { opacity: timelineOpacity }]}>
-        <View style={styles.chromeLeft}>
-          <View style={styles.backArrow} />
-        </View>
-        <View style={styles.chromeRight}>
-          <View style={styles.infoRing}>
-            <Text style={styles.infoText}>i</Text>
-          </View>
-        </View>
-      </Animated.View>
-    </View>
+    </Animated.View>
   );
-};
+});
 
-export default function StreaksScreen() {
-  const { height } = useWindowDimensions();
+// ─── Main Screen ──────────────────────────────────────────────────────────────
+
+export default function Streaks() {
+  const navigation = useNavigation();
+  const router = useRouter();
   const scrollY = useRef(new Animated.Value(0)).current;
-  const scrollRef = useRef<RNScrollView | null>(null);
-  const [activeDay, setActiveDay] = useState<number | null>(null);
+  const days = useMemo(() => buildDaysList(), []);
+  const flatListRef = useRef<any>(null);
+  
+  const { exerciseLogs } = useAppStore();
+  const { streak } = useMemo(() => calculateStreakAndPoints(exerciseLogs), [exerciseLogs]);
 
-  const days = useMemo(() => buildMonthData(), []);
-  const nodeHeight = Math.max(1, height - PEEK_SIZE * 2);
+  const scrollToTop = () => {
+    flatListRef.current?.scrollToOffset({ offset: 0, animated: true });
+  };
 
-  const onScroll = useCallback(
-    (e: any) => {
-      const y = e.nativeEvent.contentOffset.y;
-      const pastHero = y - height;
-
-      if (pastHero < 0) {
-        setActiveDay(null);
-        return;
-      }
-
-      const relY = pastHero + height / 2 - HERO_BADGE_OFFSET;
-      const idx = Math.round(relY / nodeHeight);
-      const day = clamp(idx + 1, 1, days.length);
-      setActiveDay(day);
-    },
-    [days.length, height, nodeHeight]
+  useFocusEffect(
+    useCallback(() => {
+      navigation.getParent()?.setOptions({ tabBarStyle: { display: 'none' } });
+      return () => navigation.getParent()?.setOptions({ tabBarStyle: undefined });
+    }, [navigation])
   );
+
+  const whiteBgOpacity = scrollY.interpolate({ inputRange: [0, ITEM_HEIGHT * 0.7], outputRange: [0, 1], extrapolate: 'clamp' });
+  const blueElOpacity = scrollY.interpolate({ inputRange: [0, ITEM_HEIGHT * 0.45], outputRange: [1, 0], extrapolate: 'clamp' });
+
+  const headerLineOpacity = scrollY.interpolate({ inputRange: [0, ITEM_HEIGHT * 0.5], outputRange: [0, 1], extrapolate: 'clamp' });
 
   return (
     <View style={styles.container}>
-      <StatusBar translucent backgroundColor="transparent" barStyle="light-content" />
-      <SafeAreaView style={styles.safeArea}>
-        <TopChrome scrollY={scrollY} height={height} />
-        <Animated.ScrollView
-          ref={scrollRef}
-          style={{ flex: 1 }}
-          showsVerticalScrollIndicator={false}
-          scrollEventThrottle={16}
-          onScroll={Animated.event(
-            [{ nativeEvent: { contentOffset: { y: scrollY } } }],
-            {
-              useNativeDriver: false,
-              listener: onScroll,
-            }
-          )}
-        >
-          <View style={{ height }}>
-            <HeroSection scrollY={scrollY} height={height} />
-          </View>
+      <LinearGradient colors={['#7986cb', '#5c6bc0', '#3f51b5']} style={StyleSheet.absoluteFill} start={{ x: 0.3, y: 0 }} end={{ x: 0.7, y: 1 }} />
 
-          <View style={styles.timelineWrap}>
-            <StartBadge />
-            <View style={styles.connector} />
+      {/* Cityscape */}
+      <Animated.View style={{ position: 'absolute', bottom: 0, width: '100%', opacity: blueElOpacity }}>
+        <CityScape />
+      </Animated.View>
 
-            {days.map((item) => (
-              <View key={item.day} style={{ alignItems: 'center' }}>
-                <DayNode day={item.day} active={activeDay === item.day} nodeHeight={nodeHeight} />
-                {item.day < days.length ? <View style={styles.connector} /> : null}
-              </View>
-            ))}
+      {/* White BG overlay */}
+      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: '#f8f8f8', opacity: whiteBgOpacity }]} />
 
-            <View style={{ height: height * 0.5 }} />
-          </View>
-        </Animated.ScrollView>
-      </SafeAreaView>
+      {/* Sparkles */}
+      <Animated.View style={{ position: 'absolute', width: '100%', height: '100%', opacity: blueElOpacity }} pointerEvents="none">
+        <SparkleIcon style={{ position: 'absolute', top: 120, left: width * 0.1 }} />
+        <SparkleIcon style={{ position: 'absolute', top: 140, right: width * 0.08 }} />
+        <SparkleIcon style={{ position: 'absolute', bottom: 230, left: width * 0.15 }} />
+        <SparkleIcon style={{ position: 'absolute', bottom: 210, right: width * 0.12 }} />
+        <SparkleIcon style={{ position: 'absolute', top: '45%', left: width * 0.04 }} />
+        <SparkleIcon style={{ position: 'absolute', top: '40%', right: width * 0.04 }} />
+      </Animated.View>
+
+      {/* Blue-screen title */}
+      <Animated.View style={{ position: 'absolute', top: Platform.OS === 'android' ? 100 : 120, width: '100%', alignItems: 'center', opacity: blueElOpacity }} pointerEvents="none">
+        <Text style={styles.title}>Welcome to Health Streaks!</Text>
+      </Animated.View>
+
+      {/* Header: back + line + info */}
+      <View style={[styles.headerWrapper, { top: Platform.OS === 'android' ? 40 : 56 }]}>
+        <TouchableOpacity onPress={() => router.back()} style={styles.headerButton}>
+          <Animated.View style={{ opacity: blueElOpacity, position: 'absolute' }}>
+            <Ionicons name="chevron-back" size={26} color="#ffffff" />
+          </Animated.View>
+          <Animated.View style={{ opacity: headerLineOpacity }}>
+            <Ionicons name="chevron-back" size={26} color="#000000" />
+          </Animated.View>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.headerButton} onPress={scrollToTop}>
+          <Animated.View style={{ opacity: blueElOpacity, position: 'absolute' }}>
+            <Ionicons name="information-circle-outline" size={26} color="#ffffff" />
+          </Animated.View>
+          <Animated.View style={{ opacity: headerLineOpacity }}>
+            <MaterialCommunityIcons name="chevron-triple-up" size={26} color="#000000" />
+          </Animated.View>
+        </TouchableOpacity>
+      </View>
+
+      {/* Scroll list */}
+      <Animated.FlatList
+        ref={flatListRef}
+        data={[{ id: '__start__' }, ...days] as any[]}
+        keyExtractor={(item: any) => item.id}
+        showsVerticalScrollIndicator={false}
+        snapToInterval={ITEM_HEIGHT}
+        decelerationRate="fast"
+        bounces={false}
+        scrollEventThrottle={16}
+        contentContainerStyle={{
+          paddingTop: height / 2 - ITEM_HEIGHT / 2,
+          paddingBottom: height / 2 - ITEM_HEIGHT / 2,
+        }}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true })}
+        renderItem={({ item, index }: { item: any; index: number }) => {
+          if (item.id === '__start__') return <StartItem scrollY={scrollY} />;
+          return <DayItem item={item} index={index} scrollY={scrollY} currentStreak={streak} />;
+        }}
+      />
     </View>
   );
 }
 
+// ─── Styles ───────────────────────────────────────────────────────────────────
+
+const SPARKLE_SIZE = 10;
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#5C6BC0',
+  container: { flex: 1 },
+  headerWrapper: {
+    position: 'absolute', width: '100%', zIndex: 10,
+    flexDirection: 'row', justifyContent: 'space-between',
+    alignItems: 'center', paddingHorizontal: 16,
   },
-  safeArea: {
-    flex: 1,
-    backgroundColor: '#5C6BC0',
+  headerButton: { width: 36, height: 36, justifyContent: 'center', alignItems: 'center' },
+  title: { color: '#ffffff', fontSize: 22, fontWeight: '500', textAlign: 'center', paddingHorizontal: 20 },
+
+  itemContainer: {
+    height: ITEM_HEIGHT, width, alignItems: 'center',
+    justifyContent: 'center', overflow: 'visible',
+  },
+  iconArea: {
+    width: 170, height: ICON_AREA,
+    alignItems: 'center', justifyContent: 'center',
+  },
+  absoluteCenter: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
+  textArea: { width: '100%', alignItems: 'center', paddingTop: 10, minHeight: TEXT_AREA },
+
+  lineAbove: { width: 1, height: 20, borderRadius: 1, marginBottom: -15, marginTop: 10 },
+  lineBelow: { width: 1, height: 20, borderRadius: 1, marginTop: -5 },
+  line: { width: 1, height: 20, backgroundColor: '#d0d0d0', borderRadius: 1 },
+
+  // Small icons
+  smallCircle: {
+    width: 50, height: 50, borderRadius: 25,
+    backgroundColor: 'rgba(180,190,210,0.65)',
+    alignItems: 'center', justifyContent: 'center',
+    borderWidth: 2, borderColor: '#ffffff',
+    shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 6, elevation: 6,
+  },
+  smallHexWrap: { 
+    width: 50, height: 55, alignItems: 'center', justifyContent: 'center',
+    shadowColor: '#f5920a', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.25, shadowRadius: 6, elevation: 6,
+  },
+  smallHexContainer: { 
+    width: 50, height: 55, alignItems: 'center', justifyContent: 'center',
+    shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 6, elevation: 6,
   },
 
-  // top chrome
-  chromeLayer: {
-    ...StyleSheet.absoluteFillObject,
-    zIndex: 50,
+  // Big icons (centered)
+  bigCircle: {
+    width: 160, height: 160, borderRadius: 80,
+    alignItems: 'center', justifyContent: 'center',
+    borderWidth: 6, borderColor: '#ffffff',
+    shadowColor: '#000', shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.18, shadowRadius: 12, elevation: 10,
   },
-  chromeLeft: {
-    position: 'absolute',
-    top: Platform.OS === 'android' ? 10 : 4,
-    left: 12,
-    width: 30,
-    height: 30,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  chromeRight: {
-    position: 'absolute',
-    top: Platform.OS === 'android' ? 10 : 4,
-    right: 12,
-    width: 30,
-    height: 30,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  backArrowLight: {
-    borderColor: '#FFFFFF',
-  },
-  infoRingLight: {
-    borderColor: 'rgba(255,255,255,0.9)',
-  },
-  infoTextLight: {
-    color: '#FFFFFF',
-  },
-  backArrow: {
-    width: 12,
-    height: 12,
-    borderLeftWidth: 2,
-    borderBottomWidth: 2,
-    borderColor: '#FFFFFF',
-    transform: [{ rotate: '45deg' }],
-    marginLeft: 3,
-  },
-  infoRing: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.9)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  infoText: {
-    color: '#FFFFFF',
-    fontSize: 10,
-    fontWeight: '600',
-    marginTop: -1,
+  bigHexWrap: {
+    width: 160, height: 180,
+    alignItems: 'center', justifyContent: 'center',
+    shadowColor: '#f5920a', shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.35, shadowRadius: 10, elevation: 10,
   },
 
-  // hero
-  heroTitle: {
-    fontSize: 22,
-    fontWeight: '400',
-    color: '#FFFFFF',
-    textAlign: 'center',
-    letterSpacing: 0.2,
-  },
-  heroBadgeWrap: {
-    marginTop: 44,
-    marginBottom: 28,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  heroBadgeGlow: {
-    position: 'absolute',
-    width: 210,
-    height: 210,
-    borderRadius: 105,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-  },
-  heroTitle2: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#FFFFFF',
-    textAlign: 'center',
-  },
-  heroBody: {
-    fontSize: 14,
-    color: 'rgba(255,255,255,0.82)',
-    textAlign: 'center',
-    marginTop: 6,
-  },
-  faqButton: {
-    marginTop: 22,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 30,
-    paddingHorizontal: 52,
-    paddingVertical: 14,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.12,
-    shadowRadius: 8,
-    elevation: 4,
-  },
-  faqText: {
-    fontSize: 15,
-    fontWeight: '700',
-    color: '#3949AB',
-    letterSpacing: 1.5,
-  },
-  heroDay1Wrap: {
-    position: 'absolute',
-    bottom: 56,
-    alignSelf: 'center',
-    alignItems: 'center',
-  },
-  heroLockCircle: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: 'rgba(150,160,210,0.55)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  heroDay1Text: {
-    color: 'rgba(255,255,255,0.9)',
-    fontSize: 13,
-    marginTop: 6,
-  },
-  heroBottomLine: {
-    position: 'absolute',
-    bottom: 10,
-    alignSelf: 'center',
-    width: 1.5,
-    height: 40,
-    backgroundColor: 'rgba(255,255,255,0.45)',
-  },
+  // Labels
+  dayLabel: { fontSize: 18, fontWeight: '500', textAlign: 'center' },
+  subText: { fontSize: 13, color: '#444', textAlign: 'center', marginTop: 6, paddingHorizontal: 20 },
+  smallLabel: { fontSize: 13, fontWeight: '500', color: '#111', marginTop: 4 },
 
-  // timeline
-  timelineWrap: {
-    backgroundColor: '#FFFFFF',
-    alignItems: 'center',
-  },
-  startLabel: {
-    fontSize: 14,
-    color: '#555555',
-    marginTop: 8,
-    fontWeight: '400',
-  },
-  connector: {
-    width: 1.5,
-    height: 24,
-    backgroundColor: '#E0E0E0',
-  },
-  nodeWrap: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dayLabel: {
-    fontSize: 14,
-    color: '#999999',
-    marginTop: 10,
-    fontWeight: '400',
-    textAlign: 'center',
-  },
-  dayLabelFocused: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: '#1A1A1A',
-    marginTop: 18,
-  },
-  daySubtitle: {
-    fontSize: 14,
-    color: '#666666',
-    textAlign: 'center',
-    marginTop: 6,
-    paddingHorizontal: 50,
-    lineHeight: 21,
-  },
-  lockCircle: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#808080',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.3,
-    shadowRadius: 20,
-    elevation: 8,
-  },
-  orangeGlow: {
-    position: 'absolute',
-    width: 200,
-    height: 200,
-    borderRadius: 100,
-    backgroundColor: 'rgba(245,166,35,0.18)',
-  },
-  greyGlow: {
-    position: 'absolute',
-    width: 180,
-    height: 180,
-    borderRadius: 90,
-    backgroundColor: 'rgba(176,190,197,0.22)',
-  },
+  // Blue-screen elements
+  restartTitle: { color: '#ffffff', fontSize: 22, fontWeight: '700', textAlign: 'center', marginTop: 12 },
+  restartSubtitle: { color: 'rgba(255,255,255,0.85)', fontSize: 15, textAlign: 'center', marginTop: 6, marginBottom: 24 },
+  faqButton: { alignSelf: 'center', backgroundColor: '#ffffff', borderRadius: 30, paddingVertical: 13, paddingHorizontal: 36 },
+  faqText: { color: '#3f51b5', fontSize: 16, fontWeight: '600', letterSpacing: 1 },
 
-  // hero sparkles
-  sparkleBox: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  sparkleStroke: {
-    position: 'absolute',
-    backgroundColor: 'rgba(255,255,255,0.75)',
-    borderRadius: 2,
-  },
-  sparkleDiagonal: {
-    position: 'absolute',
-    backgroundColor: 'rgba(255,255,255,0.45)',
-    borderRadius: 2,
-  },
+  // Sparkles
+  sparkleStar: { width: SPARKLE_SIZE, height: SPARKLE_SIZE, alignItems: 'center', justifyContent: 'center' },
+  sparkleH: { position: 'absolute', width: SPARKLE_SIZE, height: 2, backgroundColor: 'rgba(255,255,255,0.7)', borderRadius: 1 },
+  sparkleV: { position: 'absolute', width: 2, height: SPARKLE_SIZE, backgroundColor: 'rgba(255,255,255,0.7)', borderRadius: 1 },
+  sparkleDiag1: { position: 'absolute', width: 7, height: 1.5, backgroundColor: 'rgba(255,255,255,0.5)', borderRadius: 1, transform: [{ rotate: '45deg' }] },
+  sparkleDiag2: { position: 'absolute', width: 7, height: 1.5, backgroundColor: 'rgba(255,255,255,0.5)', borderRadius: 1, transform: [{ rotate: '-45deg' }] },
 });

@@ -7,6 +7,9 @@ import { useRouter } from 'expo-router';
 import { AddSheetOverlay } from '../../app/(tabs)/add';
 
 export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
+  const activeRoute = state.routes[state.index]?.name;
+  if (activeRoute === 'streaks') return null;
+
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const [isAddVisible, setIsAddVisible] = React.useState(false);
