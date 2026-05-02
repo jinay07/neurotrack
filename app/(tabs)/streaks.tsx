@@ -2,9 +2,11 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useNavigation, useRouter } from 'expo-router';
 import React, { useCallback, useRef, useMemo, useEffect } from 'react';
 import {
-  View, Text, TouchableOpacity, StyleSheet,
+  View, TouchableOpacity, StyleSheet,
   Dimensions, Platform, Animated,
 } from 'react-native';
+import { Text } from '../../components/ui/TextFix';
+const AnimatedText = Animated.createAnimatedComponent(Text);
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import Svg, { Polygon, Path, Defs, LinearGradient as SvgGradient, Stop } from 'react-native-svg';
@@ -296,16 +298,16 @@ const DayItem = React.memo(({ item, index, scrollY, currentStreak }: {
       {/* Text area */}
       <Animated.View style={[styles.textArea, { transform: [{ translateY: textTranslateY }] }]}>
         <View style={{ width: '100%', alignItems: 'center' }}>
-          <Animated.Text style={[styles.dayLabel, { color: '#ffffff', position: 'absolute', opacity: whiteTextOpacity }]}>
+          <AnimatedText style={[styles.dayLabel, { color: '#ffffff', position: 'absolute', opacity: whiteTextOpacity }]}>
             {`Day ${item.dayNum}`}
-          </Animated.Text>
-          <Animated.Text style={[styles.dayLabel, { color: '#111111', opacity: blackTextOpacity }]}>
+          </AnimatedText>
+          <AnimatedText style={[styles.dayLabel, { color: '#111111', opacity: blackTextOpacity }]}>
             {`Day ${item.dayNum}`}
-          </Animated.Text>
+          </AnimatedText>
         </View>
-        <Animated.Text style={[styles.subText, { opacity: subTextOpacity }]}>
+        <AnimatedText style={[styles.subText, { opacity: subTextOpacity }]}>
           {subText}
-        </Animated.Text>
+        </AnimatedText>
         
         {/* Line below */}
         <Animated.View style={[styles.lineBelow, { opacity: lineBelowOpacity, position: 'absolute', top: 48, backgroundColor: 'transparent' }]}>

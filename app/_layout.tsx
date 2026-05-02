@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Text, TextInput } from 'react-native';
 import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
 import {
@@ -14,6 +15,26 @@ import { StatusBar } from 'expo-status-bar';
 import { Colors } from '../constants/colors';
 
 SplashScreen.preventAutoHideAsync();
+
+// ── Android text-clipping fix ─────────────────────────────────────────────────
+// On Android, custom fonts (like Nunito) add extra internal padding that causes
+// text to be clipped at the top/bottom. Setting includeFontPadding: false
+// globally prevents this across the entire app.
+if ((Text as any).defaultProps == null) {
+  (Text as any).defaultProps = {};
+}
+(Text as any).defaultProps.style = [
+  { includeFontPadding: false },
+  (Text as any).defaultProps.style,
+];
+
+if ((TextInput as any).defaultProps == null) {
+  (TextInput as any).defaultProps = {};
+}
+(TextInput as any).defaultProps.style = [
+  { includeFontPadding: false },
+  (TextInput as any).defaultProps.style,
+];
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({

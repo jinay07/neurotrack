@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import {
   View,
-  Text,
-  TextInput,
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
@@ -14,6 +12,7 @@ import {
 import { useRouter, Link } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Text, TextInput } from '../../components/ui/TextFix';
 import { signUp, signInWithGoogle } from '../../services/firebase/auth';
 import { Colors } from '../../constants/colors';
 

@@ -59,8 +59,8 @@ export default function DashboardScreen() {
   const slideAnim = useRef(new Animated.Value(screenHeight * 0.46)).current;
 
   const MONTH_NAMES = [
-    'January','February','March','April','May','June',
-    'July','August','September','October','November','December',
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
   ];
 
   const formatDisplayDate = (d: Date) => {
@@ -137,7 +137,7 @@ export default function DashboardScreen() {
   };
 
   const renderDays = () => {
-    const daysInMonth  = new Date(calYear, calMonth + 1, 0).getDate();
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
     const firstWeekDay = new Date(calYear, calMonth, 1).getDay();
     const cells: React.ReactElement[] = [];
 
@@ -149,11 +149,11 @@ export default function DashboardScreen() {
       const date = new Date(calYear, calMonth, day);
       date.setHours(0, 0, 0, 0);
 
-      const isFuture   = date > todayBase;
+      const isFuture = date > todayBase;
       const isBeforeSignup = date < signInBase;
       const isDisabled = isFuture || isBeforeSignup;
       const isSelected = pendingDate.toDateString() === date.toDateString();
-      const isToday    = date.toDateString() === todayBase.toDateString();
+      const isToday = date.toDateString() === todayBase.toDateString();
 
       cells.push(
         <TouchableOpacity
@@ -177,7 +177,7 @@ export default function DashboardScreen() {
             <Text
               style={[
                 calStyles.dayText,
-                isSelected  && calStyles.dayTextSelected,
+                isSelected && calStyles.dayTextSelected,
                 isDisabled && calStyles.dayTextDisabled,
               ]}
             >
@@ -238,10 +238,10 @@ export default function DashboardScreen() {
   };
 
   const categoriesList = [
-    { id: 'dyslexia',   title: 'Reading',     subtitle: 'Reading & Spelling', icon: 'book-open-variant', color: '#E8F5E9', iconColor: '#2E7D32' },
-    { id: 'dysgraphia', title: 'Handwriting',  subtitle: 'Writing Analysis',   icon: 'lead-pencil',       color: '#FFF3E0', iconColor: '#EF6C00' },
-    { id: 'asd',        title: 'Social',       subtitle: 'Social Patterns',    icon: 'puzzle-outline',    color: '#E3F2FD', iconColor: '#1565C0' },
-    { id: 'adhd',       title: 'Focus',        subtitle: 'Focus & Attention',  icon: 'lightning-bolt',    color: '#FCE4EC', iconColor: '#C2185B' },
+    { id: 'dyslexia', title: 'Reading', subtitle: 'Reading & Spelling', icon: 'book-open-variant', color: '#E8F5E9', iconColor: '#2E7D32' },
+    { id: 'dysgraphia', title: 'Handwriting', subtitle: 'Writing Analysis', icon: 'lead-pencil', color: '#FFF3E0', iconColor: '#EF6C00' },
+    { id: 'asd', title: 'Social', subtitle: 'Social Patterns', icon: 'puzzle-outline', color: '#E3F2FD', iconColor: '#1565C0' },
+    { id: 'adhd', title: 'Focus', subtitle: 'Focus & Attention', icon: 'lightning-bolt', color: '#FCE4EC', iconColor: '#C2185B' },
   ];
 
   const calculateOverallProgress = () => {
@@ -267,12 +267,12 @@ export default function DashboardScreen() {
 
   const getProgressColor = (v: number) => {
     if (v > 100) return '#C62828';
-    if (v > 60)  return '#2E7D32';
+    if (v > 60) return '#2E7D32';
     return '#FFD600';
   };
 
   const overallProgress = calculateOverallProgress();
-  const progressColor   = getProgressColor(overallProgress);
+  const progressColor = getProgressColor(overallProgress);
 
   return (
     <View style={styles.container}>
@@ -502,7 +502,7 @@ export default function DashboardScreen() {
               ))}
             </View>
 
-            <TouchableOpacity 
+            <TouchableOpacity
               style={styles.giftBanner}
               onPress={() => router.push('/(tabs)/streaks' as any)}
             >
@@ -608,8 +608,8 @@ export default function DashboardScreen() {
                         test.riskLevel === 'High'
                           ? '#FFEBEE'
                           : test.riskLevel === 'Medium'
-                          ? '#FFF3E0'
-                          : '#E8F5E9',
+                            ? '#FFF3E0'
+                            : '#E8F5E9',
                     },
                   ]}
                 >
@@ -621,8 +621,8 @@ export default function DashboardScreen() {
                           test.riskLevel === 'High'
                             ? '#C62828'
                             : test.riskLevel === 'Medium'
-                            ? '#EF6C00'
-                            : '#2E7D32',
+                              ? '#EF6C00'
+                              : '#2E7D32',
                       },
                     ]}
                   >
