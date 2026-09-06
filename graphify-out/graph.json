@@ -1,0 +1,2964 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "babel.config.js",
+      "file_type": "code",
+      "source_file": "babel.config.js",
+      "source_location": "L1",
+      "id": "babel_config_js",
+      "community": 15,
+      "norm_label": "babel.config.js"
+    },
+    {
+      "label": "expo-env.d.ts",
+      "file_type": "code",
+      "source_file": "expo-env.d.ts",
+      "source_location": "L1",
+      "id": "expo_env_d_ts",
+      "community": 16,
+      "norm_label": "expo-env.d.ts"
+    },
+    {
+      "label": "firebase.config.js",
+      "file_type": "code",
+      "source_file": "firebase.config.js",
+      "source_location": "L1",
+      "id": "firebase_config_js",
+      "community": 17,
+      "norm_label": "firebase.config.js"
+    },
+    {
+      "label": "gemini.config.js",
+      "file_type": "code",
+      "source_file": "gemini.config.js",
+      "source_location": "L1",
+      "id": "gemini_config_js",
+      "community": 18,
+      "norm_label": "gemini.config.js"
+    },
+    {
+      "label": "tailwind.config.js",
+      "file_type": "code",
+      "source_file": "tailwind.config.js",
+      "source_location": "L1",
+      "id": "tailwind_config_js",
+      "community": 19,
+      "norm_label": "tailwind.config.js"
+    },
+    {
+      "label": "index.tsx",
+      "file_type": "code",
+      "source_file": "app/index.tsx",
+      "source_location": "L1",
+      "id": "app_index_tsx",
+      "community": 10,
+      "norm_label": "index.tsx"
+    },
+    {
+      "label": "profile.tsx",
+      "file_type": "code",
+      "source_file": "app/profile.tsx",
+      "source_location": "L1",
+      "id": "app_profile_tsx",
+      "community": 6,
+      "norm_label": "profile.tsx"
+    },
+    {
+      "label": "ProfileScreen()",
+      "file_type": "code",
+      "source_file": "app/profile.tsx",
+      "source_location": "L11",
+      "id": "app_profile_profilescreen",
+      "community": 6,
+      "norm_label": "profilescreen()"
+    },
+    {
+      "label": "progress.tsx",
+      "file_type": "code",
+      "source_file": "app/progress.tsx",
+      "source_location": "L1",
+      "id": "app_progress_tsx",
+      "community": 5,
+      "norm_label": "progress.tsx"
+    },
+    {
+      "label": "getTotalDays()",
+      "file_type": "code",
+      "source_file": "app/progress.tsx",
+      "source_location": "L22",
+      "id": "app_progress_gettotaldays",
+      "community": 5,
+      "norm_label": "gettotaldays()"
+    },
+    {
+      "label": "getDayProgress()",
+      "file_type": "code",
+      "source_file": "app/progress.tsx",
+      "source_location": "L33",
+      "id": "app_progress_getdayprogress",
+      "community": 5,
+      "norm_label": "getdayprogress()"
+    },
+    {
+      "label": "getMetricSummary()",
+      "file_type": "code",
+      "source_file": "app/progress.tsx",
+      "source_location": "L62",
+      "id": "app_progress_getmetricsummary",
+      "community": 5,
+      "norm_label": "getmetricsummary()"
+    },
+    {
+      "label": "getRiskColors()",
+      "file_type": "code",
+      "source_file": "app/progress.tsx",
+      "source_location": "L72",
+      "id": "app_progress_getriskcolors",
+      "community": 5,
+      "norm_label": "getriskcolors()"
+    },
+    {
+      "label": "calculateProgress()",
+      "file_type": "code",
+      "source_file": "app/progress.tsx",
+      "source_location": "L78",
+      "id": "app_progress_calculateprogress",
+      "community": 5,
+      "norm_label": "calculateprogress()"
+    },
+    {
+      "label": "getProgressColor()",
+      "file_type": "code",
+      "source_file": "app/progress.tsx",
+      "source_location": "L86",
+      "id": "app_progress_getprogresscolor",
+      "community": 5,
+      "norm_label": "getprogresscolor()"
+    },
+    {
+      "label": "getSelectedDateLogs()",
+      "file_type": "code",
+      "source_file": "app/progress.tsx",
+      "source_location": "L92",
+      "id": "app_progress_getselecteddatelogs",
+      "community": 5,
+      "norm_label": "getselecteddatelogs()"
+    },
+    {
+      "label": "calculateDailyOverallProgress()",
+      "file_type": "code",
+      "source_file": "app/progress.tsx",
+      "source_location": "L97",
+      "id": "app_progress_calculatedailyoverallprogress",
+      "community": 5,
+      "norm_label": "calculatedailyoverallprogress()"
+    },
+    {
+      "label": "getDailyCategoryProgress()",
+      "file_type": "code",
+      "source_file": "app/progress.tsx",
+      "source_location": "L103",
+      "id": "app_progress_getdailycategoryprogress",
+      "community": 5,
+      "norm_label": "getdailycategoryprogress()"
+    },
+    {
+      "label": "_layout.tsx",
+      "file_type": "code",
+      "source_file": "app/_layout.tsx",
+      "source_location": "L1",
+      "id": "app_layout_tsx",
+      "community": 10,
+      "norm_label": "_layout.tsx"
+    },
+    {
+      "label": "RootLayout()",
+      "file_type": "code",
+      "source_file": "app/_layout.tsx",
+      "source_location": "L39",
+      "id": "app_layout_rootlayout",
+      "community": 10,
+      "norm_label": "rootlayout()"
+    },
+    {
+      "label": "login.tsx",
+      "file_type": "code",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L1",
+      "id": "app_auth_login_tsx",
+      "community": 0,
+      "norm_label": "login.tsx"
+    },
+    {
+      "label": "GoogleBrandIcon()",
+      "file_type": "code",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L23",
+      "id": "auth_login_googlebrandicon",
+      "community": 0,
+      "norm_label": "googlebrandicon()"
+    },
+    {
+      "label": "FacebookBrandIcon()",
+      "file_type": "code",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L32",
+      "id": "auth_login_facebookbrandicon",
+      "community": 0,
+      "norm_label": "facebookbrandicon()"
+    },
+    {
+      "label": "handleToggleSignIn()",
+      "file_type": "code",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L56",
+      "id": "auth_login_handletogglesignin",
+      "community": 0,
+      "norm_label": "handletogglesignin()"
+    },
+    {
+      "label": "handleEmailContinue()",
+      "file_type": "code",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L68",
+      "id": "auth_login_handleemailcontinue",
+      "community": 0,
+      "norm_label": "handleemailcontinue()"
+    },
+    {
+      "label": "handlePhoneContinue()",
+      "file_type": "code",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L101",
+      "id": "auth_login_handlephonecontinue",
+      "community": 0,
+      "norm_label": "handlephonecontinue()"
+    },
+    {
+      "label": "handleGoogleLogin()",
+      "file_type": "code",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L109",
+      "id": "auth_login_handlegooglelogin",
+      "community": 0,
+      "norm_label": "handlegooglelogin()"
+    },
+    {
+      "label": "onboarding.tsx",
+      "file_type": "code",
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L1",
+      "id": "app_auth_onboarding_tsx",
+      "community": 7,
+      "norm_label": "onboarding.tsx"
+    },
+    {
+      "label": "toggle()",
+      "file_type": "code",
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L191",
+      "id": "auth_onboarding_toggle",
+      "community": 7,
+      "norm_label": "toggle()"
+    },
+    {
+      "label": "validateStep()",
+      "file_type": "code",
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L368",
+      "id": "auth_onboarding_validatestep",
+      "community": 7,
+      "norm_label": "validatestep()"
+    },
+    {
+      "label": "handleNext()",
+      "file_type": "code",
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L418",
+      "id": "auth_onboarding_handlenext",
+      "community": 7,
+      "norm_label": "handlenext()"
+    },
+    {
+      "label": "handleFinish()",
+      "file_type": "code",
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L427",
+      "id": "auth_onboarding_handlefinish",
+      "community": 7,
+      "norm_label": "handlefinish()"
+    },
+    {
+      "label": "profile-setup.tsx",
+      "file_type": "code",
+      "source_file": "app/(auth)/profile-setup.tsx",
+      "source_location": "L1",
+      "id": "app_auth_profile_setup_tsx",
+      "community": 7,
+      "norm_label": "profile-setup.tsx"
+    },
+    {
+      "label": "handleSave()",
+      "file_type": "code",
+      "source_file": "app/(auth)/profile-setup.tsx",
+      "source_location": "L18",
+      "id": "auth_profile_setup_handlesave",
+      "community": 7,
+      "norm_label": "handlesave()"
+    },
+    {
+      "label": "signup.tsx",
+      "file_type": "code",
+      "source_file": "app/(auth)/signup.tsx",
+      "source_location": "L1",
+      "id": "app_auth_signup_tsx",
+      "community": 0,
+      "norm_label": "signup.tsx"
+    },
+    {
+      "label": "handleSignup()",
+      "file_type": "code",
+      "source_file": "app/(auth)/signup.tsx",
+      "source_location": "L26",
+      "id": "auth_signup_handlesignup",
+      "community": 0,
+      "norm_label": "handlesignup()"
+    },
+    {
+      "label": "handleGoogleSignup()",
+      "file_type": "code",
+      "source_file": "app/(auth)/signup.tsx",
+      "source_location": "L46",
+      "id": "auth_signup_handlegooglesignup",
+      "community": 0,
+      "norm_label": "handlegooglesignup()"
+    },
+    {
+      "label": "_layout.tsx",
+      "file_type": "code",
+      "source_file": "app/(auth)/_layout.tsx",
+      "source_location": "L1",
+      "id": "app_auth_layout_tsx",
+      "community": 13,
+      "norm_label": "_layout.tsx"
+    },
+    {
+      "label": "AuthLayout()",
+      "file_type": "code",
+      "source_file": "app/(auth)/_layout.tsx",
+      "source_location": "L4",
+      "id": "auth_layout_authlayout",
+      "community": 13,
+      "norm_label": "authlayout()"
+    },
+    {
+      "label": "add.tsx",
+      "file_type": "code",
+      "source_file": "app/(tabs)/add.tsx",
+      "source_location": "L1",
+      "id": "app_tabs_add_tsx",
+      "community": 11,
+      "norm_label": "add.tsx"
+    },
+    {
+      "label": "closeSheet()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/add.tsx",
+      "source_location": "L58",
+      "id": "tabs_add_closesheet",
+      "community": 11,
+      "norm_label": "closesheet()"
+    },
+    {
+      "label": "handleActionPress()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/add.tsx",
+      "source_location": "L69",
+      "id": "tabs_add_handleactionpress",
+      "community": 11,
+      "norm_label": "handleactionpress()"
+    },
+    {
+      "label": "dashboard.tsx",
+      "file_type": "code",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L1",
+      "id": "app_tabs_dashboard_tsx",
+      "community": 1,
+      "norm_label": "dashboard.tsx"
+    },
+    {
+      "label": "DashboardScreen()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L26",
+      "id": "tabs_dashboard_dashboardscreen",
+      "community": 1,
+      "norm_label": "dashboardscreen()"
+    },
+    {
+      "label": "loadData()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L198",
+      "id": "tabs_dashboard_loaddata",
+      "community": 1,
+      "norm_label": "loaddata()"
+    },
+    {
+      "label": "onRefresh()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L234",
+      "id": "tabs_dashboard_onrefresh",
+      "community": 1,
+      "norm_label": "onrefresh()"
+    },
+    {
+      "label": "calculateOverallProgress()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L247",
+      "id": "tabs_dashboard_calculateoverallprogress",
+      "community": 1,
+      "norm_label": "calculateoverallprogress()"
+    },
+    {
+      "label": "getCatProgress()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L255",
+      "id": "tabs_dashboard_getcatprogress",
+      "community": 1,
+      "norm_label": "getcatprogress()"
+    },
+    {
+      "label": "getProgressColor()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L268",
+      "id": "tabs_dashboard_getprogresscolor",
+      "community": 1,
+      "norm_label": "getprogresscolor()"
+    },
+    {
+      "label": "exercises.tsx",
+      "file_type": "code",
+      "source_file": "app/(tabs)/exercises.tsx",
+      "source_location": "L1",
+      "id": "app_tabs_exercises_tsx",
+      "community": 1,
+      "norm_label": "exercises.tsx"
+    },
+    {
+      "label": "handleComplete()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/exercises.tsx",
+      "source_location": "L29",
+      "id": "tabs_exercises_handlecomplete",
+      "community": 1,
+      "norm_label": "handlecomplete()"
+    },
+    {
+      "label": "streaks.tsx",
+      "file_type": "code",
+      "source_file": "app/(tabs)/streaks.tsx",
+      "source_location": "L1",
+      "id": "app_tabs_streaks_tsx",
+      "community": 6,
+      "norm_label": "streaks.tsx"
+    },
+    {
+      "label": "getDaysInCurrentMonth()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/streaks.tsx",
+      "source_location": "L21",
+      "id": "tabs_streaks_getdaysincurrentmonth",
+      "community": 6,
+      "norm_label": "getdaysincurrentmonth()"
+    },
+    {
+      "label": "buildDaysList()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/streaks.tsx",
+      "source_location": "L26",
+      "id": "tabs_streaks_builddayslist",
+      "community": 6,
+      "norm_label": "builddayslist()"
+    },
+    {
+      "label": "arcBase()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/streaks.tsx",
+      "source_location": "L85",
+      "id": "tabs_streaks_arcbase",
+      "community": 6,
+      "norm_label": "arcbase()"
+    },
+    {
+      "label": "scrollToTop()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/streaks.tsx",
+      "source_location": "L334",
+      "id": "tabs_streaks_scrolltotop",
+      "community": 6,
+      "norm_label": "scrolltotop()"
+    },
+    {
+      "label": "tests.tsx",
+      "file_type": "code",
+      "source_file": "app/(tabs)/tests.tsx",
+      "source_location": "L1",
+      "id": "app_tabs_tests_tsx",
+      "community": 2,
+      "norm_label": "tests.tsx"
+    },
+    {
+      "label": "_layout.tsx",
+      "file_type": "code",
+      "source_file": "app/(tabs)/_layout.tsx",
+      "source_location": "L1",
+      "id": "app_tabs_layout_tsx",
+      "community": 14,
+      "norm_label": "_layout.tsx"
+    },
+    {
+      "label": "TabLayout()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/_layout.tsx",
+      "source_location": "L4",
+      "id": "tabs_layout_tablayout",
+      "community": 14,
+      "norm_label": "tablayout()"
+    },
+    {
+      "label": "[disorder].tsx",
+      "file_type": "code",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L1",
+      "id": "app_results_disorder_tsx",
+      "community": 3,
+      "norm_label": "[disorder].tsx"
+    },
+    {
+      "label": "fetchExplanation()",
+      "file_type": "code",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L45",
+      "id": "results_disorder_fetchexplanation",
+      "community": 3,
+      "norm_label": "fetchexplanation()"
+    },
+    {
+      "label": "handleSaveAndContinue()",
+      "file_type": "code",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L63",
+      "id": "results_disorder_handlesaveandcontinue",
+      "community": 3,
+      "norm_label": "handlesaveandcontinue()"
+    },
+    {
+      "label": "getMetricCards()",
+      "file_type": "code",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L80",
+      "id": "results_disorder_getmetriccards",
+      "community": 3,
+      "norm_label": "getmetriccards()"
+    },
+    {
+      "label": "getInsightsList()",
+      "file_type": "code",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L129",
+      "id": "results_disorder_getinsightslist",
+      "community": 3,
+      "norm_label": "getinsightslist()"
+    },
+    {
+      "label": "adhd.tsx",
+      "file_type": "code",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L1",
+      "id": "app_tests_adhd_tsx",
+      "community": 4,
+      "norm_label": "adhd.tsx"
+    },
+    {
+      "label": "startReactionRound()",
+      "file_type": "code",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L49",
+      "id": "tests_adhd_startreactionround",
+      "community": 4,
+      "norm_label": "startreactionround()"
+    },
+    {
+      "label": "handleReactionTap()",
+      "file_type": "code",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L61",
+      "id": "tests_adhd_handlereactiontap",
+      "community": 4,
+      "norm_label": "handlereactiontap()"
+    },
+    {
+      "label": "seqLengthForLevel()",
+      "file_type": "code",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L107",
+      "id": "tests_adhd_seqlengthforlevel",
+      "community": 4,
+      "norm_label": "seqlengthforlevel()"
+    },
+    {
+      "label": "startMemoryRound()",
+      "file_type": "code",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L109",
+      "id": "tests_adhd_startmemoryround",
+      "community": 4,
+      "norm_label": "startmemoryround()"
+    },
+    {
+      "label": "handleMemoryTap()",
+      "file_type": "code",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L131",
+      "id": "tests_adhd_handlememorytap",
+      "community": 4,
+      "norm_label": "handlememorytap()"
+    },
+    {
+      "label": "handleSubmit()",
+      "file_type": "code",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L200",
+      "id": "tests_adhd_handlesubmit",
+      "community": 4,
+      "norm_label": "handlesubmit()"
+    },
+    {
+      "label": "avgReactionMs()",
+      "file_type": "code",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L226",
+      "id": "tests_adhd_avgreactionms",
+      "community": 4,
+      "norm_label": "avgreactionms()"
+    },
+    {
+      "label": "asd.tsx",
+      "file_type": "code",
+      "source_file": "app/tests/asd.tsx",
+      "source_location": "L1",
+      "id": "app_tests_asd_tsx",
+      "community": 8,
+      "norm_label": "asd.tsx"
+    },
+    {
+      "label": "handleSelectOption()",
+      "file_type": "code",
+      "source_file": "app/tests/asd.tsx",
+      "source_location": "L26",
+      "id": "tests_asd_handleselectoption",
+      "community": 8,
+      "norm_label": "handleselectoption()"
+    },
+    {
+      "label": "handleNext()",
+      "file_type": "code",
+      "source_file": "app/tests/asd.tsx",
+      "source_location": "L32",
+      "id": "tests_asd_handlenext",
+      "community": 8,
+      "norm_label": "handlenext()"
+    },
+    {
+      "label": "handleBack()",
+      "file_type": "code",
+      "source_file": "app/tests/asd.tsx",
+      "source_location": "L40",
+      "id": "tests_asd_handleback",
+      "community": 8,
+      "norm_label": "handleback()"
+    },
+    {
+      "label": "handleSubmit()",
+      "file_type": "code",
+      "source_file": "app/tests/asd.tsx",
+      "source_location": "L48",
+      "id": "tests_asd_handlesubmit",
+      "community": 8,
+      "norm_label": "handlesubmit()"
+    },
+    {
+      "label": "dysgraphia.tsx",
+      "file_type": "code",
+      "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L1",
+      "id": "app_tests_dysgraphia_tsx",
+      "community": 9,
+      "norm_label": "dysgraphia.tsx"
+    },
+    {
+      "label": "pickImage()",
+      "file_type": "code",
+      "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L21",
+      "id": "tests_dysgraphia_pickimage",
+      "community": 9,
+      "norm_label": "pickimage()"
+    },
+    {
+      "label": "takePhoto()",
+      "file_type": "code",
+      "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L30",
+      "id": "tests_dysgraphia_takephoto",
+      "community": 9,
+      "norm_label": "takephoto()"
+    },
+    {
+      "label": "handleSubmit()",
+      "file_type": "code",
+      "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L40",
+      "id": "tests_dysgraphia_handlesubmit",
+      "community": 9,
+      "norm_label": "handlesubmit()"
+    },
+    {
+      "label": "dyslexia.tsx",
+      "file_type": "code",
+      "source_file": "app/tests/dyslexia.tsx",
+      "source_location": "L1",
+      "id": "app_tests_dyslexia_tsx",
+      "community": 2,
+      "norm_label": "dyslexia.tsx"
+    },
+    {
+      "label": "startRecording()",
+      "file_type": "code",
+      "source_file": "app/tests/dyslexia.tsx",
+      "source_location": "L52",
+      "id": "tests_dyslexia_startrecording",
+      "community": 2,
+      "norm_label": "startrecording()"
+    },
+    {
+      "label": "stopRecording()",
+      "file_type": "code",
+      "source_file": "app/tests/dyslexia.tsx",
+      "source_location": "L73",
+      "id": "tests_dyslexia_stoprecording",
+      "community": 2,
+      "norm_label": "stoprecording()"
+    },
+    {
+      "label": "handleSubmit()",
+      "file_type": "code",
+      "source_file": "app/tests/dyslexia.tsx",
+      "source_location": "L101",
+      "id": "tests_dyslexia_handlesubmit",
+      "community": 2,
+      "norm_label": "handlesubmit()"
+    },
+    {
+      "label": "Badge.tsx",
+      "file_type": "code",
+      "source_file": "components/ui/Badge.tsx",
+      "source_location": "L1",
+      "id": "components_ui_badge_tsx",
+      "community": 20,
+      "norm_label": "badge.tsx"
+    },
+    {
+      "label": "Button.tsx",
+      "file_type": "code",
+      "source_file": "components/ui/Button.tsx",
+      "source_location": "L1",
+      "id": "components_ui_button_tsx",
+      "community": 21,
+      "norm_label": "button.tsx"
+    },
+    {
+      "label": "Card.tsx",
+      "file_type": "code",
+      "source_file": "components/ui/Card.tsx",
+      "source_location": "L1",
+      "id": "components_ui_card_tsx",
+      "community": 2,
+      "norm_label": "card.tsx"
+    },
+    {
+      "label": "Card()",
+      "file_type": "code",
+      "source_file": "components/ui/Card.tsx",
+      "source_location": "L12",
+      "id": "ui_card_card",
+      "community": 2,
+      "norm_label": "card()"
+    },
+    {
+      "label": "CustomTabBar.tsx",
+      "file_type": "code",
+      "source_file": "components/ui/CustomTabBar.tsx",
+      "source_location": "L1",
+      "id": "components_ui_customtabbar_tsx",
+      "community": 12,
+      "norm_label": "customtabbar.tsx"
+    },
+    {
+      "label": "onPress()",
+      "file_type": "code",
+      "source_file": "components/ui/CustomTabBar.tsx",
+      "source_location": "L28",
+      "id": "ui_customtabbar_onpress",
+      "community": 12,
+      "norm_label": "onpress()"
+    },
+    {
+      "label": "onLongPress()",
+      "file_type": "code",
+      "source_file": "components/ui/CustomTabBar.tsx",
+      "source_location": "L40",
+      "id": "ui_customtabbar_onlongpress",
+      "community": 12,
+      "norm_label": "onlongpress()"
+    },
+    {
+      "label": "ProgressBar.tsx",
+      "file_type": "code",
+      "source_file": "components/ui/ProgressBar.tsx",
+      "source_location": "L1",
+      "id": "components_ui_progressbar_tsx",
+      "community": 22,
+      "norm_label": "progressbar.tsx"
+    },
+    {
+      "label": "RiskMeter.tsx",
+      "file_type": "code",
+      "source_file": "components/ui/RiskMeter.tsx",
+      "source_location": "L1",
+      "id": "components_ui_riskmeter_tsx",
+      "community": 3,
+      "norm_label": "riskmeter.tsx"
+    },
+    {
+      "label": "RiskMeter()",
+      "file_type": "code",
+      "source_file": "components/ui/RiskMeter.tsx",
+      "source_location": "L19",
+      "id": "ui_riskmeter_riskmeter",
+      "community": 3,
+      "norm_label": "riskmeter()"
+    },
+    {
+      "label": "TextFix.tsx",
+      "file_type": "code",
+      "source_file": "components/ui/TextFix.tsx",
+      "source_location": "L1",
+      "id": "components_ui_textfix_tsx",
+      "community": 23,
+      "norm_label": "textfix.tsx"
+    },
+    {
+      "label": "colors.ts",
+      "file_type": "code",
+      "source_file": "constants/colors.ts",
+      "source_location": "L1",
+      "id": "constants_colors_ts",
+      "community": 24,
+      "norm_label": "colors.ts"
+    },
+    {
+      "label": "exercises.ts",
+      "file_type": "code",
+      "source_file": "constants/exercises.ts",
+      "source_location": "L1",
+      "id": "constants_exercises_ts",
+      "community": 25,
+      "norm_label": "exercises.ts"
+    },
+    {
+      "label": "questions.ts",
+      "file_type": "code",
+      "source_file": "constants/questions.ts",
+      "source_location": "L1",
+      "id": "constants_questions_ts",
+      "community": 26,
+      "norm_label": "questions.ts"
+    },
+    {
+      "label": "useAuth.ts",
+      "file_type": "code",
+      "source_file": "hooks/useAuth.ts",
+      "source_location": "L1",
+      "id": "hooks_useauth_ts",
+      "community": 0,
+      "norm_label": "useauth.ts"
+    },
+    {
+      "label": "useAuth()",
+      "file_type": "code",
+      "source_file": "hooks/useAuth.ts",
+      "source_location": "L6",
+      "id": "hooks_useauth_useauth",
+      "community": 10,
+      "norm_label": "useauth()"
+    },
+    {
+      "label": "gemini.ts",
+      "file_type": "code",
+      "source_file": "services/gemini.ts",
+      "source_location": "L1",
+      "id": "services_gemini_ts",
+      "community": 3,
+      "norm_label": "gemini.ts"
+    },
+    {
+      "label": "callGemini()",
+      "file_type": "code",
+      "source_file": "services/gemini.ts",
+      "source_location": "L14",
+      "id": "services_gemini_callgemini",
+      "community": 3,
+      "norm_label": "callgemini()"
+    },
+    {
+      "label": "explainResult()",
+      "file_type": "code",
+      "source_file": "services/gemini.ts",
+      "source_location": "L35",
+      "id": "services_gemini_explainresult",
+      "community": 3,
+      "norm_label": "explainresult()"
+    },
+    {
+      "label": "transcribeAudio()",
+      "file_type": "code",
+      "source_file": "services/gemini.ts",
+      "source_location": "L74",
+      "id": "services_gemini_transcribeaudio",
+      "community": 2,
+      "norm_label": "transcribeaudio()"
+    },
+    {
+      "label": "auth.ts",
+      "file_type": "code",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L1",
+      "id": "services_firebase_auth_ts",
+      "community": 0,
+      "norm_label": "auth.ts"
+    },
+    {
+      "label": "createBlankProfile()",
+      "file_type": "code",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L20",
+      "id": "firebase_auth_createblankprofile",
+      "community": 0,
+      "norm_label": "createblankprofile()"
+    },
+    {
+      "label": "signUp()",
+      "file_type": "code",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L45",
+      "id": "firebase_auth_signup",
+      "community": 0,
+      "norm_label": "signup()"
+    },
+    {
+      "label": "signIn()",
+      "file_type": "code",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L55",
+      "id": "firebase_auth_signin",
+      "community": 0,
+      "norm_label": "signin()"
+    },
+    {
+      "label": "signInWithGoogle()",
+      "file_type": "code",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L61",
+      "id": "firebase_auth_signinwithgoogle",
+      "community": 0,
+      "norm_label": "signinwithgoogle()"
+    },
+    {
+      "label": "sendOTP()",
+      "file_type": "code",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L81",
+      "id": "firebase_auth_sendotp",
+      "community": 0,
+      "norm_label": "sendotp()"
+    },
+    {
+      "label": "signOut()",
+      "file_type": "code",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L89",
+      "id": "firebase_auth_signout",
+      "community": 6,
+      "norm_label": "signout()"
+    },
+    {
+      "label": "setupAuthListener()",
+      "file_type": "code",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L93",
+      "id": "firebase_auth_setupauthlistener",
+      "community": 0,
+      "norm_label": "setupauthlistener()"
+    },
+    {
+      "label": "getUserProfile()",
+      "file_type": "code",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L97",
+      "id": "firebase_auth_getuserprofile",
+      "community": 0,
+      "norm_label": "getuserprofile()"
+    },
+    {
+      "label": "firestore.ts",
+      "file_type": "code",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L1",
+      "id": "services_firebase_firestore_ts",
+      "community": 1,
+      "norm_label": "firestore.ts"
+    },
+    {
+      "label": "saveProfile()",
+      "file_type": "code",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L18",
+      "id": "firebase_firestore_saveprofile",
+      "community": 7,
+      "norm_label": "saveprofile()"
+    },
+    {
+      "label": "getProfile()",
+      "file_type": "code",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L23",
+      "id": "firebase_firestore_getprofile",
+      "community": 1,
+      "norm_label": "getprofile()"
+    },
+    {
+      "label": "saveTestResult()",
+      "file_type": "code",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L29",
+      "id": "firebase_firestore_savetestresult",
+      "community": 3,
+      "norm_label": "savetestresult()"
+    },
+    {
+      "label": "getTestHistory()",
+      "file_type": "code",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L38",
+      "id": "firebase_firestore_gettesthistory",
+      "community": 1,
+      "norm_label": "gettesthistory()"
+    },
+    {
+      "label": "getRecentTests()",
+      "file_type": "code",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L48",
+      "id": "firebase_firestore_getrecenttests",
+      "community": 1,
+      "norm_label": "getrecenttests()"
+    },
+    {
+      "label": "getTestsByDisorder()",
+      "file_type": "code",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L58",
+      "id": "firebase_firestore_gettestsbydisorder",
+      "community": 1,
+      "norm_label": "gettestsbydisorder()"
+    },
+    {
+      "label": "saveExerciseCompletion()",
+      "file_type": "code",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L64",
+      "id": "firebase_firestore_saveexercisecompletion",
+      "community": 1,
+      "norm_label": "saveexercisecompletion()"
+    },
+    {
+      "label": "getExerciseLogs()",
+      "file_type": "code",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L77",
+      "id": "firebase_firestore_getexerciselogs",
+      "community": 1,
+      "norm_label": "getexerciselogs()"
+    },
+    {
+      "label": "getDashboardData()",
+      "file_type": "code",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L88",
+      "id": "firebase_firestore_getdashboarddata",
+      "community": 1,
+      "norm_label": "getdashboarddata()"
+    },
+    {
+      "label": "init.ts",
+      "file_type": "code",
+      "source_file": "services/firebase/init.ts",
+      "source_location": "L1",
+      "id": "services_firebase_init_ts",
+      "community": 27,
+      "norm_label": "init.ts"
+    },
+    {
+      "label": "adhd.ts",
+      "file_type": "code",
+      "source_file": "services/scoring/adhd.ts",
+      "source_location": "L1",
+      "id": "services_scoring_adhd_ts",
+      "community": 4,
+      "norm_label": "adhd.ts"
+    },
+    {
+      "label": "getRiskLevel()",
+      "file_type": "code",
+      "source_file": "services/scoring/adhd.ts",
+      "source_location": "L3",
+      "id": "scoring_adhd_getrisklevel",
+      "community": 4,
+      "norm_label": "getrisklevel()"
+    },
+    {
+      "label": "analyzeADHD()",
+      "file_type": "code",
+      "source_file": "services/scoring/adhd.ts",
+      "source_location": "L9",
+      "id": "scoring_adhd_analyzeadhd",
+      "community": 4,
+      "norm_label": "analyzeadhd()"
+    },
+    {
+      "label": "asd.ts",
+      "file_type": "code",
+      "source_file": "services/scoring/asd.ts",
+      "source_location": "L1",
+      "id": "services_scoring_asd_ts",
+      "community": 8,
+      "norm_label": "asd.ts"
+    },
+    {
+      "label": "getRiskLevel()",
+      "file_type": "code",
+      "source_file": "services/scoring/asd.ts",
+      "source_location": "L3",
+      "id": "scoring_asd_getrisklevel",
+      "community": 8,
+      "norm_label": "getrisklevel()"
+    },
+    {
+      "label": "analyzeASD()",
+      "file_type": "code",
+      "source_file": "services/scoring/asd.ts",
+      "source_location": "L9",
+      "id": "scoring_asd_analyzeasd",
+      "community": 8,
+      "norm_label": "analyzeasd()"
+    },
+    {
+      "label": "dysgraphia.ts",
+      "file_type": "code",
+      "source_file": "services/scoring/dysgraphia.ts",
+      "source_location": "L1",
+      "id": "services_scoring_dysgraphia_ts",
+      "community": 9,
+      "norm_label": "dysgraphia.ts"
+    },
+    {
+      "label": "getRiskLevel()",
+      "file_type": "code",
+      "source_file": "services/scoring/dysgraphia.ts",
+      "source_location": "L3",
+      "id": "scoring_dysgraphia_getrisklevel",
+      "community": 9,
+      "norm_label": "getrisklevel()"
+    },
+    {
+      "label": "analyzeDysgraphia()",
+      "file_type": "code",
+      "source_file": "services/scoring/dysgraphia.ts",
+      "source_location": "L9",
+      "id": "scoring_dysgraphia_analyzedysgraphia",
+      "community": 9,
+      "norm_label": "analyzedysgraphia()"
+    },
+    {
+      "label": "dyslexia.ts",
+      "file_type": "code",
+      "source_file": "services/scoring/dyslexia.ts",
+      "source_location": "L1",
+      "id": "services_scoring_dyslexia_ts",
+      "community": 2,
+      "norm_label": "dyslexia.ts"
+    },
+    {
+      "label": "getRiskLevel()",
+      "file_type": "code",
+      "source_file": "services/scoring/dyslexia.ts",
+      "source_location": "L6",
+      "id": "scoring_dyslexia_getrisklevel",
+      "community": 2,
+      "norm_label": "getrisklevel()"
+    },
+    {
+      "label": "compareTexts()",
+      "file_type": "code",
+      "source_file": "services/scoring/dyslexia.ts",
+      "source_location": "L12",
+      "id": "scoring_dyslexia_comparetexts",
+      "community": 2,
+      "norm_label": "comparetexts()"
+    },
+    {
+      "label": "compareSpelling()",
+      "file_type": "code",
+      "source_file": "services/scoring/dyslexia.ts",
+      "source_location": "L31",
+      "id": "scoring_dyslexia_comparespelling",
+      "community": 2,
+      "norm_label": "comparespelling()"
+    },
+    {
+      "label": "analyzeDyslexia()",
+      "file_type": "code",
+      "source_file": "services/scoring/dyslexia.ts",
+      "source_location": "L44",
+      "id": "scoring_dyslexia_analyzedyslexia",
+      "community": 2,
+      "norm_label": "analyzedyslexia()"
+    },
+    {
+      "label": "useAppStore.ts",
+      "file_type": "code",
+      "source_file": "store/useAppStore.ts",
+      "source_location": "L1",
+      "id": "store_useappstore_ts",
+      "community": 6,
+      "norm_label": "useappstore.ts"
+    },
+    {
+      "label": "calculateStreakAndPoints()",
+      "file_type": "code",
+      "source_file": "store/useAppStore.ts",
+      "source_location": "L7",
+      "id": "store_useappstore_calculatestreakandpoints",
+      "community": 6,
+      "norm_label": "calculatestreakandpoints()"
+    },
+    {
+      "label": "index.ts",
+      "file_type": "code",
+      "source_file": "types/index.ts",
+      "source_location": "L1",
+      "id": "types_index_ts",
+      "community": 28,
+      "norm_label": "index.ts"
+    }
+  ],
+  "links": [
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/index.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_index_tsx",
+      "target": "hooks_useauth_useauth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/profile.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "app_profile_tsx",
+      "target": "store_useappstore_calculatestreakandpoints",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/profile.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "app_profile_tsx",
+      "target": "firebase_auth_signout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/profile.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "app_profile_tsx",
+      "target": "firebase_firestore_saveprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/profile.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "app_profile_tsx",
+      "target": "app_profile_profilescreen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/progress.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "app_progress_tsx",
+      "target": "app_progress_gettotaldays",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/progress.tsx",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "app_progress_tsx",
+      "target": "app_progress_getdayprogress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/progress.tsx",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "app_progress_tsx",
+      "target": "app_progress_getmetricsummary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/progress.tsx",
+      "source_location": "L72",
+      "weight": 1.0,
+      "source": "app_progress_tsx",
+      "target": "app_progress_getriskcolors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/progress.tsx",
+      "source_location": "L78",
+      "weight": 1.0,
+      "source": "app_progress_tsx",
+      "target": "app_progress_calculateprogress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/progress.tsx",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "app_progress_tsx",
+      "target": "app_progress_getprogresscolor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/progress.tsx",
+      "source_location": "L92",
+      "weight": 1.0,
+      "source": "app_progress_tsx",
+      "target": "app_progress_getselecteddatelogs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/progress.tsx",
+      "source_location": "L97",
+      "weight": 1.0,
+      "source": "app_progress_tsx",
+      "target": "app_progress_calculatedailyoverallprogress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/progress.tsx",
+      "source_location": "L103",
+      "weight": 1.0,
+      "source": "app_progress_tsx",
+      "target": "app_progress_getdailycategoryprogress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/progress.tsx",
+      "source_location": "L98",
+      "weight": 1.0,
+      "source": "app_progress_calculatedailyoverallprogress",
+      "target": "app_progress_getselecteddatelogs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/progress.tsx",
+      "source_location": "L104",
+      "weight": 1.0,
+      "source": "app_progress_getdailycategoryprogress",
+      "target": "app_progress_getselecteddatelogs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/_layout.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "app_layout_tsx",
+      "target": "hooks_useauth_useauth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/_layout.tsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "app_layout_tsx",
+      "target": "app_layout_rootlayout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/_layout.tsx",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "app_layout_rootlayout",
+      "target": "hooks_useauth_useauth"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "app_auth_login_tsx",
+      "target": "firebase_auth_signin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "app_auth_login_tsx",
+      "target": "firebase_auth_signup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "app_auth_login_tsx",
+      "target": "firebase_auth_signinwithgoogle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "app_auth_login_tsx",
+      "target": "auth_login_googlebrandicon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "app_auth_login_tsx",
+      "target": "auth_login_facebookbrandicon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "app_auth_login_tsx",
+      "target": "auth_login_handletogglesignin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "app_auth_login_tsx",
+      "target": "auth_login_handleemailcontinue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "app_auth_login_tsx",
+      "target": "auth_login_handlephonecontinue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L109",
+      "weight": 1.0,
+      "source": "app_auth_login_tsx",
+      "target": "auth_login_handlegooglelogin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "auth_login_handleemailcontinue",
+      "target": "firebase_auth_signin"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L85",
+      "weight": 1.0,
+      "source": "auth_login_handleemailcontinue",
+      "target": "firebase_auth_signup"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/(auth)/login.tsx",
+      "source_location": "L112",
+      "weight": 1.0,
+      "source": "auth_login_handlegooglelogin",
+      "target": "firebase_auth_signinwithgoogle"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "app_auth_onboarding_tsx",
+      "target": "firebase_firestore_saveprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L191",
+      "weight": 1.0,
+      "source": "app_auth_onboarding_tsx",
+      "target": "auth_onboarding_toggle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L368",
+      "weight": 1.0,
+      "source": "app_auth_onboarding_tsx",
+      "target": "auth_onboarding_validatestep",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L418",
+      "weight": 1.0,
+      "source": "app_auth_onboarding_tsx",
+      "target": "auth_onboarding_handlenext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L427",
+      "weight": 1.0,
+      "source": "app_auth_onboarding_tsx",
+      "target": "auth_onboarding_handlefinish",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L419",
+      "weight": 1.0,
+      "source": "auth_onboarding_handlenext",
+      "target": "auth_onboarding_validatestep",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L423",
+      "weight": 1.0,
+      "source": "auth_onboarding_handlenext",
+      "target": "auth_onboarding_handlefinish",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/(auth)/onboarding.tsx",
+      "source_location": "L473",
+      "weight": 1.0,
+      "source": "auth_onboarding_handlefinish",
+      "target": "firebase_firestore_saveprofile"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/profile-setup.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "app_auth_profile_setup_tsx",
+      "target": "firebase_firestore_saveprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/profile-setup.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "app_auth_profile_setup_tsx",
+      "target": "auth_profile_setup_handlesave",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/(auth)/profile-setup.tsx",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "auth_profile_setup_handlesave",
+      "target": "firebase_firestore_saveprofile"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/signup.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "app_auth_signup_tsx",
+      "target": "firebase_auth_signup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/signup.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "app_auth_signup_tsx",
+      "target": "firebase_auth_signinwithgoogle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/signup.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "app_auth_signup_tsx",
+      "target": "auth_signup_handlesignup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/signup.tsx",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "app_auth_signup_tsx",
+      "target": "auth_signup_handlegooglesignup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/(auth)/signup.tsx",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "auth_signup_handlesignup",
+      "target": "firebase_auth_signup"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/(auth)/signup.tsx",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "auth_signup_handlegooglesignup",
+      "target": "firebase_auth_signinwithgoogle"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(auth)/_layout.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "app_auth_layout_tsx",
+      "target": "auth_layout_authlayout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/add.tsx",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "app_tabs_add_tsx",
+      "target": "tabs_add_closesheet",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/add.tsx",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "app_tabs_add_tsx",
+      "target": "tabs_add_handleactionpress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "app_tabs_dashboard_tsx",
+      "target": "firebase_firestore_getdashboarddata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "app_tabs_dashboard_tsx",
+      "target": "tabs_dashboard_dashboardscreen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L198",
+      "weight": 1.0,
+      "source": "app_tabs_dashboard_tsx",
+      "target": "tabs_dashboard_loaddata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L234",
+      "weight": 1.0,
+      "source": "app_tabs_dashboard_tsx",
+      "target": "tabs_dashboard_onrefresh",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L247",
+      "weight": 1.0,
+      "source": "app_tabs_dashboard_tsx",
+      "target": "tabs_dashboard_calculateoverallprogress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L255",
+      "weight": 1.0,
+      "source": "app_tabs_dashboard_tsx",
+      "target": "tabs_dashboard_getcatprogress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L268",
+      "weight": 1.0,
+      "source": "app_tabs_dashboard_tsx",
+      "target": "tabs_dashboard_getprogresscolor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L236",
+      "weight": 1.0,
+      "source": "tabs_dashboard_onrefresh",
+      "target": "tabs_dashboard_loaddata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/(tabs)/dashboard.tsx",
+      "source_location": "L205",
+      "weight": 1.0,
+      "source": "tabs_dashboard_loaddata",
+      "target": "firebase_firestore_getdashboarddata"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/exercises.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_tabs_exercises_tsx",
+      "target": "firebase_firestore_saveexercisecompletion",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/exercises.tsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "app_tabs_exercises_tsx",
+      "target": "tabs_exercises_handlecomplete",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/(tabs)/exercises.tsx",
+      "source_location": "L43",
+      "weight": 1.0,
+      "source": "tabs_exercises_handlecomplete",
+      "target": "firebase_firestore_saveexercisecompletion"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/streaks.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "app_tabs_streaks_tsx",
+      "target": "store_useappstore_calculatestreakandpoints",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/streaks.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "app_tabs_streaks_tsx",
+      "target": "tabs_streaks_getdaysincurrentmonth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/streaks.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "app_tabs_streaks_tsx",
+      "target": "tabs_streaks_builddayslist",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/streaks.tsx",
+      "source_location": "L85",
+      "weight": 1.0,
+      "source": "app_tabs_streaks_tsx",
+      "target": "tabs_streaks_arcbase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/streaks.tsx",
+      "source_location": "L334",
+      "weight": 1.0,
+      "source": "app_tabs_streaks_tsx",
+      "target": "tabs_streaks_scrolltotop",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/streaks.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "tabs_streaks_builddayslist",
+      "target": "tabs_streaks_getdaysincurrentmonth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/tests.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "app_tabs_tests_tsx",
+      "target": "ui_card_card",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/_layout.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "app_tabs_layout_tsx",
+      "target": "tabs_layout_tablayout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "ui_riskmeter_riskmeter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "services_gemini_explainresult",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "firebase_firestore_savetestresult",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "results_disorder_fetchexplanation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "results_disorder_handlesaveandcontinue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L80",
+      "weight": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "results_disorder_getmetriccards",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L129",
+      "weight": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "results_disorder_getinsightslist",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "results_disorder_fetchexplanation",
+      "target": "services_gemini_explainresult"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "results_disorder_handlesaveandcontinue",
+      "target": "firebase_firestore_savetestresult"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "app_tests_adhd_tsx",
+      "target": "scoring_adhd_analyzeadhd",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "app_tests_adhd_tsx",
+      "target": "tests_adhd_startreactionround",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "app_tests_adhd_tsx",
+      "target": "tests_adhd_handlereactiontap",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L107",
+      "weight": 1.0,
+      "source": "app_tests_adhd_tsx",
+      "target": "tests_adhd_seqlengthforlevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L109",
+      "weight": 1.0,
+      "source": "app_tests_adhd_tsx",
+      "target": "tests_adhd_startmemoryround",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L131",
+      "weight": 1.0,
+      "source": "app_tests_adhd_tsx",
+      "target": "tests_adhd_handlememorytap",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L200",
+      "weight": 1.0,
+      "source": "app_tests_adhd_tsx",
+      "target": "tests_adhd_handlesubmit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L226",
+      "weight": 1.0,
+      "source": "app_tests_adhd_tsx",
+      "target": "tests_adhd_avgreactionms",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L100",
+      "weight": 1.0,
+      "source": "tests_adhd_handlereactiontap",
+      "target": "tests_adhd_startmemoryround",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L110",
+      "weight": 1.0,
+      "source": "tests_adhd_startmemoryround",
+      "target": "tests_adhd_seqlengthforlevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/tests/adhd.tsx",
+      "source_location": "L211",
+      "weight": 1.0,
+      "source": "tests_adhd_handlesubmit",
+      "target": "scoring_adhd_analyzeadhd"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/asd.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_tests_asd_tsx",
+      "target": "scoring_asd_analyzeasd",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/asd.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "app_tests_asd_tsx",
+      "target": "tests_asd_handleselectoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/asd.tsx",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "app_tests_asd_tsx",
+      "target": "tests_asd_handlenext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/asd.tsx",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "app_tests_asd_tsx",
+      "target": "tests_asd_handleback",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/asd.tsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "app_tests_asd_tsx",
+      "target": "tests_asd_handlesubmit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/tests/asd.tsx",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "tests_asd_handlesubmit",
+      "target": "scoring_asd_analyzeasd"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_tests_dysgraphia_tsx",
+      "target": "scoring_dysgraphia_analyzedysgraphia",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "app_tests_dysgraphia_tsx",
+      "target": "tests_dysgraphia_pickimage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "app_tests_dysgraphia_tsx",
+      "target": "tests_dysgraphia_takephoto",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "app_tests_dysgraphia_tsx",
+      "target": "tests_dysgraphia_handlesubmit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "tests_dysgraphia_handlesubmit",
+      "target": "scoring_dysgraphia_analyzedysgraphia"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/dyslexia.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "app_tests_dyslexia_tsx",
+      "target": "ui_card_card",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/dyslexia.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "app_tests_dyslexia_tsx",
+      "target": "scoring_dyslexia_analyzedyslexia",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/dyslexia.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "app_tests_dyslexia_tsx",
+      "target": "services_gemini_transcribeaudio",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/dyslexia.tsx",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "app_tests_dyslexia_tsx",
+      "target": "tests_dyslexia_startrecording",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/dyslexia.tsx",
+      "source_location": "L73",
+      "weight": 1.0,
+      "source": "app_tests_dyslexia_tsx",
+      "target": "tests_dyslexia_stoprecording",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/dyslexia.tsx",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "app_tests_dyslexia_tsx",
+      "target": "tests_dyslexia_handlesubmit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/tests/dyslexia.tsx",
+      "source_location": "L88",
+      "weight": 1.0,
+      "source": "tests_dyslexia_stoprecording",
+      "target": "services_gemini_transcribeaudio"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/tests/dyslexia.tsx",
+      "source_location": "L117",
+      "weight": 1.0,
+      "source": "tests_dyslexia_handlesubmit",
+      "target": "scoring_dyslexia_analyzedyslexia"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/Card.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "components_ui_card_tsx",
+      "target": "ui_card_card",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/CustomTabBar.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "components_ui_customtabbar_tsx",
+      "target": "ui_customtabbar_onpress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/CustomTabBar.tsx",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "components_ui_customtabbar_tsx",
+      "target": "ui_customtabbar_onlongpress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/RiskMeter.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "components_ui_riskmeter_tsx",
+      "target": "ui_riskmeter_riskmeter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/useAuth.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "hooks_useauth_ts",
+      "target": "firebase_auth_setupauthlistener",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/useAuth.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "hooks_useauth_ts",
+      "target": "firebase_auth_getuserprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/useAuth.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "hooks_useauth_ts",
+      "target": "hooks_useauth_useauth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/gemini.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "services_gemini_ts",
+      "target": "services_gemini_callgemini",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/gemini.ts",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "services_gemini_ts",
+      "target": "services_gemini_explainresult",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/gemini.ts",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "services_gemini_ts",
+      "target": "services_gemini_transcribeaudio",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/gemini.ts",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "services_gemini_explainresult",
+      "target": "services_gemini_callgemini",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "services_firebase_auth_ts",
+      "target": "firebase_auth_createblankprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "services_firebase_auth_ts",
+      "target": "firebase_auth_signup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "services_firebase_auth_ts",
+      "target": "firebase_auth_signin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "services_firebase_auth_ts",
+      "target": "firebase_auth_signinwithgoogle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L81",
+      "weight": 1.0,
+      "source": "services_firebase_auth_ts",
+      "target": "firebase_auth_sendotp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L89",
+      "weight": 1.0,
+      "source": "services_firebase_auth_ts",
+      "target": "firebase_auth_signout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L93",
+      "weight": 1.0,
+      "source": "services_firebase_auth_ts",
+      "target": "firebase_auth_setupauthlistener",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L97",
+      "weight": 1.0,
+      "source": "services_firebase_auth_ts",
+      "target": "firebase_auth_getuserprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "firebase_auth_signup",
+      "target": "firebase_auth_createblankprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/auth.ts",
+      "source_location": "L71",
+      "weight": 1.0,
+      "source": "firebase_auth_signinwithgoogle",
+      "target": "firebase_auth_createblankprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "services_firebase_firestore_ts",
+      "target": "firebase_firestore_saveprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "services_firebase_firestore_ts",
+      "target": "firebase_firestore_getprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "services_firebase_firestore_ts",
+      "target": "firebase_firestore_savetestresult",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "services_firebase_firestore_ts",
+      "target": "firebase_firestore_gettesthistory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "services_firebase_firestore_ts",
+      "target": "firebase_firestore_getrecenttests",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "services_firebase_firestore_ts",
+      "target": "firebase_firestore_gettestsbydisorder",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L64",
+      "weight": 1.0,
+      "source": "services_firebase_firestore_ts",
+      "target": "firebase_firestore_saveexercisecompletion",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L77",
+      "weight": 1.0,
+      "source": "services_firebase_firestore_ts",
+      "target": "firebase_firestore_getexerciselogs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L88",
+      "weight": 1.0,
+      "source": "services_firebase_firestore_ts",
+      "target": "firebase_firestore_getdashboarddata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "firebase_firestore_getdashboarddata",
+      "target": "firebase_firestore_getprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "firebase_firestore_gettestsbydisorder",
+      "target": "firebase_firestore_gettesthistory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L91",
+      "weight": 1.0,
+      "source": "firebase_firestore_getdashboarddata",
+      "target": "firebase_firestore_getrecenttests",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L92",
+      "weight": 1.0,
+      "source": "firebase_firestore_getdashboarddata",
+      "target": "firebase_firestore_getexerciselogs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/adhd.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "services_scoring_adhd_ts",
+      "target": "scoring_adhd_getrisklevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/adhd.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "services_scoring_adhd_ts",
+      "target": "scoring_adhd_analyzeadhd",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/adhd.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "scoring_adhd_analyzeadhd",
+      "target": "scoring_adhd_getrisklevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/asd.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "services_scoring_asd_ts",
+      "target": "scoring_asd_getrisklevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/asd.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "services_scoring_asd_ts",
+      "target": "scoring_asd_analyzeasd",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/asd.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "scoring_asd_analyzeasd",
+      "target": "scoring_asd_getrisklevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/dysgraphia.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "services_scoring_dysgraphia_ts",
+      "target": "scoring_dysgraphia_getrisklevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/dysgraphia.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "services_scoring_dysgraphia_ts",
+      "target": "scoring_dysgraphia_analyzedysgraphia",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/dysgraphia.ts",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "scoring_dysgraphia_analyzedysgraphia",
+      "target": "scoring_dysgraphia_getrisklevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/dyslexia.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "services_scoring_dyslexia_ts",
+      "target": "scoring_dyslexia_getrisklevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/dyslexia.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "services_scoring_dyslexia_ts",
+      "target": "scoring_dyslexia_comparetexts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/dyslexia.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "services_scoring_dyslexia_ts",
+      "target": "scoring_dyslexia_comparespelling",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/dyslexia.ts",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "services_scoring_dyslexia_ts",
+      "target": "scoring_dyslexia_analyzedyslexia",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/dyslexia.ts",
+      "source_location": "L135",
+      "weight": 1.0,
+      "source": "scoring_dyslexia_analyzedyslexia",
+      "target": "scoring_dyslexia_getrisklevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/dyslexia.ts",
+      "source_location": "L127",
+      "weight": 1.0,
+      "source": "scoring_dyslexia_analyzedyslexia",
+      "target": "scoring_dyslexia_comparetexts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/dyslexia.ts",
+      "source_location": "L131",
+      "weight": 1.0,
+      "source": "scoring_dyslexia_analyzedyslexia",
+      "target": "scoring_dyslexia_comparespelling",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "store/useAppStore.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "store_useappstore_ts",
+      "target": "store_useappstore_calculatestreakandpoints",
+      "confidence_score": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "ef750a1c7770bdf384f6bcff92a822950038d436"
+}

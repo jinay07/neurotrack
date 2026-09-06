@@ -38,7 +38,7 @@
         }
       ],
       [
-        "expo-av",
+        "expo-audio",
         {
           "microphonePermission": "Allow NeuroTrack to access your microphone for the reading test."
         }

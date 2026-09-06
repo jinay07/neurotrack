@@ -6,7 +6,6 @@ import {
   Dimensions, Platform, Animated,
 } from 'react-native';
 import { Text } from '../../components/ui/TextFix';
-const AnimatedText = Animated.createAnimatedComponent(Text);
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import Svg, { Polygon, Path, Defs, LinearGradient as SvgGradient, Stop } from 'react-native-svg';
@@ -298,16 +297,16 @@ const DayItem = React.memo(({ item, index, scrollY, currentStreak }: {
       {/* Text area */}
       <Animated.View style={[styles.textArea, { transform: [{ translateY: textTranslateY }] }]}>
         <View style={{ width: '100%', alignItems: 'center' }}>
-          <AnimatedText style={[styles.dayLabel, { color: '#ffffff', position: 'absolute', opacity: whiteTextOpacity }]}>
+          <Animated.Text style={[styles.dayLabel, { color: '#ffffff', position: 'absolute', opacity: whiteTextOpacity }]}>
             {`Day ${item.dayNum}`}
-          </AnimatedText>
-          <AnimatedText style={[styles.dayLabel, { color: '#111111', opacity: blackTextOpacity }]}>
+          </Animated.Text>
+          <Animated.Text style={[styles.dayLabel, { color: '#111111', opacity: blackTextOpacity }]}>
             {`Day ${item.dayNum}`}
-          </AnimatedText>
+          </Animated.Text>
         </View>
-        <AnimatedText style={[styles.subText, { opacity: subTextOpacity }]}>
+        <Animated.Text style={[styles.subText, { opacity: subTextOpacity }]}>
           {subText}
-        </AnimatedText>
+        </Animated.Text>
         
         {/* Line below */}
         <Animated.View style={[styles.lineBelow, { opacity: lineBelowOpacity, position: 'absolute', top: 48, backgroundColor: 'transparent' }]}>
@@ -481,9 +480,9 @@ const styles = StyleSheet.create({
   },
 
   // Labels
-  dayLabel: { fontSize: 18, fontWeight: '500', textAlign: 'center' },
-  subText: { fontSize: 13, color: '#444', textAlign: 'center', marginTop: 6, paddingHorizontal: 20 },
-  smallLabel: { fontSize: 13, fontWeight: '500', color: '#111', marginTop: 4 },
+  dayLabel: { fontSize: 18, fontWeight: '500', textAlign: 'center', includeFontPadding: false },
+  subText: { fontSize: 13, color: '#444', textAlign: 'center', marginTop: 6, paddingHorizontal: 20, includeFontPadding: false },
+  smallLabel: { fontSize: 13, fontWeight: '500', color: '#111', marginTop: 4, includeFontPadding: false },
 
   // Blue-screen elements
   restartTitle: { color: '#ffffff', fontSize: 22, fontWeight: '700', textAlign: 'center', marginTop: 12 },

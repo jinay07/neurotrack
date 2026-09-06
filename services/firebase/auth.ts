@@ -11,7 +11,10 @@ import {
   signInWithPhoneNumber,
   RecaptchaVerifier,
   ApplicationVerifier,
+  sendPasswordResetEmail,
+  fetchSignInMethodsForEmail,
 } from 'firebase/auth';
+// @ts-ignore
 import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { auth, db } from './init';
 import { UserProfile } from '../../types';
@@ -55,6 +58,20 @@ export const signUp = async (
 export const signIn = async (email: string, password: string): Promise<User> => {
   const { user } = await signInWithEmailAndPassword(auth, email, password);
   return user;
+};
+
+export const checkUserExists = async (email: string): Promise<boolean> => {
+  try {
+    const methods = await fetchSignInMethodsForEmail(auth, email);
+    return methods.length > 0;
+  } catch (err: any) {
+    if (err.code === 'auth/user-not-found') return false;
+    throw err;
+  }
+};
+
+export const resetPassword = async (email: string): Promise<void> => {
+  await sendPasswordResetEmail(auth, email);
 };
 
 // ─── Google Sign-In (Web / Expo Go with popup) ───────────────────────────────

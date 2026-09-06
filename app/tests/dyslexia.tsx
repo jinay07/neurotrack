@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { View, Text, ScrollView, Alert, TouchableOpacity, TextInput, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Audio } from 'expo-av';
+import { useAudioRecorder, RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync } from 'expo-audio';
 import * as FileSystem from 'expo-file-system/legacy';
 import { Colors } from '../../constants/colors';
 import { Card } from '../../components/ui/Card';
@@ -18,7 +18,7 @@ import { StatusBar } from 'expo-status-bar';
 export default function DyslexiaScreen() {
   const [activeTab, setActiveTab] = useState<'reading' | 'spelling'>('reading');
   const [isRecording, setIsRecording] = useState(false);
-  const [recording, setRecording] = useState<Audio.Recording | null>(null);
+  const audioRecorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
   const [isProcessing, setIsProcessing] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState(0);
 
@@ -42,25 +42,18 @@ export default function DyslexiaScreen() {
   const currentSpellingWords = SPELLING_WORDS[passageKey].slice(0, 5);
 
   useEffect(() => {
-    return () => {
-      if (recording) {
-        recording.stopAndUnloadAsync();
-      }
-    };
+    // expo-audio manages the recorder lifecycle automatically.
   }, []);
 
   const startRecording = async () => {
     try {
-      const permission = await Audio.requestPermissionsAsync();
+      const permission = await requestRecordingPermissionsAsync();
       if (permission.status === 'granted') {
-        await Audio.setAudioModeAsync({
-          allowsRecordingIOS: true,
-          playsInSilentModeIOS: true,
+        await setAudioModeAsync({
+          allowsRecording: true,
+          playsInSilentMode: true,
         });
-        const { recording } = await Audio.Recording.createAsync(
-          Audio.RecordingOptionsPresets.HIGH_QUALITY
-        );
-        setRecording(recording);
+        audioRecorder.record();
         setIsRecording(true);
       } else {
         Alert.alert('Permission needed', 'Please grant microphone access to take the reading test.');
@@ -71,14 +64,13 @@ export default function DyslexiaScreen() {
   };
 
   const stopRecording = async () => {
-    if (!recording) return;
+    if (!isRecording) return;
     setIsRecording(false);
     setIsProcessing(true);
 
     try {
-      await recording.stopAndUnloadAsync();
-      const uri = recording.getURI();
-      setRecording(null);
+      await audioRecorder.stop();
+      const uri = audioRecorder.uri;
 
       if (uri) {
         const base64Audio = await FileSystem.readAsStringAsync(uri, {

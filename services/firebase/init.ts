@@ -1,6 +1,7 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 // @ts-ignore - TS doesn't resolve firebase/auth react-native exports properly in basic configs
 import { getAuth, initializeAuth, getReactNativePersistence } from 'firebase/auth';
+// @ts-ignore
 import { getFirestore } from 'firebase/firestore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import firebaseConfig from '../../firebase.config';

@@ -1,16 +1,5 @@
-import {
-  doc,
-  setDoc,
-  getDoc,
-  collection,
-  addDoc,
-  query,
-  orderBy,
-  getDocs,
-  updateDoc,
-  serverTimestamp,
-  limit,
-} from 'firebase/firestore';
+// @ts-ignore
+import { doc, setDoc, getDoc, collection, addDoc, query, orderBy, getDocs, updateDoc, serverTimestamp, limit } from 'firebase/firestore';
 import { db } from './init';
 import { TestResult, UserProfile, ExerciseLog } from '../../types';
 
@@ -42,7 +31,7 @@ export const getTestHistory = async (uid: string): Promise<TestResult[]> => {
     limit(50)
   );
   const snap = await getDocs(q);
-  return snap.docs.map((d) => d.data() as TestResult);
+  return snap.docs.map((d: any) => d.data() as TestResult);
 };
 
 export const getRecentTests = async (uid: string, count = 5): Promise<TestResult[]> => {
@@ -52,7 +41,7 @@ export const getRecentTests = async (uid: string, count = 5): Promise<TestResult
     limit(count)
   );
   const snap = await getDocs(q);
-  return snap.docs.map((d) => d.data() as TestResult);
+  return snap.docs.map((d: any) => d.data() as TestResult);
 };
 
 export const getTestsByDisorder = async (uid: string, disorder: string): Promise<TestResult[]> => {
@@ -81,7 +70,7 @@ export const getExerciseLogs = async (uid: string): Promise<ExerciseLog[]> => {
     limit(100)
   );
   const snap = await getDocs(q);
-  return snap.docs.map((d) => d.data() as ExerciseLog);
+  return snap.docs.map((d: any) => d.data() as ExerciseLog);
 };
 
 // --- Dashboard Summary ---
@@ -94,7 +83,7 @@ export const getDashboardData = async (uid: string) => {
 
   const today = new Date().toDateString();
   const todayLogs = exerciseLogs.filter(
-    (l) => new Date(l.completedAt).toDateString() === today
+    (l: ExerciseLog) => new Date(l.completedAt).toDateString() === today
   );
 
   return { profile, recentTests, exerciseLogs, todayLogs };

@@ -19,17 +19,41 @@ import { Colors } from '../../constants/colors';
 export default function SignupScreen() {
   const router = useRouter();
   const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordError, setPasswordError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSignup = async () => {
-    if (!email || !password) {
-      Alert.alert('Missing Fields', 'Please fill in all fields.');
-      return;
+  const handleEmailChange = (text: string) => {
+    setEmail(text);
+    if (text && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) {
+      setEmailError('Please enter a valid email address');
+    } else {
+      setEmailError('');
     }
-    if (password.length < 6) {
-      Alert.alert('Weak Password', 'Password must be at least 6 characters.');
+  };
+
+  const handlePasswordChange = (text: string) => {
+    setPassword(text);
+    if (!text) {
+      setPasswordError('');
+    } else if (text.length < 8) {
+      setPasswordError('Password must be at least 8 characters');
+    } else if (!/(?=.*[A-Z])/.test(text)) {
+      setPasswordError('Password must contain at least one uppercase letter');
+    } else if (!/(?=.*\d)/.test(text)) {
+      setPasswordError('Password must contain at least one number');
+    } else if (!/(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?])/.test(text)) {
+      setPasswordError('Password must contain at least one special character');
+    } else {
+      setPasswordError('');
+    }
+  };
+
+  const handleSignup = async () => {
+    if (!email || !password || !!emailError || !!passwordError) {
+      Alert.alert('Invalid Fields', 'Please ensure all fields are filled out correctly.');
       return;
     }
     setIsLoading(true);
@@ -90,23 +114,24 @@ export default function SignupScreen() {
 
           <Text style={styles.label}>Email Address</Text>
           <TextInput
-            style={styles.input}
+            style={[styles.input, emailError ? styles.inputError : null, emailError ? { marginBottom: 8 } : null]}
             placeholder="parent@example.com"
             placeholderTextColor={Colors.muted}
             value={email}
-            onChangeText={setEmail}
+            onChangeText={handleEmailChange}
             autoCapitalize="none"
             keyboardType="email-address"
           />
+          {emailError ? <Text style={styles.errorText}>{emailError}</Text> : null}
 
           <Text style={styles.label}>Create a Password</Text>
-          <View style={styles.passwordContainer}>
+          <View style={[styles.passwordContainer, passwordError ? styles.inputError : null, passwordError ? { marginBottom: 8 } : null]}>
             <TextInput
-              style={[styles.input, { flex: 1, marginBottom: 0 }]}
-              placeholder="Min. 6 characters"
+              style={[styles.input, { flex: 1, marginBottom: 0 }, passwordError ? { borderWidth: 0 } : null]}
+              placeholder="Min. 8 chars, 1 uppercase, 1 num, 1 special"
               placeholderTextColor={Colors.muted}
               value={password}
-              onChangeText={setPassword}
+              onChangeText={handlePasswordChange}
               secureTextEntry={!showPassword}
             />
             <TouchableOpacity
@@ -116,11 +141,12 @@ export default function SignupScreen() {
               <Text style={styles.eyeIcon}>{showPassword ? '🙈' : '👁️'}</Text>
             </TouchableOpacity>
           </View>
+          {passwordError ? <Text style={styles.errorText}>{passwordError}</Text> : null}
 
           <TouchableOpacity
-            style={[styles.continueBtn, (!email || !password) && styles.continueBtnDisabled]}
+            style={[styles.continueBtn, (!email || !password || !!emailError || !!passwordError) && styles.continueBtnDisabled]}
             onPress={handleSignup}
-            disabled={isLoading || !email || !password}
+            disabled={isLoading || !email || !password || !!emailError || !!passwordError}
           >
             {isLoading
               ? <ActivityIndicator color="#fff" />
@@ -277,6 +303,18 @@ const styles = StyleSheet.create({
   },
   eyeBtn: { padding: 4, marginLeft: 8 },
   eyeIcon: { fontSize: 18 },
+  errorText: {
+    color: '#E53E3E',
+    fontSize: 12,
+    marginTop: -4,
+    marginBottom: 14,
+    marginLeft: 4,
+    fontWeight: '500',
+  },
+  inputError: {
+    borderColor: '#E53E3E',
+    borderWidth: 1.5,
+  },
   continueBtn: {
     backgroundColor: Colors.primary,
     borderRadius: 16,

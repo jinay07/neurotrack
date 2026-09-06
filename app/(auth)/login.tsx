@@ -13,7 +13,7 @@ import {
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Text, TextInput } from '../../components/ui/TextFix';
-import { signIn, signUp, signInWithGoogle } from '../../services/firebase/auth';
+import { signIn, signUp, signInWithGoogle, resetPassword, checkUserExists } from '../../services/firebase/auth';
 import { Colors } from '../../constants/colors';
 import { FontAwesome5, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import Svg, { Path } from 'react-native-svg';
@@ -43,12 +43,15 @@ export default function LoginScreen() {
   
   // Phone state
   const [phone, setPhone] = useState('');
+  const [phoneError, setPhoneError] = useState('');
   const [countryCode, setCountryCode] = useState('+91');
   const [whatsappOptIn, setWhatsappOptIn] = useState(true);
 
   // Email state
   const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordError, setPasswordError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   
   const [isLoading, setIsLoading] = useState(false);
@@ -62,7 +65,46 @@ export default function LoginScreen() {
     // Swap text halfway when fully faded out
     setTimeout(() => {
       setIsSignInMode(prev => !prev);
+      setEmailError('');
+      setPasswordError('');
+      setPhoneError('');
     }, 150);
+  };
+
+  const handlePhoneChange = (text: string) => {
+    const digits = text.replace(/\D/g, '');
+    setPhone(digits);
+    if (digits && digits.length < 7) {
+      setPhoneError('Phone number must be at least 7 digits');
+    } else {
+      setPhoneError('');
+    }
+  };
+
+  const handleEmailChange = (text: string) => {
+    setEmail(text);
+    if (text && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) {
+      setEmailError('Please enter a valid email address');
+    } else {
+      setEmailError('');
+    }
+  };
+
+  const handlePasswordChange = (text: string) => {
+    setPassword(text);
+    if (!text) {
+      setPasswordError('');
+    } else if (text.length < 8) {
+      setPasswordError('Password must be at least 8 characters');
+    } else if (!/(?=.*[A-Z])/.test(text)) {
+      setPasswordError('Password must contain at least one uppercase letter');
+    } else if (!/(?=.*\d)/.test(text)) {
+      setPasswordError('Password must contain at least one number');
+    } else if (!/(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?])/.test(text)) {
+      setPasswordError('Password must contain at least one special character');
+    } else {
+      setPasswordError('');
+    }
   };
 
   const handleEmailContinue = async () => {
@@ -98,6 +140,36 @@ export default function LoginScreen() {
     }
   };
 
+  const handleForgotPassword = async () => {
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
+      Alert.alert('Email Required', 'Please enter your email address to reset your password.');
+      return;
+    }
+    
+    // Also validate email format before proceeding
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      Alert.alert('Invalid Email', 'Please enter a valid email address.');
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const exists = await checkUserExists(trimmedEmail);
+      if (!exists) {
+        Alert.alert('Account Not Found', 'There is no registered account with this email address.');
+        return;
+      }
+
+      await resetPassword(trimmedEmail);
+      Alert.alert('Email Sent', 'A password reset link has been sent to your email (check spam folder too).');
+    } catch (err: any) {
+      Alert.alert('Error', err.message || 'Failed to process request.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handlePhoneContinue = () => {
     if (!phone || phone.length < 7) {
       Alert.alert('Invalid Number', 'Please enter a valid phone number.');
@@ -128,9 +200,6 @@ export default function LoginScreen() {
       {/* ── Dark Green Header ── */}
       <View style={styles.header}>
         <View style={styles.topLinksRow}>
-          <TouchableOpacity>
-            <Text style={styles.topLinkText}>Corporate User?</Text>
-          </TouchableOpacity>
           <TouchableOpacity onPress={handleToggleSignIn}>
             <Text style={styles.topLinkText}>
                {isSignInMode ? 'Create Account?' : 'Already a User?'}
@@ -169,15 +238,16 @@ export default function LoginScreen() {
                 </TouchableOpacity>
 
                 <TextInput
-                  style={styles.phoneInputBox}
+                  style={[styles.phoneInputBox, phoneError ? styles.inputError : null]}
                   placeholder="Enter your phone number"
                   placeholderTextColor={Colors.muted}
                   value={phone}
-                  onChangeText={setPhone}
+                  onChangeText={handlePhoneChange}
                   keyboardType="numeric"
                   maxLength={12}
                 />
               </View>
+              {phoneError ? <Text style={styles.errorText}>{phoneError}</Text> : null}
 
               <TouchableOpacity 
                 style={styles.whatsappRow} 
@@ -208,23 +278,24 @@ export default function LoginScreen() {
           {mode === 'email' && (
             <>
               <TextInput
-                style={styles.emailInputBox}
+                style={[styles.emailInputBox, emailError ? styles.inputError : null, emailError ? { marginBottom: 8 } : null]}
                 placeholder="Enter your email"
                 placeholderTextColor={Colors.muted}
                 value={email}
-                onChangeText={setEmail}
+                onChangeText={handleEmailChange}
                 autoCapitalize="none"
                 keyboardType="email-address"
               />
+              {emailError ? <Text style={styles.errorText}>{emailError}</Text> : null}
               
               {/* Continuous Password Container */}
-              <View style={styles.passwordContainer}>
+              <View style={[styles.passwordContainer, passwordError ? styles.inputError : null, passwordError ? { marginBottom: 8 } : null]}>
                 <TextInput
                   style={styles.passwordInputInner}
-                  placeholder="Create a Password"
+                  placeholder="Min. 8 chars, 1 uppercase, 1 num, 1 special"
                   placeholderTextColor={Colors.muted}
                   value={password}
-                  onChangeText={setPassword}
+                  onChangeText={handlePasswordChange}
                   secureTextEntry={!showPassword}
                 />
                 <TouchableOpacity
@@ -238,16 +309,23 @@ export default function LoginScreen() {
                   />
                 </TouchableOpacity>
               </View>
+              {passwordError ? <Text style={styles.errorText}>{passwordError}</Text> : null}
+
+              {isSignInMode && (
+                <TouchableOpacity onPress={handleForgotPassword} style={styles.forgotPasswordContainer}>
+                  <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+                </TouchableOpacity>
+              )}
 
               <TouchableOpacity
-                style={[styles.continueBtn, email && password ? styles.continueBtnActive : styles.continueBtnDisabled]}
+                style={[styles.continueBtn, email && password && !emailError && !passwordError ? styles.continueBtnActive : styles.continueBtnDisabled]}
                 onPress={handleEmailContinue}
-                disabled={isLoading || !email || !password}
+                disabled={isLoading || !email || !password || !!emailError || !!passwordError}
               >
                 {isLoading ? (
                   <ActivityIndicator color="#fff" />
                 ) : (
-                  <Text style={[styles.continueBtnText, email && password ? styles.continueBtnTextActive : styles.continueBtnTextDisabled]}>
+                  <Text style={[styles.continueBtnText, email && password && !emailError && !passwordError ? styles.continueBtnTextActive : styles.continueBtnTextDisabled]}>
                     Continue
                   </Text>
                 )}
@@ -319,7 +397,7 @@ const styles = StyleSheet.create({
   },
   topLinksRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-end',
     marginBottom: 32,
   },
   topLinkText: {
@@ -474,6 +552,27 @@ const styles = StyleSheet.create({
   },
   eyeBtn: { 
     padding: 8,
+  },
+  forgotPasswordContainer: {
+    alignSelf: 'flex-end',
+    marginBottom: 24,
+    marginTop: -8,
+  },
+  forgotPasswordText: {
+    color: '#196450',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  errorText: {
+    color: '#E53E3E',
+    fontSize: 12,
+    marginTop: -4,
+    marginBottom: 16,
+    marginLeft: 4,
+  },
+  inputError: {
+    borderColor: '#E53E3E',
+    borderWidth: 1,
   },
   // --- Buttons ---
   continueBtn: {
