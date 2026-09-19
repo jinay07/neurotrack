@@ -1,108 +1,124 @@
-# Graph Report - C:\Users\Admin\Downloads\neurotrack  (2026-05-04)
+# Graph Report - neurotrack  (2026-09-06)
 
 ## Corpus Check
-- 53 files · ~51,156 words
+- 51 files · ~52,297 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 142 nodes · 161 edges · 11 communities detected
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.8)
+- 206 nodes · 270 edges · 16 communities detected
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
+## Graph Freshness
+- Built from commit: `505ee9ee`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
+
 ## Community Hubs (Navigation)
-- [[_COMMUNITY_Authentication|Authentication]]
-- [[_COMMUNITY_Dashboard Data|Dashboard Data]]
-- [[_COMMUNITY_Dyslexia Testing|Dyslexia Testing]]
-- [[_COMMUNITY_Gemini Results Analysis|Gemini Results Analysis]]
-- [[_COMMUNITY_ADHD Testing|ADHD Testing]]
-- [[_COMMUNITY_Progress Tracking|Progress Tracking]]
-- [[_COMMUNITY_Profile and Streaks|Profile and Streaks]]
-- [[_COMMUNITY_Onboarding and Setup|Onboarding and Setup]]
-- [[_COMMUNITY_ASD Testing|ASD Testing]]
-- [[_COMMUNITY_Dysgraphia Testing|Dysgraphia Testing]]
-- [[_COMMUNITY_Main Navigation Layout|Main Navigation Layout]]
+- [[_COMMUNITY_Community 0|Community 0]]
+- [[_COMMUNITY_Community 1|Community 1]]
+- [[_COMMUNITY_Community 2|Community 2]]
+- [[_COMMUNITY_Community 3|Community 3]]
+- [[_COMMUNITY_Community 4|Community 4]]
+- [[_COMMUNITY_Community 5|Community 5]]
+- [[_COMMUNITY_Community 6|Community 6]]
+- [[_COMMUNITY_Community 7|Community 7]]
+- [[_COMMUNITY_Community 8|Community 8]]
+- [[_COMMUNITY_Community 9|Community 9]]
+- [[_COMMUNITY_Community 10|Community 10]]
+- [[_COMMUNITY_Community 11|Community 11]]
+- [[_COMMUNITY_Community 12|Community 12]]
+- [[_COMMUNITY_Community 13|Community 13]]
+- [[_COMMUNITY_Community 14|Community 14]]
+- [[_COMMUNITY_Community 15|Community 15]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `signUp()` - 6 edges
-2. `signInWithGoogle()` - 6 edges
-3. `saveProfile()` - 6 edges
-4. `getDashboardData()` - 6 edges
-5. `analyzeDyslexia()` - 6 edges
-6. `useAuth()` - 4 edges
-7. `explainResult()` - 4 edges
-8. `analyzeADHD()` - 4 edges
-9. `analyzeASD()` - 4 edges
-10. `analyzeDysgraphia()` - 4 edges
+1. `saveProfile()` - 9 edges
+2. `useAuth()` - 7 edges
+3. `getDashboardData()` - 7 edges
+4. `analyzeDyslexia()` - 7 edges
+5. `explainResult()` - 6 edges
+6. `signUp()` - 6 edges
+7. `signInWithGoogle()` - 6 edges
+8. `analyzeASD()` - 6 edges
+9. `analyzeDysgraphia()` - 6 edges
+10. `Card()` - 5 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `handleGoogleLogin()` --calls--> `signInWithGoogle()`  [INFERRED]
   app/(auth)/login.tsx → services/firebase/auth.ts
-- `handleSave()` --calls--> `saveProfile()`  [INFERRED]
-  app/(auth)/profile-setup.tsx → services/firebase/firestore.ts
 - `handleSignup()` --calls--> `signUp()`  [INFERRED]
   app/(auth)/signup.tsx → services/firebase/auth.ts
 - `handleGoogleSignup()` --calls--> `signInWithGoogle()`  [INFERRED]
   app/(auth)/signup.tsx → services/firebase/auth.ts
 - `handleSubmit()` --calls--> `analyzeDyslexia()`  [INFERRED]
   app/tests/dyslexia.tsx → services/scoring/dyslexia.ts
+- `handleSubmit()` --calls--> `analyzeADHD()`  [INFERRED]
+  app/tests/adhd.tsx → services/scoring/adhd.ts
 
-## Communities (29 total, 1 thin omitted)
+## Communities (46 total, 4 thin omitted)
 
-### Community 0 - "Authentication"
-Cohesion: 0.17
-Nodes (10): handleEmailContinue(), handleGoogleLogin(), handleGoogleSignup(), handleSignup(), createBlankProfile(), getUserProfile(), setupAuthListener(), signIn() (+2 more)
+### Community 0 - "Community 0"
+Cohesion: 0.13
+Nodes (11): handleEmailContinue(), handleForgotPassword(), handleGoogleLogin(), handleGoogleSignup(), handleSignup(), checkUserExists(), createBlankProfile(), resetPassword() (+3 more)
 
-### Community 1 - "Dashboard Data"
-Cohesion: 0.17
-Nodes (10): getDashboardData(), getExerciseLogs(), getProfile(), getRecentTests(), getTestHistory(), getTestsByDisorder(), saveExerciseCompletion(), loadData() (+2 more)
+### Community 1 - "Community 1"
+Cohesion: 0.19
+Nodes (14): getDashboardData(), getExerciseLogs(), getProfile(), getRecentTests(), getTestHistory(), getTestsByDisorder(), saveExerciseCompletion(), calculateOverallProgress() (+6 more)
 
-### Community 2 - "Dyslexia Testing"
-Cohesion: 0.22
+### Community 2 - "Community 2"
+Cohesion: 0.19
 Nodes (8): analyzeDyslexia(), compareSpelling(), compareTexts(), getRiskLevel(), transcribeAudio(), handleSubmit(), stopRecording(), Card()
 
-### Community 3 - "Gemini Results Analysis"
-Cohesion: 0.24
-Nodes (6): saveTestResult(), fetchExplanation(), handleSaveAndContinue(), callGemini(), explainResult(), RiskMeter()
+### Community 3 - "Community 3"
+Cohesion: 0.19
+Nodes (8): createAdhdAssessment(), analyzeADHD(), getRiskLevel(), handleInformantSelection(), handleReactionTap(), handleSubmit(), seqLengthForLevel(), startMemoryRound()
 
-### Community 4 - "ADHD Testing"
+### Community 4 - "Community 4"
 Cohesion: 0.25
-Nodes (6): analyzeADHD(), getRiskLevel(), handleReactionTap(), handleSubmit(), seqLengthForLevel(), startMemoryRound()
+Nodes (8): saveTestResult(), fetchExplanation(), getInsightsList(), getMetricCards(), handleSaveAndContinue(), callGemini(), explainResult(), RiskMeter()
 
-### Community 5 - "Progress Tracking"
-Cohesion: 0.24
-Nodes (3): calculateDailyOverallProgress(), getDailyCategoryProgress(), getSelectedDateLogs()
+### Community 5 - "Community 5"
+Cohesion: 0.21
+Nodes (5): ProfileScreen(), signOut(), calculateStreakAndPoints(), buildDaysList(), getDaysInCurrentMonth()
 
-### Community 6 - "Profile and Streaks"
-Cohesion: 0.22
-Nodes (4): signOut(), calculateStreakAndPoints(), buildDaysList(), getDaysInCurrentMonth()
+### Community 6 - "Community 6"
+Cohesion: 0.36
+Nodes (9): calculateDailyOverallProgress(), calculateProgress(), getDailyCategoryProgress(), getDayProgress(), getMetricSummary(), getProgressColor(), getRiskColors(), getSelectedDateLogs() (+1 more)
 
-### Community 7 - "Onboarding and Setup"
+### Community 7 - "Community 7"
+Cohesion: 0.31
+Nodes (7): handleFinish(), handleNext(), handleSelect(), saveProgress(), checkAndUpdateMainAssessmentStatus(), completeQuestionnaire(), updateQuestionnaireProgress()
+
+### Community 8 - "Community 8"
+Cohesion: 0.4
+Nodes (6): handleFinish(), handleNext(), toggle(), validateStep(), handleSave(), saveProfile()
+
+### Community 9 - "Community 9"
+Cohesion: 0.36
+Nodes (6): analyzeASD(), getRiskLevel(), handleBack(), handleNext(), handleSelectOption(), handleSubmit()
+
+### Community 10 - "Community 10"
+Cohesion: 0.29
+Nodes (4): RootLayout(), getUserProfile(), setupAuthListener(), useAuth()
+
+### Community 11 - "Community 11"
 Cohesion: 0.39
-Nodes (5): handleFinish(), handleNext(), validateStep(), handleSave(), saveProfile()
-
-### Community 8 - "ASD Testing"
-Cohesion: 0.32
-Nodes (3): analyzeASD(), getRiskLevel(), handleSubmit()
-
-### Community 9 - "Dysgraphia Testing"
-Cohesion: 0.38
-Nodes (3): analyzeDysgraphia(), getRiskLevel(), handleSubmit()
+Nodes (5): analyzeDysgraphia(), getRiskLevel(), handleSubmit(), pickImage(), takePhoto()
 
 ## Knowledge Gaps
-- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `saveProfile()` connect `Onboarding and Setup` to `Dashboard Data`, `Profile and Streaks`?**
-  _High betweenness centrality (0.191) - this node is a cross-community bridge._
-- **Why does `signOut()` connect `Profile and Streaks` to `Authentication`?**
-  _High betweenness centrality (0.135) - this node is a cross-community bridge._
-- **Why does `saveTestResult()` connect `Gemini Results Analysis` to `Dashboard Data`?**
-  _High betweenness centrality (0.135) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `signUp()` (e.g. with `handleEmailContinue()` and `handleSignup()`) actually correct?**
-  _`signUp()` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 2 inferred relationships involving `signInWithGoogle()` (e.g. with `handleGoogleLogin()` and `handleGoogleSignup()`) actually correct?**
-  _`signInWithGoogle()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `saveProfile()` connect `Community 8` to `Community 1`, `Community 5`?**
+  _High betweenness centrality (0.150) - this node is a cross-community bridge._
+- **Why does `signOut()` connect `Community 5` to `Community 0`?**
+  _High betweenness centrality (0.114) - this node is a cross-community bridge._
+- **Why does `saveTestResult()` connect `Community 4` to `Community 1`?**
+  _High betweenness centrality (0.104) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `saveProfile()` (e.g. with `handleFinish()` and `handleSave()`) actually correct?**
   _`saveProfile()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Should `Community 0` be split into smaller, more focused modules?**
+  _Cohesion score 0.13 - nodes in this community are weakly interconnected._

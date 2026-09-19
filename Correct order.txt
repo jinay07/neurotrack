@@ -1,0 +1,46 @@
+Correct order:
+
+1. **Cleanup old Dyslexia system** ✅ Done.
+
+2. **Build only the new base flow**
+
+   * Intro + disclaimer
+   * Use existing age + grade
+   * English only
+   * Route: **4–5**, **6–13**, **14–18**
+   * No tests/scoring yet.
+
+3. **Implement EGRA Initial Sound / Phonemic Awareness**
+
+   * Exact open research items
+   * Exact instructions, stopping rule and scoring
+   * Save raw responses to Firestore.
+
+4. **Implement the next verified EGRA reading tasks one by one**
+
+   * Letter-sound knowledge
+   * Familiar-word reading
+   * Nonword decoding
+   * Oral reading fluency
+   * Comprehension
+     **Only when the actual item material is legally reusable. No invented lists.**
+
+5. **Implement spelling**
+
+   * Only after we verify that the actual validated 20-item test material—not just the paper—is reusable in NeuroTrack.
+
+6. **Handle ages 14–18**
+
+   * First find an open validated adolescent tool.
+   * If none exists, request permission for the best one.
+   * Until then, don't force younger-child tests on them.
+
+7. **Final results system**
+
+   * Separate domain results
+   * Deterministic scoring only
+   * No Gemini risk score
+   * No invented Low/Medium/High
+   * Firestore stores raw responses, timing, errors, content/version info.
+
+So **right now our next step is ONLY Step 2: intro + age routing.** No background questionnaire, no regional language logic, no extra assumptions.

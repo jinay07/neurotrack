@@ -1,213 +1,241 @@
 {
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\babel.config.js": {
-    "mtime": 1777043326.258935,
+  "D:\\neurotrack\\babel.config.js": {
+    "mtime": 1786703632.3424318,
     "hash": "e51cbbd063252e7852bbba41774df9c6"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\expo-env.d.ts": {
-    "mtime": 1777737087.7821279,
+  "D:\\neurotrack\\expo-env.d.ts": {
+    "mtime": 1788705838.5825005,
     "hash": "0dd9dccdb4b08595bc83df70d6a154d3"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\firebase.config.js": {
+  "D:\\neurotrack\\firebase.config.js": {
     "mtime": 1777043326.2762027,
     "hash": "688246540ee71189828ae1ddf72ccd6e"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\gemini.config.js": {
+  "D:\\neurotrack\\gemini.config.js": {
     "mtime": 1777488170.1993558,
     "hash": "4c21785133ecb268abc9d0bfb04fcbac"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\tailwind.config.js": {
+  "D:\\neurotrack\\tailwind.config.js": {
     "mtime": 1777043326.2911527,
     "hash": "a0c06cb664899f30abe918e1c953bb94"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\index.tsx": {
+  "D:\\neurotrack\\app\\index.tsx": {
     "mtime": 1777043326.2526007,
     "hash": "c86a52604fac148072ca2fa66f2d8d18"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\profile.tsx": {
+  "D:\\neurotrack\\app\\profile.tsx": {
     "mtime": 1777738132.584685,
     "hash": "7f044b7ea9d55088644b876369dd49e5"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\progress.tsx": {
+  "D:\\neurotrack\\app\\progress.tsx": {
     "mtime": 1777466087.8128037,
     "hash": "14d0c40b2f9fd9490dfef603862513cc"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\_layout.tsx": {
+  "D:\\neurotrack\\app\\_layout.tsx": {
     "mtime": 1777737827.5891092,
     "hash": "75383dcfa959c0d90e92bb4df2be862f"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\(auth)\\login.tsx": {
-    "mtime": 1777738127.951358,
-    "hash": "d873fa69d78ab75fa77e6eefaaaf78f2"
+  "D:\\neurotrack\\app\\(auth)\\login.tsx": {
+    "mtime": 1786703360.1069138,
+    "hash": "08d28178fe586db0474cbf31b4f0ce7b"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\(auth)\\onboarding.tsx": {
+  "D:\\neurotrack\\app\\(auth)\\onboarding.tsx": {
     "mtime": 1777204193.849844,
     "hash": "e519ca4a94c6f849130dee520872cda5"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\(auth)\\profile-setup.tsx": {
+  "D:\\neurotrack\\app\\(auth)\\profile-setup.tsx": {
     "mtime": 1777043326.2445998,
     "hash": "d94a411545b93bd124d96389a94c76d3"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\(auth)\\signup.tsx": {
-    "mtime": 1777738129.9880562,
-    "hash": "89e35a82aa06c93ef71e05f41d91534a"
+  "D:\\neurotrack\\app\\(auth)\\signup.tsx": {
+    "mtime": 1786703337.5535443,
+    "hash": "07643312c8460991ac9b15914afdb17a"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\(auth)\\_layout.tsx": {
+  "D:\\neurotrack\\app\\(auth)\\_layout.tsx": {
     "mtime": 1777043326.2414165,
     "hash": "e62a586c719b178b748d1e4577ac86ab"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\(tabs)\\add.tsx": {
+  "D:\\neurotrack\\app\\(tabs)\\add.tsx": {
     "mtime": 1777466087.8128037,
     "hash": "798acad4d9a3da1b0b9c24716fa1ba09"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\(tabs)\\dashboard.tsx": {
+  "D:\\neurotrack\\app\\(tabs)\\dashboard.tsx": {
     "mtime": 1777737599.4222677,
     "hash": "7690df0e71f2609b8d6236413c6f7cd7"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\(tabs)\\exercises.tsx": {
+  "D:\\neurotrack\\app\\(tabs)\\exercises.tsx": {
     "mtime": 1777482597.0083554,
     "hash": "68d20faa5a8aa2ce0e9737b06362b6cd"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\(tabs)\\streaks.tsx": {
-    "mtime": 1777738134.5951872,
-    "hash": "e864ee64bdb142a7b329b9b37fbeeac5"
+  "D:\\neurotrack\\app\\(tabs)\\streaks.tsx": {
+    "mtime": 1786703509.3608544,
+    "hash": "e028384ea4f97a9dd3292e925075f355"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\(tabs)\\tests.tsx": {
+  "D:\\neurotrack\\app\\(tabs)\\tests.tsx": {
     "mtime": 1777043326.2526007,
     "hash": "917601a41908fc22196bd372eb282d66"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\(tabs)\\_layout.tsx": {
+  "D:\\neurotrack\\app\\(tabs)\\_layout.tsx": {
     "mtime": 1777466087.810785,
     "hash": "8eb15faa20a350f3378207acfd17d4ed"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\results\\[disorder].tsx": {
+  "D:\\neurotrack\\app\\results\\[disorder].tsx": {
     "mtime": 1777488170.1961298,
     "hash": "c37728eadd7853d8bf70306fe5172212"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\tests\\adhd.tsx": {
-    "mtime": 1777490611.9262435,
-    "hash": "05783d0252853fed799aba83c626e7cd"
+  "D:\\neurotrack\\app\\tests\\adhd.tsx": {
+    "mtime": 1788705687.7887676,
+    "hash": "08986762b6a5e2cae40ca87661dda238"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\tests\\asd.tsx": {
+  "D:\\neurotrack\\app\\tests\\asd.tsx": {
     "mtime": 1777490637.9546654,
     "hash": "24cd9f71502a9123c187c43525504154"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\tests\\dysgraphia.tsx": {
+  "D:\\neurotrack\\app\\tests\\dysgraphia.tsx": {
     "mtime": 1777043326.258935,
     "hash": "a3610acec929f220cca96a25df799e3f"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\app\\tests\\dyslexia.tsx": {
-    "mtime": 1777488170.1967385,
-    "hash": "a2cb9fbafa70342bb320e6d41330e6a2"
+  "D:\\neurotrack\\app\\tests\\dyslexia.tsx": {
+    "mtime": 1785919970.2496903,
+    "hash": "7fc57a4d7c1f5d1b218936ea74114728"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\components\\ui\\Badge.tsx": {
+  "D:\\neurotrack\\app\\tests\\adhd\\completion.tsx": {
+    "mtime": 1788705556.8882992,
+    "hash": "a83890a5117753e23c11a2820f4fc3ab"
+  },
+  "D:\\neurotrack\\app\\tests\\adhd\\intermediate.tsx": {
+    "mtime": 1788705702.7362163,
+    "hash": "b7b557d8c995583d5240810110d7a1fe"
+  },
+  "D:\\neurotrack\\app\\tests\\adhd\\questionnaire.tsx": {
+    "mtime": 1788705720.1624553,
+    "hash": "26a87f4caacc26ab881ebb96874b8f22"
+  },
+  "D:\\neurotrack\\components\\ui\\Badge.tsx": {
     "mtime": 1777043326.2609398,
     "hash": "156084bccbdddcf9bc5f062d2c6b8e4c"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\components\\ui\\Button.tsx": {
+  "D:\\neurotrack\\components\\ui\\Button.tsx": {
     "mtime": 1777043326.2609398,
     "hash": "bcdfa5b74486f9836047942e08bee272"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\components\\ui\\Card.tsx": {
+  "D:\\neurotrack\\components\\ui\\Card.tsx": {
     "mtime": 1777043326.2609398,
     "hash": "52234f89d80c0234dcc5e0b6384b173f"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\components\\ui\\CustomTabBar.tsx": {
+  "D:\\neurotrack\\components\\ui\\CustomTabBar.tsx": {
     "mtime": 1777488170.271366,
     "hash": "0536aa4ea4c6a54715d5ce63827da49b"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\components\\ui\\ProgressBar.tsx": {
+  "D:\\neurotrack\\components\\ui\\ProgressBar.tsx": {
     "mtime": 1777043326.264035,
     "hash": "bf0b3bb2c23394bbe517c59c4258418f"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\components\\ui\\RiskMeter.tsx": {
+  "D:\\neurotrack\\components\\ui\\RiskMeter.tsx": {
     "mtime": 1777043326.264035,
     "hash": "dc90cb2cf562f2c274ccea3604765f85"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\components\\ui\\TextFix.tsx": {
+  "D:\\neurotrack\\components\\ui\\TextFix.tsx": {
     "mtime": 1777738092.3449464,
     "hash": "fb61b950da4f24e85c5d0eaad4724498"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\constants\\colors.ts": {
+  "D:\\neurotrack\\constants\\colors.ts": {
     "mtime": 1777043326.2668834,
     "hash": "b50a7f6f447cfc0fd07fd8fb1ff1bed3"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\constants\\exercises.ts": {
+  "D:\\neurotrack\\constants\\exercises.ts": {
     "mtime": 1777043326.2693403,
     "hash": "3832a93ef1070d0464d48fd36d7dd061"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\constants\\questions.ts": {
+  "D:\\neurotrack\\constants\\questions.ts": {
     "mtime": 1777043326.2756286,
     "hash": "49b8eb2e13cc9af85538bf69b9fe0a95"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\hooks\\useAuth.ts": {
+  "D:\\neurotrack\\constants\\swanData.ts": {
+    "mtime": 1788705368.7296388,
+    "hash": "0eb9b054a07bbee628621dd1cc084187"
+  },
+  "D:\\neurotrack\\hooks\\useAuth.ts": {
     "mtime": 1777043326.2782097,
     "hash": "61a93a1bb4b38fdf1354e2acce00498e"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\services\\gemini.ts": {
-    "mtime": 1777488170.205014,
+  "D:\\neurotrack\\services\\gemini.ts": {
+    "mtime": 1785916576.2569814,
     "hash": "ff30c01e2f3e4d6d95cdade87187c5f8"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\services\\firebase\\auth.ts": {
-    "mtime": 1777043326.2862856,
-    "hash": "0bb5b84742ad9d10c813f1c517bfa559"
+  "D:\\neurotrack\\services\\firebase\\assessment.ts": {
+    "mtime": 1788705423.6955316,
+    "hash": "a179358d6b75d3a1e11f734663f6520d"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\services\\firebase\\firestore.ts": {
-    "mtime": 1777043326.2862856,
-    "hash": "d0baa05848246ac63105412e1257d936"
+  "D:\\neurotrack\\services\\firebase\\auth.ts": {
+    "mtime": 1786703349.1339316,
+    "hash": "c583d9ec7b453ce42eb5695f135ac57c"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\services\\firebase\\init.ts": {
-    "mtime": 1777043326.2862856,
-    "hash": "348078e542ebadd1cb6ecf40e6e61921"
+  "D:\\neurotrack\\services\\firebase\\firestore.ts": {
+    "mtime": 1785917423.0652378,
+    "hash": "98a53b8243a94099af118342ff501dec"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\services\\scoring\\adhd.ts": {
-    "mtime": 1777043326.2892284,
+  "D:\\neurotrack\\services\\firebase\\init.ts": {
+    "mtime": 1785916658.6926115,
+    "hash": "7849a24dbc4124d09d2e835d00c26b04"
+  },
+  "D:\\neurotrack\\services\\scoring\\adhd.ts": {
+    "mtime": 1785916576.2569814,
     "hash": "75bfd96931a59ffab94d542939be3ead"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\services\\scoring\\asd.ts": {
-    "mtime": 1777043326.2892284,
+  "D:\\neurotrack\\services\\scoring\\asd.ts": {
+    "mtime": 1785916576.2569814,
     "hash": "a6561d64c2fc19c7b718313e6edffd63"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\services\\scoring\\dysgraphia.ts": {
-    "mtime": 1777043326.290648,
+  "D:\\neurotrack\\services\\scoring\\dysgraphia.ts": {
+    "mtime": 1785916576.258998,
     "hash": "9f872ddb9795f6b20959b0483f937853"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\services\\scoring\\dyslexia.ts": {
-    "mtime": 1777488170.205014,
+  "D:\\neurotrack\\services\\scoring\\dyslexia.ts": {
+    "mtime": 1785916576.258998,
     "hash": "78a895fd561d8891aaa6bc485dafa8a4"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\store\\useAppStore.ts": {
-    "mtime": 1777488170.276513,
+  "D:\\neurotrack\\store\\useAppStore.ts": {
+    "mtime": 1785916576.3644524,
     "hash": "082bdd6fe23cd62cb2f14ee94a30e1b2"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\types\\index.ts": {
-    "mtime": 1777488170.207519,
+  "D:\\neurotrack\\types\\index.ts": {
+    "mtime": 1785916576.3650126,
     "hash": "a00be22edd8046fd7a7e155943a6cb1e"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\README.md": {
+  "D:\\neurotrack\\README.md": {
     "mtime": 1777043326.163936,
     "hash": "b472a4eb182b09db81e089527892737a"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\assets\\android-icon-background.png": {
+  "D:\\neurotrack\\docs\\adhd\\SWAN_Parent_Teacher_2024.pdf": {
+    "mtime": 1788702101.441159,
+    "hash": "ab808bb77d6a21ce860c5d7a7cbdca82"
+  },
+  "D:\\neurotrack\\docs\\adhd\\SWAN_Swanson_2012_Paper.pdf": {
+    "mtime": 1788701769.072829,
+    "hash": "a25b61a249814c07248e7c3342efcdcd"
+  },
+  "D:\\neurotrack\\assets\\android-icon-background.png": {
     "mtime": 1777043326.188587,
     "hash": "2d65569cc0e2afdcea0af9f9902d4173"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\assets\\android-icon-foreground.png": {
+  "D:\\neurotrack\\assets\\android-icon-foreground.png": {
     "mtime": 1777043326.1890953,
     "hash": "72e71a9c846c6aa4ae32476641a00e18"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\assets\\android-icon-monochrome.png": {
+  "D:\\neurotrack\\assets\\android-icon-monochrome.png": {
     "mtime": 1777043326.1911094,
     "hash": "1e097dab989759fc0b69440092ca22cd"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\assets\\favicon.png": {
+  "D:\\neurotrack\\assets\\favicon.png": {
     "mtime": 1777043326.192646,
     "hash": "d9f444efbdfbe7931aa93beada07318a"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\assets\\icon.png": {
+  "D:\\neurotrack\\assets\\icon.png": {
     "mtime": 1777043326.1976855,
     "hash": "cb975bba2216ce10a60e6c0ffe9941a2"
   },
-  "C:\\Users\\Admin\\Downloads\\neurotrack\\assets\\splash-icon.png": {
+  "D:\\neurotrack\\assets\\splash-icon.png": {
     "mtime": 1777043326.1990657,
     "hash": "97dae5a0e62ad8551d8a31897b425e63"
   }

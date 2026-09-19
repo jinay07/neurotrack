@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, TouchableOpacity, Text, StyleSheet, Platform } from 'react-native';
-import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { BottomTabBarProps } from 'expo-router/js-tabs';
 import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -119,7 +119,7 @@ export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarPro
       <View
         style={[
           styles.container,
-          { paddingBottom: Platform.OS === 'ios' ? Math.max(insets.bottom, 16) : 16 },
+          { paddingBottom: Platform.OS === 'ios' ? Math.max(insets.bottom, 16) : 8 },
         ]}
         pointerEvents="box-none"
       >
@@ -135,12 +135,11 @@ export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarPro
 
 const styles = StyleSheet.create({
   container: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    paddingHorizontal: 16,
-    backgroundColor: 'transparent',
+    ...(Platform.OS === 'ios' ? { position: 'absolute', bottom: 0, left: 0, right: 0 } : { position: 'relative' }),
+    paddingHorizontal: Platform.OS === 'ios' ? 16 : 0,
+    backgroundColor: Platform.OS === 'ios' ? 'transparent' : '#FFFFFF',
+    borderTopWidth: Platform.OS === 'ios' ? 0 : 1,
+    borderTopColor: '#F0F0F0',
   },
   addOverlayContainer: {
     position: 'absolute',
@@ -153,16 +152,16 @@ const styles = StyleSheet.create({
   tabBar: {
     flexDirection: 'row',
     backgroundColor: '#FFFFFF',
-    borderRadius: 36, // Highly rounded
-    height: 72,
-    shadowColor: '#196450',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.15,
-    shadowRadius: 20,
-    elevation: 10,
+    borderRadius: Platform.OS === 'ios' ? 36 : 0,
+    height: Platform.OS === 'ios' ? 72 : 56,
+    shadowColor: Platform.OS === 'ios' ? '#196450' : 'transparent',
+    shadowOffset: Platform.OS === 'ios' ? { width: 0, height: 8 } : { width: 0, height: 0 },
+    shadowOpacity: Platform.OS === 'ios' ? 0.15 : 0,
+    shadowRadius: Platform.OS === 'ios' ? 20 : 0,
+    elevation: Platform.OS === 'ios' ? 10 : 0,
     alignItems: 'center',
     justifyContent: 'space-evenly',
-    paddingHorizontal: 8,
+    paddingHorizontal: Platform.OS === 'ios' ? 8 : 0,
   },
   tabItem: {
     flex: 1,
@@ -179,7 +178,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     height: '100%',
-    marginTop: -10, // Slight popup effect for the center button
+    marginTop: Platform.OS === 'ios' ? -10 : 0, // Slight popup effect for iOS only
   },
   addButton: {
     backgroundColor: '#196450',

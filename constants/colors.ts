@@ -21,7 +21,7 @@ export const Colors = {
   background: '#F5F0E8',    // Warm cream — prevents glare
   backgroundAlt: '#EDE8DC', // Slightly darker cream
   backgroundCard: '#FEFCF8', // Near-white card background
-  
+
   // Card
   card: '#FFFFFF',
   cardAlt: '#FAF8F4',
@@ -52,7 +52,7 @@ export const Colors = {
   border: '#DDD8CE',       // Warm border
   borderLight: '#EDE8DC',
   shadow: 'rgba(42, 122, 111, 0.12)',
-  
+
   // Social auth button backgrounds
   socialBg: '#F0EDE5',
 };

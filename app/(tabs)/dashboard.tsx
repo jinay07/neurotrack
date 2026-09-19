@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
+
 import {
   Animated,
   Dimensions,
   Easing,
+  Platform,
+  StatusBar as RNStatusBar,
   View,
   Text,
   ScrollView,
@@ -10,18 +13,45 @@ import {
   TouchableOpacity,
   StyleSheet,
   Modal,
+  Image,
 } from 'react-native';
+import Reanimated from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useFocusEffect } from 'expo-router';
 import { useAppStore } from '../../store/useAppStore';
 import { getDashboardData } from '../../services/firebase/firestore';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
+import BottomSheet, {
+  BottomSheetScrollView,
+  BottomSheetBackgroundProps,
+  TouchableOpacity as BottomSheetTouchableOpacity,
+} from '@gorhom/bottom-sheet';
 
-const { height: screenHeight } = Dimensions.get('window');
+const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+const isSmallScreen = screenWidth < 390;
+
+const categoriesList = [
+  { id: 'dyslexia', title: 'Reading', subtitle: 'Reading & Spelling', icon: 'book-open-variant', color: '#E8F5E9', iconColor: '#2E7D32' },
+  { id: 'dysgraphia', title: 'Handwriting', subtitle: 'Writing Analysis', icon: 'lead-pencil', color: '#FFF3E0', iconColor: '#EF6C00' },
+  { id: 'asd', title: 'Social', subtitle: 'Social Patterns', icon: 'puzzle-outline', color: '#E3F2FD', iconColor: '#1565C0' },
+  { id: 'adhd', title: 'Focus', subtitle: 'Focus & Attention', icon: 'lightning-bolt', color: '#FCE4EC', iconColor: '#C2185B' },
+];
+
+const CustomBackground = ({ style }: BottomSheetBackgroundProps) => (
+  <Reanimated.View style={[style, { borderTopLeftRadius: 24, borderTopRightRadius: 24, overflow: 'hidden' }]}>
+    <LinearGradient
+      colors={['#C8E6E2', '#FFFFFF', '#EDE8F5', '#F0D9E0']}
+      locations={[0, 0.4, 0.75, 1]}
+      start={{ x: 1, y: 0 }}
+      end={{ x: 0, y: 1 }}
+      style={{ flex: 1 }}
+    />
+  </Reanimated.View>
+);
 
 export default function DashboardScreen() {
   const {
@@ -57,6 +87,19 @@ export default function DashboardScreen() {
   const [calMonth, setCalMonth] = useState(activeSelectedDate.getMonth());
   const [calYear, setCalYear] = useState(activeSelectedDate.getFullYear());
   const slideAnim = useRef(new Animated.Value(screenHeight * 0.46)).current;
+
+  const bottomSheetRef = useRef<BottomSheet>(null);
+  // Snap point 0 (initial): Android stays exactly as before (screenHeight-310) for normal screens, 
+  //                          and reduces to screenHeight-310 for smaller widths to move dashboard slightly down.
+  //                          iOS adjusts for its larger status bar.
+  // Snap point 1 (max):     Stops just below the "Unlock deep insights" subtitle on both.
+  const snapPoints = useMemo(
+    () => [
+      Platform.OS === 'android' ? screenHeight - (isSmallScreen ? 310 : 310) : screenHeight - (insets.top + 245),
+      screenHeight - (insets.top + 75),
+    ],
+    [insets.top]
+  );
 
   const MONTH_NAMES = [
     'January', 'February', 'March', 'April', 'May', 'June',
@@ -215,6 +258,7 @@ export default function DashboardScreen() {
     loadData();
   }, [user]);
 
+
   useEffect(() => {
     if (profile?.createdAt) {
       const createdAt = new Date(profile.createdAt);
@@ -237,32 +281,33 @@ export default function DashboardScreen() {
     setRefreshing(false);
   };
 
-  const categoriesList = [
-    { id: 'dyslexia', title: 'Reading', subtitle: 'Reading & Spelling', icon: 'book-open-variant', color: '#E8F5E9', iconColor: '#2E7D32' },
-    { id: 'dysgraphia', title: 'Handwriting', subtitle: 'Writing Analysis', icon: 'lead-pencil', color: '#FFF3E0', iconColor: '#EF6C00' },
-    { id: 'asd', title: 'Social', subtitle: 'Social Patterns', icon: 'puzzle-outline', color: '#E3F2FD', iconColor: '#1565C0' },
-    { id: 'adhd', title: 'Focus', subtitle: 'Focus & Attention', icon: 'lightning-bolt', color: '#FCE4EC', iconColor: '#C2185B' },
-  ];
+  const todayLogs = useMemo(
+    () => exerciseLogs.filter(l => new Date(l.completedAt).toDateString() === todayDateString),
+    [exerciseLogs, todayDateString]
+  );
 
-  const calculateOverallProgress = () => {
-    const dayLogs = exerciseLogs.filter(
-      l => new Date(l.completedAt).toDateString() === todayDateString
-    );
-    if (dayLogs.length === 0) return 0;
-    return Math.min(100, dayLogs.length * 10);
-  };
+  const overallProgress = useMemo(() => {
+    if (todayLogs.length === 0) return 0;
+    return Math.min(100, todayLogs.length * 10);
+  }, [todayLogs]);
 
-  const getCatProgress = (cat: 'focus' | 'reading' | 'handwriting' | 'social') => {
-    const dayLogs = exerciseLogs.filter(
-      l => new Date(l.completedAt).toDateString() === todayDateString
-    );
-    const disorderMap = {
+  const catProgressMap = useMemo(() => {
+    const disorderMap: Record<string, string> = {
       focus: 'adhd',
       reading: 'dyslexia',
       handwriting: 'dysgraphia',
       social: 'asd',
     };
-    return Math.min(100, dayLogs.filter(e => e.disorder === disorderMap[cat]).length * 25);
+    return {
+      focus: Math.min(100, todayLogs.filter(e => e.disorder === disorderMap.focus).length * 25),
+      reading: Math.min(100, todayLogs.filter(e => e.disorder === disorderMap.reading).length * 25),
+      handwriting: Math.min(100, todayLogs.filter(e => e.disorder === disorderMap.handwriting).length * 25),
+      social: Math.min(100, todayLogs.filter(e => e.disorder === disorderMap.social).length * 25),
+    };
+  }, [todayLogs]);
+
+  const getCatProgress = (cat: 'focus' | 'reading' | 'handwriting' | 'social') => {
+    return catProgressMap[cat] ?? 0;
   };
 
   const getProgressColor = (v: number) => {
@@ -271,13 +316,15 @@ export default function DashboardScreen() {
     return '#FFD600';
   };
 
-  const overallProgress = calculateOverallProgress();
-  const progressColor = getProgressColor(overallProgress);
+  const progressColor = useMemo(() => {
+    if (overallProgress > 100) return '#C62828';
+    if (overallProgress > 60) return '#2E7D32';
+    return '#FFD600';
+  }, [overallProgress]);
 
   return (
     <View style={styles.container}>
       <StatusBar style="light" />
-
       {/* ── Calendar Modal — placed at ROOT level, outside ScrollView ── */}
       <Modal
         visible={calendarVisible}
@@ -287,7 +334,7 @@ export default function DashboardScreen() {
         onRequestClose={handleCancel}
       >
         <View style={calStyles.overlay}>
-          <BlurView intensity={3} tint="dark" style={StyleSheet.absoluteFillObject} />
+          <BlurView intensity={3} tint="dark" style={StyleSheet.absoluteFill} />
           {/* Tap outside to dismiss */}
           <TouchableOpacity
             style={calStyles.dismissArea}
@@ -310,7 +357,7 @@ export default function DashboardScreen() {
                 style={calStyles.monthArrowButton}
               >
                 <Ionicons
-                  name="chevron-back"
+                  name={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'}
                   size={22}
                   color={isPrevDisabled ? '#CFCFCF' : '#1A1A1A'}
                 />
@@ -367,45 +414,57 @@ export default function DashboardScreen() {
       </Modal>
       {/* ─────────────────────────────────────────────────────────────── */}
 
-      {/* Dark Header */}
-      <View style={[styles.darkHeader, { paddingTop: insets.top + 20 }]}>
-        <View style={styles.promoContent}>
-          <Text style={styles.promoTitle}>NeuroTrack Premium</Text>
-          <Text style={styles.promoSubtitle}>
-            Unlock deep insights & personalized plans for your child.
-          </Text>
-          <TouchableOpacity style={styles.promoButton}>
-            <Text style={styles.promoButtonText}>Upgrade Now</Text>
-          </TouchableOpacity>
-        </View>
-        <View style={styles.promoGraphic}>
-          <Text style={{ fontSize: 50 }}>🎁</Text>
-        </View>
+      {/* Hero Header */}
+      <View style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 0,
+        overflow: 'hidden',
+        backgroundColor: 'transparent',
+        height: Platform.OS === 'android' ? (isSmallScreen ? 310 : 330) : insets.top + 270,
+      }}>
+        <Image
+          source={require('../../assets/images/neurotrack-home-hero.png')}
+          style={{
+            width: '100%',
+            height: '100%',
+            resizeMode: (isSmallScreen && Platform.OS === 'android') ? 'stretch' : 'cover',
+            transform: (isSmallScreen && Platform.OS === 'android') ? [{ scaleX: 1.05 }] : []
+          }}
+        />
       </View>
 
-      {/* Main gradient sheet */}
-      <LinearGradient
-        colors={['#C8E6E2', '#FFFFFF', '#EDE8F5', '#F0D9E0']}
-        locations={[0, 0.4, 0.75, 1]}
-        start={{ x: 1, y: 0 }}
-        end={{ x: 0, y: 1 }}
-        style={styles.mainSheet}
+      <BottomSheet
+        ref={bottomSheetRef}
+        index={0}
+        snapPoints={snapPoints}
+        backgroundComponent={CustomBackground}
+        handleIndicatorStyle={{ backgroundColor: 'rgba(0,0,0,0.15)', width: 40 }}
+        enableDynamicSizing={false}
+        enableOverDrag={false}
+        enablePanDownToClose={false}
+        topInset={insets.top + 60}
+        animateOnMount={false}
       >
-        <ScrollView
-          contentContainerStyle={{ paddingBottom: 120 }}
+        <BottomSheetScrollView
+          contentContainerStyle={{ paddingBottom: 120, paddingTop: 2 }}
           showsVerticalScrollIndicator={true}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-          }
+          bounces={false}
+          overScrollMode="never"
+          nestedScrollEnabled={true}
+          removeClippedSubviews={Platform.OS === 'android'}
+          keyboardShouldPersistTaps="handled"
         >
           {/* Profile Row */}
           <View style={styles.profileRow}>
-            <TouchableOpacity
+            <BottomSheetTouchableOpacity
               style={styles.avatar}
               onPress={() => router.push('/profile' as any)}
             >
               <MaterialCommunityIcons name="account-outline" size={24} color="#555" />
-            </TouchableOpacity>
+            </BottomSheetTouchableOpacity>
 
             <View style={styles.headerRight}>
               {/* Free Plan badge */}
@@ -415,7 +474,7 @@ export default function DashboardScreen() {
               </View>
 
               {/* Today / date picker button */}
-              <TouchableOpacity
+              <BottomSheetTouchableOpacity
                 style={styles.badge}
                 onPress={handleOpenCalendar}
                 activeOpacity={0.7}
@@ -428,14 +487,14 @@ export default function DashboardScreen() {
                   color="#196450"
                   style={{ marginLeft: 2 }}
                 />
-              </TouchableOpacity>
+              </BottomSheetTouchableOpacity>
             </View>
           </View>
 
           <Text style={styles.sectionTitle}>Your Activities</Text>
 
           {/* Main Activity Card */}
-          <View style={styles.mainCard}>
+          <View style={styles.mainCard} renderToHardwareTextureAndroid={true}>
             <View style={styles.mainCardHeader}>
               <View style={styles.mainCardIcon}>
                 <MaterialCommunityIcons name="brain" size={24} color="#EF6C00" />
@@ -443,23 +502,18 @@ export default function DashboardScreen() {
               <View style={styles.mainCardTitleContainer}>
                 <Text style={styles.mainCardTitle}>Daily Exercises</Text>
                 <Text style={styles.mainCardSubtitle}>
-                  {
-                    exerciseLogs.filter(
-                      l => new Date(l.completedAt).toDateString() === todayDateString
-                    ).length
-                  }{' '}
-                  Completed
+                  {todayLogs.length} Completed
                 </Text>
               </View>
-              <TouchableOpacity style={styles.iconBtn}>
+              <BottomSheetTouchableOpacity style={styles.iconBtn}>
                 <MaterialCommunityIcons name="history" size={20} color="#555" />
-              </TouchableOpacity>
-              <TouchableOpacity
+              </BottomSheetTouchableOpacity>
+              <BottomSheetTouchableOpacity
                 style={styles.iconBtnFilled}
                 onPress={() => router.push('/progress' as any)}
               >
                 <MaterialCommunityIcons name="plus" size={20} color="#fff" />
-              </TouchableOpacity>
+              </BottomSheetTouchableOpacity>
             </View>
 
             {/* Overall progress */}
@@ -502,7 +556,7 @@ export default function DashboardScreen() {
               ))}
             </View>
 
-            <TouchableOpacity
+            <BottomSheetTouchableOpacity
               style={styles.giftBanner}
               onPress={() => router.push('/(tabs)/streaks' as any)}
             >
@@ -511,14 +565,14 @@ export default function DashboardScreen() {
                 Maintain a 2-day streak to earn your first milestone badge!
               </Text>
               <MaterialCommunityIcons name="arrow-right-circle-outline" size={20} color="#196450" />
-            </TouchableOpacity>
+            </BottomSheetTouchableOpacity>
           </View>
 
           {/* Categories list */}
-          <View style={styles.listContainer}>
+          <View style={styles.listContainer} renderToHardwareTextureAndroid={true}>
             {categoriesList.map((cat, idx) => (
               <View key={cat.id}>
-                <TouchableOpacity
+                <BottomSheetTouchableOpacity
                   style={styles.listItem}
                   onPress={() => router.push('/(tabs)/tests' as any)}
                 >
@@ -536,7 +590,7 @@ export default function DashboardScreen() {
                   <View style={styles.listActionBtn}>
                     <MaterialCommunityIcons name="plus" size={16} color="#555" />
                   </View>
-                </TouchableOpacity>
+                </BottomSheetTouchableOpacity>
                 {idx < categoriesList.length - 1 && <View style={styles.divider} />}
               </View>
             ))}
@@ -545,7 +599,7 @@ export default function DashboardScreen() {
           <Text style={[styles.sectionTitle, { marginTop: 24 }]}>Recent Results</Text>
 
           {recentTests.length === 0 ? (
-            <View style={styles.emptyCard}>
+            <View style={styles.emptyCard} renderToHardwareTextureAndroid={true}>
               <View style={styles.emptyIconGroup}>
                 <View
                   style={[
@@ -584,12 +638,12 @@ export default function DashboardScreen() {
               <Text style={styles.emptySubtitle}>
                 Take a screening test for your child to get detailed feedback & suggestions.
               </Text>
-              <TouchableOpacity
+              <BottomSheetTouchableOpacity
                 style={styles.emptyBtn}
                 onPress={() => router.push('/(tabs)/tests')}
               >
                 <Text style={styles.emptyBtnText}>Screen Now</Text>
-              </TouchableOpacity>
+              </BottomSheetTouchableOpacity>
             </View>
           ) : (
             recentTests.slice(0, 3).map((test, index) => (
@@ -632,8 +686,8 @@ export default function DashboardScreen() {
               </View>
             ))
           )}
-        </ScrollView>
-      </LinearGradient>
+        </BottomSheetScrollView>
+      </BottomSheet>
     </View>
   );
 }
@@ -696,8 +750,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingTop: 24,
-    marginBottom: 24,
+    paddingTop: 12,
+    marginBottom: 20,
   },
   avatar: {
     width: 44,

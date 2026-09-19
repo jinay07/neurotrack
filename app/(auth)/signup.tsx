@@ -104,7 +104,7 @@ export default function SignupScreen() {
         style={styles.scrollArea}
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={true}
       >
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Create Your Account</Text>

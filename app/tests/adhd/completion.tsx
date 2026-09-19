@@ -1,43 +1,95 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRef, useEffect } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { StatusBar } from 'expo-status-bar';
+import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
+import { StatusBar } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function CompletionScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { assessmentId } = useLocalSearchParams<{ assessmentId: string }>();
+
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(24)).current;
+  const iconAnim = useRef(new Animated.Value(0.7)).current;
+
+  useEffect(() => {
+    Animated.sequence([
+      Animated.spring(iconAnim, { toValue: 1, useNativeDriver: true, tension: 80, friction: 6 }),
+      Animated.parallel([
+        Animated.timing(fadeAnim, { toValue: 1, duration: 300, useNativeDriver: true }),
+        Animated.spring(slideAnim, { toValue: 0, useNativeDriver: true, tension: 80, friction: 9 }),
+      ]),
+    ]).start();
+  }, []);
 
   return (
-    <View style={styles.container}>
-      <StatusBar style="dark" />
-      <View style={styles.iconCircle}>
-        <Ionicons name="checkmark-circle" size={56} color="#196450" />
+    <View style={{ flex: 1, backgroundColor: '#FFFFFF', paddingTop: insets.top }}>
+      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
+
+      <View style={styles.centerContent}>
+        <Animated.View style={{ transform: [{ scale: iconAnim }], marginBottom: 28 }}>
+          <View style={styles.successIconCircle}>
+            <Ionicons name="checkmark-circle-outline" size={64} color="#196450" />
+          </View>
+        </Animated.View>
+
+        <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }], alignItems: 'center', paddingHorizontal: 24 }}>
+          <Text style={styles.successTitle}>Questionnaire Complete</Text>
+          <Text style={styles.successText}>
+            All 18 responses have been saved to this assessment.
+          </Text>
+
+          <View style={styles.infoBanner}>
+            <Ionicons name="flash-outline" size={22} color="#196450" />
+            <Text style={styles.infoBannerText}>
+              Next up: a short attention activity where the child responds to shapes on screen. It takes about 2 minutes.
+            </Text>
+          </View>
+        </Animated.View>
       </View>
-      <Text style={styles.title}>Questionnaire Complete</Text>
-      <Text style={styles.text}>
-        Your responses have been successfully saved to the assessment.
-        {"\n\n"}
-        Next stages (such as Cognitive Tasks and Functional Impact) will be available in the future.
-      </Text>
-      
-      <View style={styles.cardShadow}>
-        <TouchableOpacity 
-          style={styles.ctaButton} 
-          activeOpacity={0.85} 
-          onPress={() => router.replace('/(tabs)/dashboard')}
+
+      <Animated.View style={[{ paddingHorizontal: 20, paddingBottom: insets.bottom || 32 }, { opacity: fadeAnim }]}>
+        <View style={styles.cardShadow}>
+          <TouchableOpacity
+            style={styles.ctaButton}
+            activeOpacity={0.85}
+            onPress={() =>
+              router.replace({
+                pathname: '/tests/adhd/attention',
+                params: { assessmentId },
+              } as any)
+            }
+          >
+            <Text style={styles.ctaButtonText}>Continue to Attention Task</Text>
+            <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
+          </TouchableOpacity>
+        </View>
+
+        <TouchableOpacity
+          style={styles.cancelBtnFilled}
+          onPress={() => router.navigate('/(tabs)/dashboard' as any)}
+          activeOpacity={0.7}
         >
-          <Text style={styles.ctaButtonText}>Return to Dashboard</Text>
+          <Text style={styles.cancelBtnFilledText}>Complete later</Text>
         </TouchableOpacity>
-      </View>
+      </Animated.View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', padding: 24 },
-  iconCircle: { width: 96, height: 96, borderRadius: 48, backgroundColor: '#E8F5E9', alignItems: 'center', justifyContent: 'center', marginBottom: 24 },
-  title: { fontSize: 24, fontWeight: '800', color: '#111', marginBottom: 16, textAlign: 'center' },
-  text: { fontSize: 16, color: '#666', textAlign: 'center', lineHeight: 24, marginBottom: 40 },
-  cardShadow: { width: '100%', backgroundColor: '#FFFFFF', borderRadius: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.15, shadowRadius: 20, elevation: 10 },
-  ctaButton: { backgroundColor: '#196450', borderRadius: 20, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center' },
-  ctaButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' }
+  centerContent: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
+  successIconCircle: { width: 96, height: 96, borderRadius: 48, backgroundColor: '#E8F5E9', alignItems: 'center', justifyContent: 'center' },
+  successTitle: { fontSize: 22, fontWeight: '700', color: '#1A1A1A', marginBottom: 12, textAlign: 'center' },
+  successText: { fontSize: 15, color: '#666', textAlign: 'center', lineHeight: 22, marginBottom: 20 },
+  infoBanner: { flexDirection: 'row', alignItems: 'flex-start', backgroundColor: '#F0F9F6', borderWidth: 1, borderColor: '#C8E6C9', borderRadius: 14, padding: 16, gap: 12 },
+  infoBannerText: { flex: 1, fontSize: 14, fontWeight: '500', color: '#196450', lineHeight: 20 },
+  cardShadow: { backgroundColor: '#FFFFFF', borderRadius: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 20, elevation: 12, marginBottom: 12 },
+  ctaButton: { backgroundColor: '#196450', borderRadius: 20, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  ctaButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  cancelBtnFilled: { backgroundColor: '#F5F5F5', borderRadius: 20, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center' },
+  cancelBtnFilledText: { color: '#333', fontSize: 16, fontWeight: '600' },
 });

@@ -137,7 +137,15 @@ function StepChildDetails({
             placeholderTextColor="#999"
             keyboardType="numeric"
             value={age}
-            onChangeText={setAge}
+            onChangeText={(val) => {
+              setAge(val);
+              const numAge = parseInt(val, 10);
+              if (!isNaN(numAge) && numAge >= 6) {
+                setGrade(String(Math.max(1, numAge - 5)));
+              } else if (val === '') {
+                setGrade('');
+              }
+            }}
             maxLength={2}
           />
         </View>
@@ -145,11 +153,15 @@ function StepChildDetails({
           <Text style={s.inputLabel}>Grade / Class{optText}</Text>
           <TextInput
             style={[s.input, grade ? { borderColor: BRAND_GREEN, borderWidth: 1 } : {}]}
-            placeholder="e.g. 3rd"
+            placeholder="e.g. 3"
             placeholderTextColor="#999"
+            keyboardType="numeric"
             value={grade}
             onChangeText={setGrade}
           />
+          <Text style={{ fontSize: 11, color: '#6B7280', marginTop: 4, lineHeight: 14 }}>
+            Auto-estimated (Age - 5). Edit if necessary.
+          </Text>
         </View>
       </View>
 
@@ -504,7 +516,7 @@ export default function OnboardingScreen() {
           </TouchableOpacity>
         ) : (
           <View style={onbStyles.backBtn} pointerEvents="none">
-            <Ionicons name="chevron-back" size={28} color="transparent" />
+            <Ionicons name={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'} size={28} color="transparent" />
           </View>
         )}
 
@@ -518,7 +530,7 @@ export default function OnboardingScreen() {
       <ScrollView
         contentContainerStyle={onbStyles.scroll}
         keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={true}
       >
         {step === 0 && <StepWelcome name={name} setName={setName} role={role} setRole={setRole} otherRole={otherRole} setOtherRole={setOtherRole} />}
         {step === 1 && <StepChildDetails childName={childName} setChildName={setChildName} age={age} setAge={setAge} grade={grade} setGrade={setGrade} childGender={childGender} setChildGender={setChildGender} role={role} />}

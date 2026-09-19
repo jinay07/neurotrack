@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View, Text, ScrollView, ActivityIndicator, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
+import { Platform,  View, Text, ScrollView, ActivityIndicator, TouchableOpacity, StyleSheet, Dimensions  } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { RiskMeter } from '../../components/ui/RiskMeter';
@@ -37,7 +37,7 @@ export default function ResultScreen() {
 
     if (!latestResult || resultDisorder !== normalizedDisorder) {
       const timer = setTimeout(() => {
-        if (!latestResult) router.replace('/(tabs)/dashboard');
+        if (!latestResult) router.navigate('/(tabs)/dashboard');
       }, 800);
       return () => clearTimeout(timer);
     }
@@ -46,7 +46,7 @@ export default function ResultScreen() {
       try {
         const explanation = await explainResult(
           latestResult.disorder,
-          latestResult.riskLevel,
+          ('riskLevel' in latestResult && latestResult.riskLevel) ? latestResult.riskLevel : 'Low',
           latestResult
         );
         setAiExplanation(explanation);
@@ -85,36 +85,6 @@ export default function ResultScreen() {
           { label: 'Word Spacing', value: `${latestResult.wordSpacing ?? 0}%` },
           { label: 'Line Alignment', value: `${latestResult.lineAlignment ?? 0}%` },
         ];
-      case 'dyslexia':
-        return [
-          { label: 'Reading Acc', value: `${latestResult.readingAccuracy ?? 0}%` },
-          { label: 'Spelling', value: `${latestResult.spellingScore ?? 0}%` },
-          { label: 'Words Skipped', value: `${latestResult.wordsSkipped ?? 0}` },
-        ];
-      case 'asd': {
-        const asdResult = latestResult as any;
-        const answers = asdResult.answers || [];
-
-        // Eye contact is question index 0
-        let eyeContactLabel = 'N/A';
-        if (answers.length > 0) {
-          const ecScore = answers[0];
-          eyeContactLabel = ecScore === 0 ? 'Typical' : ecScore === 1 ? 'Fair' : ecScore === 3 ? 'Low' : 'Atypical';
-        }
-
-        // Social interaction tracking (merging Q7, Q11, Q12 which are indices 6, 10, 11)
-        let socialLabel = 'N/A';
-        if (answers.length >= 12) {
-          const socScore = answers[6] + answers[10] + answers[11];
-          socialLabel = socScore <= 3 ? 'Typical' : socScore <= 9 ? 'Monitor' : 'Support';
-        }
-
-        return [
-          { label: 'Survey Score', value: `${latestResult.score ?? 0}/60` },
-          { label: 'Eye Contact', value: eyeContactLabel },
-          { label: 'Social Focus', value: socialLabel },
-        ];
-      }
       case 'adhd':
         return [
           { label: 'Avg React', value: `${(latestResult as any).avgReactionTime || 0}ms` },
@@ -129,8 +99,8 @@ export default function ResultScreen() {
   const getInsightsList = () => {
     switch (latestResult.disorder) {
       case 'dysgraphia': return latestResult.issues || [];
-      case 'dyslexia': return latestResult.errorAnalysis || [];
-      case 'asd': return latestResult.behavioralSummary || [];
+
+
       case 'adhd': return latestResult.focusInsights || [];
       default: return [];
     }
@@ -142,9 +112,11 @@ export default function ResultScreen() {
     Low: { light: '#F0FDF4', text: '#16A34A', solid: '#22C55E' },    // Green
   };
 
-  const riskStyle = riskColors[latestResult.riskLevel] ?? riskColors['Low'];
+  const riskStyle = ('riskLevel' in latestResult && latestResult.riskLevel && riskColors[latestResult.riskLevel]) ? riskColors[latestResult.riskLevel] : riskColors['Low'];
   const metrics = getMetricCards();
   const insights = getInsightsList();
+
+
 
   return (
     <View style={styles.container}>
@@ -153,7 +125,7 @@ export default function ResultScreen() {
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
         <TouchableOpacity style={styles.backBtn} onPress={() => router.back()} activeOpacity={0.7} hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}>
-          <Ionicons name="chevron-back" size={28} color="#111827" />
+          <Ionicons name={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'} size={28} color="#111827" />
         </TouchableOpacity>
         <View style={styles.headerTitles}>
           <Text style={styles.headerSubtitle}>Test Completed</Text>
@@ -162,20 +134,20 @@ export default function ResultScreen() {
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={true}>
 
-        {/* Risk Level Card */}
+        {/* Risk Level / Outcome Card */}
         <Animated.View entering={FadeInDown.duration(500).delay(100)} style={styles.card}>
-          <View style={styles.riskBadgeContainer}>
-            <View style={[styles.riskBadge, { backgroundColor: riskStyle.light }]}>
-              <Text style={[styles.riskBadgeText, { color: riskStyle.solid }]}>RISK LEVEL: {latestResult.riskLevel.toUpperCase()}</Text>
-            </View>
-          </View>
 
-          <View style={styles.meterContainer}>
-            <RiskMeter score={latestResult.score} riskLevel={latestResult.riskLevel} size={width * 0.65} />
-          </View>
+              <View style={styles.riskBadgeContainer}>
+                <View style={[styles.riskBadge, { backgroundColor: riskStyle.light }]}>
+                  <Text style={[styles.riskBadgeText, { color: riskStyle.solid }]}>RISK LEVEL: {(latestResult as any).riskLevel?.toUpperCase()}</Text>
+                </View>
+              </View>
 
+              <View style={styles.meterContainer}>
+                <RiskMeter score={latestResult.score} riskLevel={(latestResult as any).riskLevel} size={width * 0.65} />
+              </View>
           <View style={styles.metricsRow}>
             {metrics.map((m, i) => (
               <View key={i} style={styles.metricItem}>
@@ -185,7 +157,7 @@ export default function ResultScreen() {
             ))}
           </View>
         </Animated.View>
-
+          
         {/* Parent Insight Card */}
         <Animated.View entering={FadeInDown.duration(500).delay(200)} style={styles.card}>
           <View style={styles.cardHeader}>
@@ -205,49 +177,26 @@ export default function ResultScreen() {
         </Animated.View>
 
         {/* Specific Observations Card */}
-        <Animated.View entering={FadeInDown.duration(500).delay(300)} style={styles.card}>
-          <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>Specific Observations</Text>
-          </View>
-          <View style={styles.observationsContainer}>
-            {insights.length > 0 ? (
-              insights.map((insight: string, i: number) => (
-                <View key={i} style={styles.observationRow}>
-                  <View style={styles.bulletDot} />
-                  <Text style={styles.bodyText}>{insight}</Text>
-                </View>
-              ))
-            ) : (
-              <View style={styles.observationRow}>
-                <View style={styles.bulletDot} />
-                <Text style={styles.bodyText}>All metrics appear within expected ranges.</Text>
-              </View>
-            )}
-          </View>
-        </Animated.View>
-
-        {/* Transcription Details (Dyslexia only) */}
-        {latestResult.disorder === 'dyslexia' && (latestResult as any).transcription && (
-          <Animated.View entering={FadeInDown.duration(500).delay(350)} style={styles.card}>
+          <Animated.View entering={FadeInDown.duration(500).delay(300)} style={styles.card}>
             <View style={styles.cardHeader}>
-              <Text style={styles.cardTitle}>Reading Transcript</Text>
+              <Text style={styles.cardTitle}>Specific Observations</Text>
             </View>
-
-            <View style={{ marginBottom: 16 }}>
-              <Text style={{ fontSize: 12, color: '#6B7280', fontWeight: '700', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>Expected Text</Text>
-              <View style={{ backgroundColor: '#F9FAFB', padding: 16, borderRadius: 16, borderWidth: 1, borderColor: '#F3F4F6' }}>
-                <Text style={{ fontSize: 15, color: '#4B5563', lineHeight: 24, fontStyle: 'italic' }}>"{(latestResult as any).expectedText}"</Text>
-              </View>
-            </View>
-
-            <View>
-              <Text style={{ fontSize: 12, color: '#6B7280', fontWeight: '700', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>Speech-to-Text</Text>
-              <View style={{ backgroundColor: '#F0F9F6', padding: 16, borderRadius: 16, borderWidth: 1, borderColor: '#C8E6C9' }}>
-                <Text style={{ fontSize: 15, color: '#196450', lineHeight: 24, fontWeight: '500' }}>"{(latestResult as any).transcription}"</Text>
-              </View>
+            <View style={styles.observationsContainer}>
+              {insights.length > 0 ? (
+                insights.map((insight: string, i: number) => (
+                  <View key={i} style={styles.observationRow}>
+                    <View style={styles.bulletDot} />
+                    <Text style={styles.bodyText}>{insight}</Text>
+                  </View>
+                ))
+              ) : (
+                <View style={styles.observationRow}>
+                  <View style={styles.bulletDot} />
+                  <Text style={styles.bodyText}>All metrics appear within expected ranges.</Text>
+                </View>
+              )}
             </View>
           </Animated.View>
-        )}
 
         {/* Buttons */}
         <Animated.View entering={FadeInUp.duration(500).delay(400)} style={styles.actionsContainer}>
@@ -343,4 +292,10 @@ const styles = StyleSheet.create({
   primaryBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
   secondaryBtn: { paddingVertical: 14, alignItems: 'center' },
   secondaryBtnText: { color: '#196450', fontSize: 16, fontWeight: '700' },
+  infoBanner: { flexDirection: 'row', alignItems: 'flex-start', backgroundColor: '#F0F9F6', borderWidth: 1, borderColor: '#C8E6C9', borderRadius: 14, padding: 16, gap: 12 },
+  infoBannerText: { flex: 1, fontSize: 14, fontWeight: '500', color: '#196450', lineHeight: 20 },
+  historyGrid: { gap: 12, marginTop: 8 },
+  historyRow: { flexDirection: 'row', justifyContent: 'space-between', paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: '#F3F4F6' },
+  historyLabel: { fontSize: 13, color: '#6B7280', fontWeight: '500', flex: 1, paddingRight: 8 },
+  historyValue: { fontSize: 14, color: '#111827', fontWeight: '600', flex: 1, textAlign: 'right' },
 });

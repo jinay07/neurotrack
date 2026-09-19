@@ -1,492 +1,318 @@
-import { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Alert, StyleSheet } from 'react-native';
+import { useState, useRef } from 'react';
+import { Platform,  View, Text, TouchableOpacity, StyleSheet, ActivityIndicator  } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Colors } from '../../constants/colors';
-import { ASD_QUESTIONS } from '../../constants/questions';
-import { analyzeASD } from '../../services/scoring/asd';
 import { useAppStore } from '../../store/useAppStore';
 import { Ionicons } from '@expo/vector-icons';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
+import Animated, { FadeIn, FadeInDown, FadeInUp } from 'react-native-reanimated';
+
+import { createAsdAssessment } from '../../services/firebase/assessment';
+import { Button } from '../../components/ui/Button';
+import { Card } from '../../components/ui/Card';
+import { Colors } from '../../constants/colors';
+
+type Step = 'intro' | 'informant' | 'routing' | 'unsupported' | 'error';
+type InformantSelection = 'parent' | 'caregiver';
 
 export default function ASDScreen() {
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [answers, setAnswers] = useState<number[]>(Array(ASD_QUESTIONS.length).fill(-1));
-  const [isProcessing, setIsProcessing] = useState(false);
-
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { user, setLatestResult } = useAppStore();
+  const { user, profile } = useAppStore();
 
-  const currentQuestion = ASD_QUESTIONS[currentQuestionIndex];
-  const progress = (currentQuestionIndex / ASD_QUESTIONS.length) * 100;
-  const isLast = currentQuestionIndex === ASD_QUESTIONS.length - 1;
+  const [currentStep, setCurrentStep] = useState<Step>('intro');
+  const [informant, setInformant] = useState<InformantSelection>('parent');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [showResearch, setShowResearch] = useState(false);
+  const scrollRef = useRef<any>(null);
 
-  const handleSelectOption = (weight: number) => {
-    const newAnswers = [...answers];
-    newAnswers[currentQuestionIndex] = weight;
-    setAnswers(newAnswers);
+  const handleStart = () => {
+    setCurrentStep('informant');
   };
 
-  const handleNext = () => {
-    if (answers[currentQuestionIndex] === -1) {
-      Alert.alert('Required', 'Please select an option to continue.');
+  const handleInformantSelection = async () => {
+    if (!profile?.age) {
+      setErrorMessage('Child age is missing from your profile. Please update your onboarding information.');
+      setCurrentStep('error');
       return;
     }
-    setCurrentQuestionIndex(curr => curr + 1);
-  };
-
-  const handleBack = () => {
-    if (currentQuestionIndex > 0) {
-      setCurrentQuestionIndex(curr => curr - 1);
-    } else {
-      router.back();
-    }
-  };
-
-  const handleSubmit = async () => {
-    if (answers.includes(-1)) {
-      Alert.alert('Incomplete', 'Please answer all questions before submitting.');
+    if (!user?.uid) {
+      setErrorMessage('User ID is missing. Please log in.');
+      setCurrentStep('error');
       return;
     }
 
-    if (!user) {
-      Alert.alert('Error', 'You must be logged in to generate results. Please log in and try again.');
+    const age = profile.age;
+
+    if (age < 3 || age > 18) {
+      setCurrentStep('unsupported');
       return;
     }
 
+    setCurrentStep('routing');
     setIsProcessing(true);
 
     try {
-      const result = analyzeASD(answers);
-      if (!result || !result.disorder) {
-        throw new Error('Failed to compute ASD result. Please try again.');
-      }
-      setLatestResult(result);
-      router.replace({ pathname: '/results/[disorder]', params: { disorder: 'asd' } } as any);
-    } catch (error: any) {
-      Alert.alert('Analysis Error', error?.message ?? 'Something went wrong. Please try again.');
+      const assessmentId = await createAsdAssessment(user.uid, age, informant);
+      router.push({ pathname: '/tests/asd/developmental-history', params: { assessmentId, informant } } as any);
+    } catch (e: any) {
+      setErrorMessage(e.message || 'Failed to create assessment.');
+      setCurrentStep('error');
+    } finally {
       setIsProcessing(false);
     }
   };
 
-  return (
-    <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
-      <StatusBar style="dark" />
-
-      {/* Nav header */}
-      <View style={{ paddingTop: insets.top, backgroundColor: '#FFFFFF' }}>
-        <View style={styles.navBar}>
-          <TouchableOpacity
-            onPress={handleBack}
-            style={styles.navBackBtn}
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          >
-            <Ionicons name="chevron-back" size={26} color="#111" />
-          </TouchableOpacity>
-          <Text style={styles.navTitle}>ASD Screening</Text>
-          <View style={styles.navSpacer} />
-        </View>
-      </View>
-
-      {/* Progress bar + counter */}
-      <View style={styles.progressRow}>
-        <View style={styles.progressTrack}>
-          <View
-            style={[
-              styles.progressFill,
-              { width: `${progress}%`, backgroundColor: Colors.asd },
-            ]}
+  const renderNavHeader = (title: string, showBack = false) => (
+    <View style={{ paddingTop: insets.top, backgroundColor: '#FFFFFF', borderBottomWidth: 1, borderBottomColor: '#F3F4F6' }}>
+      <View style={styles.navBar}>
+        {showBack ? (
+          <Button 
+            variant="ghost" 
+            label="" 
+            icon={<Ionicons name={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'} size={28} color="#111827" />} 
+            onPress={() => router.back()}
+            style={{ width: 44, paddingHorizontal: 0, justifyContent: 'center', alignItems: 'center' }}
           />
-        </View>
-        <Text style={styles.progressCounter}>
-          {currentQuestionIndex + 1}/{ASD_QUESTIONS.length}
-        </Text>
-      </View>
-
-      <ScrollView
-        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 60 }}
-        showsVerticalScrollIndicator={true}
-        style={{ flex: 1, backgroundColor: '#FFFFFF' }}
-      >
-        {/* Section heading */}
-        <View style={{ marginTop: 16, marginBottom: 20 }}>
-          <Text style={styles.sectionTitle}>Social & Behaviour Survey</Text>
-          <Text style={styles.sectionSubtitle}>Answer each question as accurately as possible</Text>
-        </View>
-
-        {/* Info banner */}
-        <View style={styles.infoBanner}>
-          <MaterialCommunityIcons name="information-outline" size={18} color="#196450" />
-          <Text style={styles.infoBannerText}>
-            Select the option that best describes the child's typical behaviour.
-          </Text>
-        </View>
-
-        {/* Question card */}
-        <View style={{ marginBottom: 20 }}>
-          <View style={styles.cardShadow}>
-            <View style={styles.cardInner}>
-
-              {/* Card header */}
-              <View style={styles.cardHeader}>
-                <View style={styles.cardHeaderIcon}>
-                  <Text style={{ fontSize: 22 }}>🧩</Text>
-                </View>
-                <View style={{ flex: 1, marginLeft: 14 }}>
-                  <Text style={styles.cardHeaderTitle}>Question {currentQuestionIndex + 1}</Text>
-                  <Text style={styles.cardHeaderSub}>of {ASD_QUESTIONS.length} questions</Text>
-                </View>
-                <View style={styles.partBadge}>
-                  <Text style={styles.partBadgeText}>{Math.round(progress)}%</Text>
-                </View>
-              </View>
-
-              {/* Question text */}
-              <View style={styles.questionContainer}>
-                <Text style={styles.questionText}>{currentQuestion.question}</Text>
-              </View>
-
-              {/* Options */}
-              <View style={styles.optionsList}>
-                {currentQuestion.options.map((option, index) => {
-                  const isSelected = answers[currentQuestionIndex] === option.weight;
-                  return (
-                    <TouchableOpacity
-                      key={index}
-                      activeOpacity={0.75}
-                      onPress={() => handleSelectOption(option.weight)}
-                      style={[
-                        styles.optionRow,
-                        isSelected
-                          ? { borderColor: Colors.asd, backgroundColor: `${Colors.asd}10` }
-                          : { borderColor: '#EFEFEF', backgroundColor: '#FAFAFA' },
-                        index < currentQuestion.options.length - 1 && { marginBottom: 10 },
-                      ]}
-                    >
-                      <View
-                        style={[
-                          styles.optionRadio,
-                          { borderColor: isSelected ? Colors.asd : '#D1D5DB' },
-                        ]}
-                      >
-                        {isSelected && (
-                          <View
-                            style={[styles.optionRadioInner, { backgroundColor: Colors.asd }]}
-                          />
-                        )}
-                      </View>
-                      <Text
-                        style={[
-                          styles.optionLabel,
-                          isSelected && { color: '#1A1A1A' },
-                        ]}
-                      >
-                        {option.label}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
-
-            </View>
-          </View>
-        </View>
-
-        {/* Tip banner */}
-        <View style={styles.tipBanner}>
-          <MaterialCommunityIcons name="lightbulb-outline" size={16} color="#196450" />
-          <Text style={styles.tipText}>
-            Tap an option — the survey advances automatically to the next question.
-          </Text>
-        </View>
-
-        {/* CTA */}
-        {isLast ? (
-          <TouchableOpacity
-            onPress={handleSubmit}
-            disabled={answers[currentQuestionIndex] === -1 || isProcessing}
-            activeOpacity={0.85}
-            style={[
-              styles.ctaButton,
-              (answers[currentQuestionIndex] === -1 || isProcessing) && styles.ctaButtonDisabled,
-            ]}
-          >
-            {isProcessing ? (
-              <MaterialCommunityIcons name="loading" size={20} color="#FFFFFF" />
-            ) : (
-              <Ionicons name="checkmark-circle-outline" size={20} color="#FFFFFF" />
-            )}
-            <Text style={styles.ctaButtonText}>
-              {isProcessing ? 'Analysing…' : 'Complete Survey'}
-            </Text>
-          </TouchableOpacity>
         ) : (
-          <TouchableOpacity
-            onPress={handleNext}
-            disabled={answers[currentQuestionIndex] === -1}
-            activeOpacity={0.85}
-            style={[
-              styles.ctaButton,
-              answers[currentQuestionIndex] === -1 && styles.ctaButtonDisabled,
-            ]}
-          >
-            <Text style={styles.ctaButtonText}>Next Question</Text>
-            <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
-          </TouchableOpacity>
+          <View style={styles.navSpacer} />
+        )}
+        <Text style={styles.navTitle}>{title}</Text>
+        <View style={styles.navSpacer} />
+      </View>
+    </View>
+  );
+
+  return (
+    <View style={styles.container}>
+      <StatusBar style="dark" />
+      {renderNavHeader('ASD Screening', true)}
+
+      <Animated.ScrollView ref={scrollRef} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={true}>
+        
+        {/* INTRO STEP */}
+        {currentStep === 'intro' && (
+          <Animated.View entering={FadeInDown.duration(400)}>
+            <View style={{ marginTop: 8, marginBottom: 24 }}>
+              <Text style={styles.sectionTitle}>Developmental History</Text>
+              <Text style={styles.sectionSubtitle}>
+                This section asks about your child’s developmental background, including when concerns were first noticed, previous evaluations, diagnoses, and any support they may already be receiving.
+              </Text>
+            </View>
+
+            <Card variant="elevated" style={styles.infoCard}>
+              <View style={styles.infoRow}>
+                <MaterialCommunityIcons name="information-outline" size={24} color="#196450" />
+                <Text style={styles.infoCardText}>
+                  These answers provide background information only and do not influence the screening score.
+                </Text>
+              </View>
+            </Card>
+
+            <Card variant="elevated" style={styles.warningCard}>
+              <View style={styles.warningRow}>
+                <Ionicons name="alert-circle" size={24} color="#DC2626" />
+                <Text style={styles.warningCardText}>
+                  <Text style={{ fontWeight: '800' }}>Important{'\n'}</Text>
+                  This section does not diagnose Autism Spectrum Disorder. It provides background information to support the overall screening process.
+                </Text>
+              </View>
+            </Card>
+
+            {/* Research basis toggle */}
+            <TouchableOpacity
+              style={[styles.researchToggle, { width: '100%' }]}
+              onPress={() => {
+                setShowResearch(v => {
+                  const next = !v;
+                  if (next) {
+                    setTimeout(() => {
+                      scrollRef.current?.scrollToEnd({ animated: true });
+                    }, 150);
+                  }
+                  return next;
+                });
+              }}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.researchToggleText}>Research basis</Text>
+              <Ionicons
+                name={showResearch ? 'chevron-up' : 'chevron-down'}
+                size={18}
+                color={Colors.primary}
+              />
+            </TouchableOpacity>
+
+            {showResearch && (
+              <Animated.View entering={FadeInDown.duration(250)} style={[styles.researchBox, { width: '100%', marginTop: 8 }]}>
+                <View style={styles.researchRow}>
+                  <Text style={styles.researchLabel}>Assessment</Text>
+                  <Text style={styles.researchValue}>Standard Developmental History</Text>
+                </View>
+                <View style={styles.researchRow}>
+                  <Text style={styles.researchLabel}>Organisation</Text>
+                  <Text style={styles.researchValue}>General Clinical Guidelines</Text>
+                </View>
+                <View style={styles.researchRow}>
+                  <Text style={styles.researchLabel}>Application</Text>
+                  <Text style={styles.researchValue}>Background information collection</Text>
+                </View>
+                <Text style={[styles.researchText, { marginTop: 10, fontSize: 12, color: '#9CA3AF' }]}>
+                  This section gathers standard developmental milestones and history to provide context for the screening process.
+                </Text>
+              </Animated.View>
+            )}
+
+            <View style={{ width: '100%', marginTop: 16 }}>
+              <Button 
+                label="Continue" 
+                size="lg" 
+                icon={<Ionicons name="arrow-forward" size={20} color="#FFFFFF" />} 
+                iconPosition="right"
+                onPress={handleStart} 
+              />
+            </View>
+          </Animated.View>
         )}
 
-        <TouchableOpacity onPress={handleBack} style={styles.cancelBtn}>
-          <Text style={styles.cancelText}>Go Back</Text>
-        </TouchableOpacity>
-      </ScrollView>
+        {/* INFORMANT STEP */}
+        {currentStep === 'informant' && (
+          <Animated.View entering={FadeInDown.duration(300)}>
+            <View style={{ marginTop: 8, marginBottom: 24 }}>
+              <Text style={styles.sectionTitle}>Who is completing this questionnaire?</Text>
+              <Text style={styles.sectionSubtitle}>
+                The IASQ should be completed by a parent or caregiver who knows the child well and is familiar with their behaviour over time.
+              </Text>
+            </View>
+
+            <TouchableOpacity 
+              style={[styles.optionCard, informant === 'parent' && styles.optionCardSelected]} 
+              onPress={() => setInformant('parent')}
+              activeOpacity={0.7}
+            >
+              <View style={[styles.radioCircle, informant === 'parent' && styles.radioCircleSelected]}>
+                {informant === 'parent' && <View style={styles.radioInner} />}
+              </View>
+              <Text style={[styles.optionText, informant === 'parent' && styles.optionTextSelected]}>Parent</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={[styles.optionCard, informant === 'caregiver' && styles.optionCardSelected]} 
+              onPress={() => setInformant('caregiver')}
+              activeOpacity={0.7}
+            >
+              <View style={[styles.radioCircle, informant === 'caregiver' && styles.radioCircleSelected]}>
+                {informant === 'caregiver' && <View style={styles.radioInner} />}
+              </View>
+              <Text style={[styles.optionText, informant === 'caregiver' && styles.optionTextSelected]}>Caregiver</Text>
+            </TouchableOpacity>
+
+            <View style={{ width: '100%', marginTop: 8 }}>
+              <Button 
+                label="Proceed" 
+                size="lg" 
+                onPress={handleInformantSelection} 
+              />
+            </View>
+          </Animated.View>
+        )}
+
+        {/* ROUTING STEP */}
+        {currentStep === 'routing' && (
+          <Animated.View entering={FadeInDown.duration(300)} style={styles.centerContent}>
+            <ActivityIndicator size="large" color={Colors.primary} />
+            <Text style={styles.loadingText}>Initializing Assessment...</Text>
+          </Animated.View>
+        )}
+
+        {/* UNSUPPORTED STEP */}
+        {currentStep === 'unsupported' && (
+          <Animated.View entering={FadeInDown.duration(300)} style={styles.centerContent}>
+            <View style={styles.errorIconCircle}>
+                <Ionicons name="close-circle-outline" size={64} color="#DC2626" />
+            </View>
+            <Text style={styles.errorTitle}>Unsupported Age</Text>
+            <Text style={styles.errorText}>
+              NeuroTrack's current ASD screening protocol is validated for children aged 3 to 18 years. A qualified professional can provide an age-appropriate developmental assessment.
+            </Text>
+            
+            <View style={{ width: '100%', marginTop: 8 }}>
+              <Button 
+                label="Return to Tests" 
+                variant="secondary"
+                size="lg" 
+                onPress={() => router.back()} 
+              />
+            </View>
+          </Animated.View>
+        )}
+
+        {/* ERROR STEP */}
+        {currentStep === 'error' && (
+          <Animated.View entering={FadeInDown.duration(300)} style={styles.centerContent}>
+            <View style={styles.errorIconCircle}>
+                <Ionicons name="alert-circle-outline" size={64} color="#DC2626" />
+            </View>
+            <Text style={styles.errorTitle}>Cannot Start Assessment</Text>
+            <Text style={styles.errorText}>{errorMessage}</Text>
+            
+            <View style={{ width: '100%', marginTop: 32 }}>
+              <Button 
+                label="Return to Tests" 
+                variant="secondary"
+                size="lg" 
+                onPress={() => router.back()} 
+              />
+            </View>
+          </Animated.View>
+        )}
+
+      </Animated.ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  // ── Nav bar ───────────────────────────────────────────────────
-  navBar: {
-    height: 44,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 8,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#E8E8E8',
-  },
-  navBackBtn: {
-    width: 40,
-    height: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  navTitle: {
-    flex: 1,
-    textAlign: 'center',
-    fontSize: 17,
-    fontWeight: '700',
-    color: '#111',
-    letterSpacing: -0.3,
-  },
-  navSpacer: {
-    width: 40,
-  },
+  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  scrollContent: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 60, flexGrow: 1 },
+  navBar: { height: 56, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8 },
+  navTitle: { flex: 1, textAlign: 'center', fontSize: 18, fontWeight: '700', color: '#111827', letterSpacing: -0.3 },
+  navSpacer: { width: 44 },
 
-  // ── Progress ──────────────────────────────────────────────────
-  progressRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    gap: 12,
-    backgroundColor: '#FFFFFF',
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#F0F0F0',
-  },
-  progressTrack: {
-    flex: 1,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#EFEFEF',
-    overflow: 'hidden',
-  },
-  progressFill: {
-    height: 8,
-    borderRadius: 4,
-  },
-  progressCounter: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#999',
-    minWidth: 36,
-    textAlign: 'right',
-  },
+  sectionTitle: { fontSize: 28, fontWeight: '900', color: '#111827', letterSpacing: -0.5, marginBottom: 8 },
+  sectionSubtitle: { fontSize: 16, color: '#4B5563', fontWeight: '500', lineHeight: 24 },
 
-  // ── Section heading ───────────────────────────────────────────
-  sectionTitle: {
-    fontSize: 22,
-    fontWeight: '800',
-    color: '#1A1A1A',
-    letterSpacing: -0.5,
-    marginBottom: 4,
-  },
-  sectionSubtitle: {
-    fontSize: 13,
-    color: '#888',
-    fontWeight: '500',
-  },
+  infoCard: { backgroundColor: '#F0F9F6', borderColor: '#C8E6C9', marginBottom: 16 },
+  infoRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  infoCardText: { flex: 1, fontSize: 15, fontWeight: '500', color: '#196450', lineHeight: 22 },
 
-  // ── Info banner ───────────────────────────────────────────────
-  infoBanner: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    backgroundColor: '#F0F9F6',
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 20,
-    gap: 8,
-  },
-  infoBannerText: {
-    flex: 1,
-    fontSize: 13,
-    fontWeight: '500',
-    color: '#196450',
-    lineHeight: 18,
-  },
+  warningCard: { backgroundColor: '#FEF2F2', borderColor: '#FCA5A5', marginBottom: 16 },
+  warningRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  warningCardText: { flex: 1, fontSize: 15, fontWeight: '500', color: '#991B1B', lineHeight: 22 },
 
-  // ── Card ──────────────────────────────────────────────────────
-  cardShadow: {
-    borderRadius: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.08,
-    shadowRadius: 20,
-    elevation: 8,
-    backgroundColor: '#FFFFFF',
-  },
-  cardInner: {
-    borderRadius: 20,
-    overflow: 'hidden',
-    backgroundColor: '#FFFFFF',
-  },
-  cardHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 20,
-    paddingBottom: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F3F3F3',
-  },
-  cardHeaderIcon: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
-    backgroundColor: '#F3EFFF',
-    borderWidth: 2,
-    borderColor: '#DDD6FE',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cardHeaderTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#1A1A1A',
-    letterSpacing: -0.2,
-  },
-  cardHeaderSub: {
-    fontSize: 12,
-    color: '#888',
-    fontWeight: '500',
-    marginTop: 3,
-  },
-  partBadge: {
-    backgroundColor: '#F3EFFF',
-    borderRadius: 20,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  partBadgeText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#6D28D9',
-  },
+  centerContent: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 20 },
+  
+  errorIconCircle: { width: 96, height: 96, borderRadius: 48, backgroundColor: '#FEF2F2', alignItems: 'center', justifyContent: 'center', marginBottom: 24 },
+  errorTitle: { fontSize: 26, fontWeight: '800', color: '#111827', marginBottom: 12, textAlign: 'center', letterSpacing: -0.5 },
+  errorText: { fontSize: 16, color: '#4B5563', textAlign: 'center', lineHeight: 24, marginBottom: 8 },
 
-  // ── Question ──────────────────────────────────────────────────
-  questionContainer: {
-    padding: 20,
-    paddingBottom: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F3F3F3',
-  },
-  questionText: {
-    fontSize: 17,
-    fontWeight: '700',
-    color: '#1A1A1A',
-    lineHeight: 26,
-    letterSpacing: -0.2,
-  },
+  loadingText: { marginTop: 16, fontSize: 16, fontWeight: '600', color: Colors.primary },
+  
+  optionCard: { flexDirection: 'row', alignItems: 'center', padding: 20, borderRadius: 16, borderWidth: 2, borderColor: '#F0F0F0', marginBottom: 12, backgroundColor: '#FAFAFA' },
+  optionCardSelected: { borderColor: Colors.primary, backgroundColor: '#F0F9F6' },
+  radioCircle: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: '#CCCCCC', alignItems: 'center', justifyContent: 'center', marginRight: 16 },
+  radioCircleSelected: { borderColor: Colors.primary },
+  radioInner: { width: 12, height: 12, borderRadius: 6, backgroundColor: Colors.primary },
+  optionText: { fontSize: 16, fontWeight: '600', color: '#333' },
+  optionTextSelected: { color: Colors.primary },
 
-  // ── Options ───────────────────────────────────────────────────
-  optionsList: {
-    padding: 16,
-  },
-  optionRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1.5,
-    borderRadius: 14,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-  },
-  optionRadio: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 14,
-  },
-  optionRadioInner: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-  },
-  optionLabel: {
-    flex: 1,
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#555',
-    lineHeight: 22,
-  },
-
-  // ── Tip banner ────────────────────────────────────────────────
-  tipBanner: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    backgroundColor: '#F0F9F6',
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 20,
-    gap: 8,
-  },
-  tipText: {
-    flex: 1,
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#196450',
-    lineHeight: 18,
-  },
-
-  // ── CTA button ────────────────────────────────────────────────
-  ctaButton: {
-    backgroundColor: '#196450',
-    borderRadius: 20,
-    width: '100%',
-    paddingVertical: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row',
-    gap: 8,
-  },
-  ctaButtonDisabled: {
-    opacity: 0.5,
-  },
-  ctaButtonText: {
-    color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '700',
-  },
-
-  // ── Cancel ────────────────────────────────────────────────────
-  cancelBtn: {
-    alignItems: 'center',
-    paddingVertical: 18,
-  },
-  cancelText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#888',
-  },
+  researchToggle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, paddingHorizontal: 16, borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12 },
+  researchToggleText: { fontSize: 14, fontWeight: '600', color: Colors.primary },
+  researchBox: { backgroundColor: '#F9FAFB', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#E5E7EB' },
+  researchText: { fontSize: 13, color: '#374151', lineHeight: 20 },
+  researchRow: { flexDirection: 'row', gap: 8, marginBottom: 6 },
+  researchLabel: { fontSize: 12, fontWeight: '700', color: '#6B7280', width: 90 },
+  researchValue: { fontSize: 12, color: '#374151', flex: 1, flexWrap: 'wrap' },
 });

@@ -1,4 +1,5 @@
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { useEffect } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Platform, StatusBar as RNStatusBar } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Colors } from '../../constants/colors';
@@ -62,10 +63,11 @@ export default function TestsScreen() {
     },
   ];
 
+
   return (
     <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
       <StatusBar style="dark" />
-      
+
       {/* Nav header — matches dyslexia pattern */}
       <View style={{ paddingTop: insets.top, backgroundColor: '#FFFFFF' }}>
         <View style={styles.navBar}>
@@ -76,7 +78,7 @@ export default function TestsScreen() {
       </View>
 
       {/* Content area — no footer bg color, transparent behind tab bar */}
-      <ScrollView 
+      <ScrollView
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: 120 }}
         showsVerticalScrollIndicator={true}
         style={{ flex: 1, backgroundColor: '#FFFFFF' }}
@@ -105,7 +107,7 @@ export default function TestsScreen() {
                 <View style={styles.cardImageContainer}>
                   <LinearGradient
                     colors={test.gradient as [string, string]}
-                    style={StyleSheet.absoluteFillObject}
+                    style={StyleSheet.absoluteFill}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                   />

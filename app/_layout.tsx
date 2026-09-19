@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Text, TextInput } from 'react-native';
+import { Text, TextInput, Platform, StatusBar as RNStatusBar } from 'react-native';
 import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
 import {
@@ -10,9 +10,11 @@ import {
 } from '@expo-google-fonts/nunito';
 import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
 import { useAuth } from '../hooks/useAuth';
 import { StatusBar } from 'expo-status-bar';
 import { Colors } from '../constants/colors';
+import { useAssets } from 'expo-asset';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -44,29 +46,38 @@ export default function RootLayout() {
     Nunito_800ExtraBold,
   });
 
+  const [assetsLoaded] = useAssets([
+    require('../assets/images/neurotrack_logo.png'),
+    require('../assets/images/neurotrack-home-hero.png'),
+  ]);
+
   const { isInitializing } = useAuth(); // Global auth listener starts here
 
   useEffect(() => {
-    if (fontsLoaded && !isInitializing) {
-      SplashScreen.hideAsync();
+    // Splash screen hiding is now handled by app/index.tsx to ensure seamless transition
+    if (Platform.OS === 'android') {
+      RNStatusBar.setTranslucent(true);
+      RNStatusBar.setBackgroundColor('transparent');
     }
-  }, [fontsLoaded, isInitializing]);
+  }, [fontsLoaded, assetsLoaded]);
 
-  if (!fontsLoaded || isInitializing) null;
+  if (!fontsLoaded || isInitializing || !assetsLoaded) return null;
 
   return (
-    <GestureHandlerRootView style={{ flex: 1, backgroundColor: Colors.background }}>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="(auth)" />
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="tests/dysgraphia" />
-        <Stack.Screen name="tests/dyslexia" />
-        <Stack.Screen name="tests/asd" />
-        <Stack.Screen name="tests/adhd" />
-        <Stack.Screen name="results/[disorder]" />
-      </Stack>
-    </GestureHandlerRootView>
+    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+      <GestureHandlerRootView style={{ flex: 1, backgroundColor: Colors.background }}>
+        <StatusBar style="dark" />
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="(auth)" />
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="tests/dysgraphia" />
+          <Stack.Screen name="tests/dyslexia" />
+          <Stack.Screen name="tests/asd" />
+          <Stack.Screen name="tests/adhd" />
+          <Stack.Screen name="results/[disorder]" />
+        </Stack>
+      </GestureHandlerRootView>
+    </SafeAreaProvider>
   );
 }

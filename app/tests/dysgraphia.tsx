@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, Alert, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import { Platform,  View, Text, ScrollView, Alert, Image, TouchableOpacity, StyleSheet  } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
@@ -65,7 +65,7 @@ export default function DysgraphiaScreen() {
       <View style={{ paddingTop: insets.top, backgroundColor: '#FFFFFF' }}>
         <View style={styles.navBar}>
           <TouchableOpacity onPress={() => router.back()} style={styles.navBackBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-            <Ionicons name="chevron-back" size={26} color="#111" />
+            <Ionicons name={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'} size={26} color="#111" />
           </TouchableOpacity>
           <Text style={styles.navTitle}>Dysgraphia Check</Text>
           <View style={styles.navSpacer} />

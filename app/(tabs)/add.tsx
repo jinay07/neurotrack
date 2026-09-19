@@ -79,7 +79,7 @@ export function AddSheetOverlay({ onClose, onNavigate }: AddSheetOverlayProps) {
 
   return (
     <View style={styles.container}>
-      <BlurView intensity={3} tint="dark" style={StyleSheet.absoluteFillObject} />
+      <BlurView intensity={3} tint="dark" style={StyleSheet.absoluteFill} />
       <Pressable style={styles.backdrop} onPress={closeSheet} />
 
       <Animated.View
@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   backdrop: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(0, 0, 0, 0.04)',
   },
   sheet: {

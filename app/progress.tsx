@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { Platform,  View, Text, ScrollView, TouchableOpacity, StyleSheet  } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppStore } from '../store/useAppStore';
 import { ExerciseLog, TestResult } from '../types';
@@ -62,14 +62,14 @@ export default function ProgressScreen() {
   const getMetricSummary = (test: TestResult) => {
     switch (test.disorder) {
       case 'dysgraphia': return `Score: ${test.score} · Method: ${test.method}`;
-      case 'dyslexia':   return `Reading: ${test.readingAccuracy}% · Spelling: ${test.spellingScore}%`;
+
       case 'asd':        return `Survey Score: ${test.score}/60`;
       case 'adhd':       return `Reaction: ${test.avgReactionTime}ms · Memory: ${test.memoryAccuracy}%`;
       default:           return '';
     }
   };
 
-  const getRiskColors = (riskLevel: string) => {
+  const getRiskColors = (riskLevel?: string) => {
     if (riskLevel === 'High')   return { bg: '#FFEBEE', text: '#C62828' };
     if (riskLevel === 'Medium') return { bg: '#FFF3E0', text: '#EF6C00' };
     return { bg: '#E8F5E9', text: '#2E7D32' };
@@ -115,7 +115,7 @@ export default function ProgressScreen() {
         <View style={styles.navBar}>
           {isStandaloneProgressPage ? (
             <TouchableOpacity onPress={() => router.back()} style={styles.navBackBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-              <Ionicons name="chevron-back" size={26} color="#111" />
+              <Ionicons name={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'} size={26} color="#111" />
             </TouchableOpacity>
           ) : (
             <View style={styles.navSpacer} />
@@ -300,7 +300,7 @@ export default function ProgressScreen() {
           filteredTests
             .map((test: TestResult, index: number) => {
               const meta = disorderMeta[test.disorder];
-              const risk = getRiskColors(test.riskLevel);
+              const risk = getRiskColors((test as any).riskLevel);
               return (
                 <View key={`test-${index}`} style={{ marginBottom: 16 }}>
                   <View style={styles.cardShadow}>

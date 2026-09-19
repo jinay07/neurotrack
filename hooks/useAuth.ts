@@ -28,13 +28,13 @@ export const useAuth = () => {
             setProfile(profile);
             // Route based on onboarding completion state
             if (!profile.onboardingComplete) {
-              if (inAuthGroup || isIndex) router.replace('/(auth)/onboarding' as any);
+              if (inAuthGroup) router.replace('/(auth)/onboarding' as any);
             } else {
-              if (inAuthGroup || isIndex) router.replace('/(tabs)/dashboard');
+              if (inAuthGroup) router.replace('/(tabs)/dashboard');
             }
           } else {
             // Brand new user — go to onboarding
-            if (inAuthGroup || isIndex) router.replace('/(auth)/onboarding' as any);
+            if (inAuthGroup) router.replace('/(auth)/onboarding' as any);
           }
         } else {
           reset();

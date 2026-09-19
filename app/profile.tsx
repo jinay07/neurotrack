@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { Platform,  View, StyleSheet, ScrollView, TouchableOpacity  } from 'react-native';
 import { Text, TextInput } from '../components/ui/TextFix';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
@@ -62,7 +62,7 @@ export default function ProfileScreen() {
     <View style={styles.container}>
       <View style={[styles.headerContainer, { paddingTop: insets.top }]}>
         <TouchableOpacity onPress={() => router.back()} style={styles.navBackBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-          <Ionicons name="chevron-back" size={28} color="#111" />
+          <Ionicons name={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'} size={28} color="#111" />
         </TouchableOpacity>
       </View>
 

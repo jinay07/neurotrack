@@ -221,7 +221,7 @@ export default function LoginScreen() {
           style={styles.scrollArea}
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
+          showsVerticalScrollIndicator={true}
         >
           <Text style={styles.cardTitle}>
             {isSignInMode ? 'Welcome Back, Log in to Continue' : "Let's Create Your Account"}

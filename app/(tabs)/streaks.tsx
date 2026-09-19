@@ -1,10 +1,16 @@
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect } from "expo-router/react-navigation";
 import { useNavigation, useRouter } from 'expo-router';
 import React, { useCallback, useRef, useMemo, useEffect } from 'react';
 import {
-  View, TouchableOpacity, StyleSheet,
-  Dimensions, Platform, Animated,
+  View,
+  StyleSheet,
+  Dimensions,
+  Animated,
+  TouchableOpacity,
+  Platform,
+  StatusBar as RNStatusBar,
 } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 import { Text } from '../../components/ui/TextFix';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -348,6 +354,7 @@ export default function Streaks() {
 
   return (
     <View style={styles.container}>
+      <StatusBar style="light" />
       <LinearGradient colors={['#7986cb', '#5c6bc0', '#3f51b5']} style={StyleSheet.absoluteFill} start={{ x: 0.3, y: 0 }} end={{ x: 0.7, y: 1 }} />
 
       {/* Cityscape */}
@@ -377,10 +384,10 @@ export default function Streaks() {
       <View style={[styles.headerWrapper, { top: Platform.OS === 'android' ? 40 : 56 }]}>
         <TouchableOpacity onPress={() => router.back()} style={styles.headerButton}>
           <Animated.View style={{ opacity: blueElOpacity, position: 'absolute' }}>
-            <Ionicons name="chevron-back" size={26} color="#ffffff" />
+            <Ionicons name={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'} size={26} color="#ffffff" />
           </Animated.View>
           <Animated.View style={{ opacity: headerLineOpacity }}>
-            <Ionicons name="chevron-back" size={26} color="#000000" />
+            <Ionicons name={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'} size={26} color="#000000" />
           </Animated.View>
         </TouchableOpacity>
 
@@ -399,7 +406,7 @@ export default function Streaks() {
         ref={flatListRef}
         data={[{ id: '__start__' }, ...days] as any[]}
         keyExtractor={(item: any) => item.id}
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={true}
         snapToInterval={ITEM_HEIGHT}
         decelerationRate="fast"
         bounces={false}

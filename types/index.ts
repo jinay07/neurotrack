@@ -69,6 +69,31 @@ export interface ASDResult {
   date: string;
 }
 
+export interface AsdIasqResult {
+  disorder: 'asd';
+  testType: 'ASD_SCREENING';
+  instrument: {
+    id: 'IASQ';
+    name: 'Indian Autism Screening Questionnaire';
+    version: 'IASQ_2021';
+    assessmentVersion: 'ASD_IASQ_V1';
+    source: 'Chakraborty et al., 2021';
+    license: 'CC0';
+  };
+  score: number; // rawScore
+  maxScore: number;
+  cutoff: number;
+  screenPositive: boolean;
+  classification: 'FURTHER_EVALUATION_RECOMMENDED' | 'SCREENING_THRESHOLD_NOT_MET';
+  answers: Record<number, number>; // Storing responses (questionId -> 1 | 0)
+  date: string; // completedAt
+  riskLevel?: RiskLevel;
+  informant?: string;
+  developmentalHistory?: any;
+  functioningContext?: any;
+  aiExplanation?: string;
+}
+
 export interface ADHDResult {
   disorder: 'adhd';
   riskLevel: RiskLevel;
@@ -81,7 +106,7 @@ export interface ADHDResult {
   date: string;
 }
 
-export type TestResult = DysgraphiaResult | DyslexiaResult | ASDResult | ADHDResult;
+export type TestResult = DysgraphiaResult | DyslexiaResult | ASDResult | AsdIasqResult | ADHDResult;
 
 export interface Exercise {
   id: string;

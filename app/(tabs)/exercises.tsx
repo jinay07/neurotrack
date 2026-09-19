@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Alert, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Alert, StyleSheet, Platform, StatusBar as RNStatusBar } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors } from '../../constants/colors';
 import { EXERCISES } from '../../constants/exercises';
@@ -68,6 +68,7 @@ export default function ExercisesScreen() {
     adhd:       { bgTint: '#F3E5F5', borderTint: '#E1BEE7', iconColor: '#7B1FA2', icon: 'lightning-bolt' },
     asd:        { bgTint: '#E3F2FD', borderTint: '#BBDEFB', iconColor: '#1565C0', icon: 'puzzle-outline' },
   };
+
 
   return (
     <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
