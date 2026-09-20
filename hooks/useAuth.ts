@@ -22,29 +22,33 @@ export const useAuth = () => {
           const profile = await getUserProfile(firebaseUser.uid);
           
           const inAuthGroup = segmentsRef.current[0] === '(auth)';
-          const isIndex = (segmentsRef.current as string[]).length === 0;
+          const isIndex = !segmentsRef.current[0] || segmentsRef.current.length === 0;
 
           if (profile) {
             setProfile(profile);
             // Route based on onboarding completion state
             if (!profile.onboardingComplete) {
-              if (inAuthGroup) router.replace('/(auth)/onboarding' as any);
+              if (inAuthGroup && !isIndex) router.replace('/(auth)/onboarding' as any);
             } else {
-              if (inAuthGroup) router.replace('/(tabs)/dashboard');
+              if (inAuthGroup && !isIndex) router.replace('/(tabs)/dashboard');
             }
           } else {
             // Brand new user — go to onboarding
-            if (inAuthGroup) router.replace('/(auth)/onboarding' as any);
+            if (inAuthGroup && !isIndex) router.replace('/(auth)/onboarding' as any);
           }
         } else {
           reset();
-          if (segmentsRef.current[0] !== '(auth)') {
+          const isIndex = !segmentsRef.current[0] || segmentsRef.current.length === 0;
+          if (segmentsRef.current[0] !== '(auth)' && !isIndex) {
             router.replace('/(auth)/login');
           }
         }
       } catch (error) {
         console.error('Auth state change error:', error);
-        router.replace('/(auth)/login');
+        const isIndex = !segmentsRef.current[0] || segmentsRef.current.length === 0;
+        if (!isIndex) {
+          router.replace('/(auth)/login');
+        }
       } finally {
         setIsInitializing(false);
         setIsLoading(false);

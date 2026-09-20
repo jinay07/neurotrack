@@ -81,9 +81,8 @@ export default function ResultScreen() {
     switch (latestResult.disorder) {
       case 'dysgraphia':
         return [
-          { label: 'Letter Size', value: `${latestResult.letterConsistency ?? 0}%` },
-          { label: 'Word Spacing', value: `${latestResult.wordSpacing ?? 0}%` },
-          { label: 'Line Alignment', value: `${latestResult.lineAlignment ?? 0}%` },
+          { label: 'AI Prediction', value: latestResult.rawPrediction?.includes('YES') ? 'Positive' : 'Negative' },
+          { label: 'Dysgraphia Probability', value: latestResult.rawProbability?.match(/([\d.]+%)/)?.[1] ?? 'N/A' },
         ];
       case 'adhd':
         return [

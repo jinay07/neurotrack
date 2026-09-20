@@ -35,13 +35,15 @@ export interface DysgraphiaResult {
   disorder: 'dysgraphia';
   riskLevel: RiskLevel;
   score: number;
-  letterConsistency: number;
-  wordSpacing: number;
-  lineAlignment: number;
+  letterConsistency?: number;
+  wordSpacing?: number;
+  lineAlignment?: number;
   issues: string[];
   method: 'canvas' | 'upload';
   aiExplanation?: string;
   date: string;
+  rawPrediction?: string;
+  rawProbability?: string;
 }
 
 export interface DyslexiaResult {

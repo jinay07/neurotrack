@@ -1,40 +1,40 @@
 import { DysgraphiaResult, RiskLevel } from '../../types';
 
-const getRiskLevel = (score: number): RiskLevel => {
-  if (score < 35) return 'Low';
-  if (score < 65) return 'Medium';
+const getRiskLevel = (riskScore: number): RiskLevel => {
+  if (riskScore < 35) return 'Low';
+  if (riskScore < 65) return 'Medium';
   return 'High';
 };
 
-export const analyzeDysgraphia = (method: 'canvas' | 'upload'): Omit<DysgraphiaResult, 'aiExplanation'> => {
-  // Mock analysis — generates realistic varying scores
-  const random = (min: number, max: number) =>
-    Math.floor(Math.random() * (max - min + 1)) + min;
-
-  const letterConsistency = random(40, 90);
-  const wordSpacing = random(35, 88);
-  const lineAlignment = random(30, 92);
-  const overallScore = Math.round((letterConsistency + wordSpacing + lineAlignment) / 3);
-
+export const analyzeDysgraphia = (predictionText: string, probabilityText: string): Omit<DysgraphiaResult, 'aiExplanation'> => {
+  // probabilityText e.g., "Model-estimated dysgraphia probability: 85.0%"
+  const probMatch = probabilityText.match(/([\d.]+)%/);
+  let probability = 0;
+  if (probMatch && probMatch[1]) {
+    probability = parseFloat(probMatch[1]);
+  }
+  
+  // In the app, a higher score means better handwriting (closer to 100).
+  // So if probability of dysgraphia is 85%, score is 15.
+  const overallScore = Math.round(100 - probability);
+  
   const issues: string[] = [];
-  if (letterConsistency < 60) issues.push('Letters are not consistent in size — some appear too large or too small');
-  if (wordSpacing < 60) issues.push('Spacing between words is uneven — some words appear too close together');
-  if (lineAlignment < 60) issues.push('Writing does not stay aligned on a straight line');
-  if (letterConsistency >= 60 && wordSpacing >= 60 && lineAlignment >= 60) {
-    issues.push('Good overall writing consistency observed');
+  if (probability >= 50) {
+    issues.push(`The model detected dysgraphic patterns with a ${probability.toFixed(1)}% probability.`);
+  } else {
+    issues.push('No significant dysgraphic patterns were detected by the AI.');
   }
 
-  const riskLevel = getRiskLevel(100 - overallScore);
+  const riskLevel = getRiskLevel(probability);
 
   return {
     disorder: 'dysgraphia',
     riskLevel,
     score: overallScore,
-    letterConsistency,
-    wordSpacing,
-    lineAlignment,
     issues,
-    method,
+    method: 'upload',
     date: new Date().toISOString(),
+    rawPrediction: predictionText,
+    rawProbability: probabilityText,
   };
 };
