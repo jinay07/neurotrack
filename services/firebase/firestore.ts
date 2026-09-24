@@ -53,12 +53,14 @@ export const getTestsByDisorder = async (uid: string, disorder: string): Promise
 export const saveExerciseCompletion = async (
   uid: string,
   exerciseId: string,
-  disorder: string
+  disorder: string,
+  childId?: string
 ): Promise<void> => {
   const colRef = collection(db, 'users', uid, 'exercises');
   await addDoc(colRef, {
     exerciseId,
     disorder,
+    childId: childId || null,
     completedAt: new Date().toISOString(),
   });
 };

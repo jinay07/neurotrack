@@ -32,6 +32,8 @@ const createBlankProfile = async (
     phone: phone || '',
     parentName: parentName || '',
     parentRole: 'parent',
+    children: [],
+    // Legacy fields
     childName: '',
     childGender: 'prefer_not_to_say',
     age: 0,

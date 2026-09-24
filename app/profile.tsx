@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Platform,  View, StyleSheet, ScrollView, TouchableOpacity  } from 'react-native';
+import { Platform,  View, StyleSheet, ScrollView, TouchableOpacity, Modal, Alert } from 'react-native';
 import { Text, TextInput } from '../components/ui/TextFix';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
@@ -15,6 +15,11 @@ export default function ProfileScreen() {
   
   const [isEditing, setIsEditing] = useState(false);
   const [editName, setEditName] = useState('');
+  
+  const [showAddChild, setShowAddChild] = useState(false);
+  const [newChildName, setNewChildName] = useState('');
+  const [newChildAge, setNewChildAge] = useState('');
+  const [newChildGrade, setNewChildGrade] = useState('');
   
   const { points } = React.useMemo(() => calculateStreakAndPoints(exerciseLogs), [exerciseLogs]);
 
@@ -48,12 +53,65 @@ export default function ProfileScreen() {
     }
   };
 
-  const ListItem = ({ icon, title, value, isLast, onPress, rightIcon, color = '#111' }: any) => (
+  const handleAddChild = async () => {
+    if (!newChildName || !newChildAge || !newChildGrade) {
+      Alert.alert('Error', 'Please fill out all fields');
+      return;
+    }
+    const ageNum = parseInt(newChildAge, 10);
+    if (!profile || !user?.uid) return;
+
+    try {
+      const newChild = {
+        id: Date.now().toString(),
+        name: newChildName,
+        age: ageNum,
+        grade: newChildGrade,
+      };
+      const updatedProfile = {
+        ...profile,
+        children: [...(profile.children || []), newChild],
+      };
+      await saveProfile(user.uid, updatedProfile);
+      setProfile(updatedProfile);
+      setShowAddChild(false);
+      setNewChildName('');
+      setNewChildAge('');
+      setNewChildGrade('');
+    } catch (error) {
+      console.error('Failed to add child:', error);
+    }
+  };
+
+  const handleRemoveChild = (childId: string) => {
+    Alert.alert('Remove Child', 'Are you sure you want to remove this child profile?', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Remove', style: 'destructive', onPress: async () => {
+        if (!profile || !user?.uid) return;
+        try {
+          const updatedProfile = {
+            ...profile,
+            children: (profile.children || []).filter((c) => c.id !== childId),
+          };
+          await saveProfile(user.uid, updatedProfile);
+          setProfile(updatedProfile);
+        } catch (error) {
+          console.error('Failed to remove child:', error);
+        }
+      }}
+    ]);
+  };
+
+  const ListItem = ({ icon, title, value, isLast, onPress, rightIcon, onRightIconPress, color = '#111' }: any) => (
     <TouchableOpacity style={styles.listItem} onPress={onPress} disabled={!onPress}>
       <MaterialCommunityIcons name={icon} size={24} color={color} style={styles.listIcon} />
       <Text style={[styles.listTitle, { color }]}>{title}</Text>
       {value ? <Text style={styles.listValue}>{value}</Text> : null}
-      {rightIcon ? <MaterialCommunityIcons name={rightIcon} size={20} color="#CCC" /> : null}
+      {rightIcon ? (
+        <TouchableOpacity onPress={onRightIconPress} disabled={!onRightIconPress} hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
+          <MaterialCommunityIcons name={rightIcon} size={20} color={onRightIconPress ? '#D32F2F' : '#CCC'} />
+        </TouchableOpacity>
+      ) : null}
       {!isLast && <View style={styles.listSeparator} />}
     </TouchableOpacity>
   );
@@ -103,30 +161,37 @@ export default function ProfileScreen() {
           )}
         </View>
 
-        {/* Child Details Card */}
-        <View style={styles.card}>
-          <ListItem 
-            icon="baby-face-outline" 
-            title="Child Name" 
-            value={profile?.childName || 'Not Provided'} 
-          />
-          <ListItem 
-            icon="calendar-blank-outline" 
-            title="Age" 
-            value={profile?.age ? `${profile.age} years old` : 'Not provided'} 
-          />
-          <ListItem 
-            icon="school-outline" 
-            title="Grade" 
-            value={profile?.grade || 'Not provided'} 
-          />
-          <ListItem 
-            icon="star-outline" 
-            title="Total Points" 
-            value={String(points)} 
-            isLast 
-          />
-        </View>
+        {/* Children Details */}
+        <Text style={styles.sectionTitle}>Your Children</Text>
+        {(profile?.children || []).map((child) => (
+          <View key={child.id} style={styles.card}>
+            <ListItem 
+              icon="baby-face-outline" 
+              title="Child Name" 
+              value={child.name || 'Not Provided'} 
+              rightIcon="delete-outline"
+              onRightIconPress={() => handleRemoveChild(child.id)}
+            />
+            <ListItem 
+              icon="calendar-blank-outline" 
+              title="Age" 
+              value={child.age ? `${child.age} years old` : 'Not provided'} 
+            />
+            <ListItem 
+              icon="school-outline" 
+              title="Grade" 
+              value={child.grade || 'Not provided'} 
+              isLast 
+            />
+          </View>
+        ))}
+
+        <TouchableOpacity 
+          style={[styles.card, { alignItems: 'center', paddingVertical: 16 }]}
+          onPress={() => setShowAddChild(true)}
+        >
+          <Text style={{ color: '#196450', fontWeight: '700', fontSize: 16 }}>+ Add Another Child</Text>
+        </TouchableOpacity>
 
         {/* Settings Card */}
         <View style={styles.card}>
@@ -157,6 +222,40 @@ export default function ProfileScreen() {
           <Text style={styles.footerText}>© NeuroTrack 2026</Text>
         </View>
       </ScrollView>
+
+      {/* Add Child Modal */}
+      <Modal visible={showAddChild} animationType="slide" transparent>
+        <View style={styles.modalOverlay}>
+          <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setShowAddChild(false)} />
+          <View style={styles.modalContent}>
+            <View style={styles.modalDragIndicator} />
+            <Text style={styles.modalTitle}>Add Child</Text>
+            
+            <Text style={styles.inputLabel}>Child Name</Text>
+            <TextInput style={styles.modalInput} value={newChildName} onChangeText={setNewChildName} placeholder="e.g. Alex" />
+            
+            <View style={{flexDirection: 'row', gap: 12}}>
+              <View style={{flex: 1}}>
+                <Text style={styles.inputLabel}>Age</Text>
+                <TextInput style={styles.modalInput} value={newChildAge} onChangeText={setNewChildAge} placeholder="e.g. 7" keyboardType="numeric" />
+              </View>
+              <View style={{flex: 1}}>
+                <Text style={styles.inputLabel}>Grade</Text>
+                <TextInput style={styles.modalInput} value={newChildGrade} onChangeText={setNewChildGrade} placeholder="e.g. 2nd" />
+              </View>
+            </View>
+
+            <View style={styles.modalActions}>
+              <TouchableOpacity style={styles.modalBtnCancel} onPress={() => setShowAddChild(false)}>
+                <Text style={styles.modalBtnCancelText}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.modalBtnSave} onPress={handleAddChild}>
+                <Text style={styles.modalBtnSaveText}>Save</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -266,5 +365,86 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#AAA',
     marginBottom: 4,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#111',
+    marginBottom: 12,
+    marginLeft: 4,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'transparent',
+    justifyContent: 'flex-end',
+  },
+  modalContent: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 24,
+    paddingBottom: 40,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 20,
+  },
+  modalDragIndicator: {
+    width: 40,
+    height: 5,
+    backgroundColor: '#DDD',
+    borderRadius: 3,
+    alignSelf: 'center',
+    marginBottom: 20,
+  },
+  modalTitle: {
+    fontSize: 22,
+    fontWeight: '800',
+    color: '#111',
+    marginBottom: 24,
+  },
+  inputLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#333',
+    marginBottom: 8,
+  },
+  modalInput: {
+    backgroundColor: '#F5F5F5',
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    height: 52,
+    marginBottom: 16,
+    fontSize: 16,
+  },
+  modalActions: {
+    flexDirection: 'row',
+    gap: 12,
+    marginTop: 24,
+  },
+  modalBtnCancel: {
+    flex: 1,
+    paddingVertical: 14,
+    borderRadius: 12,
+    backgroundColor: '#F0F0F0',
+    alignItems: 'center',
+  },
+  modalBtnCancelText: {
+    color: '#111',
+    fontWeight: '700',
+    fontSize: 15,
+  },
+  modalBtnSave: {
+    flex: 1,
+    backgroundColor: '#196450',
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  modalBtnSaveText: {
+    color: '#fff',
+    fontWeight: '700',
+    fontSize: 15,
   }
 });

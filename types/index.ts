@@ -8,6 +8,15 @@ export type ChildGender = 'boy' | 'girl' | 'prefer_not_to_say';
 export type PrimaryConcern = 'dyslexia' | 'dysgraphia' | 'autism' | 'adhd' | 'unsure';
 export type AppLanguage = 'English' | 'Hindi' | 'Tamil' | 'Telugu' | 'Kannada' | 'Malayalam' | 'Gujarati' | 'Bengali' | 'Marathi' | 'Other';
 
+export interface ChildProfile {
+  id: string;
+  name: string;
+  gender?: ChildGender;
+  age?: number;
+  grade?: string;
+  primaryConcerns?: PrimaryConcern[];
+}
+
 export interface UserProfile {
   uid: string;
   name?: string; // Replace parentName if we pivot the terminology or just use as generic name
@@ -15,13 +24,17 @@ export interface UserProfile {
   parentRole?: ParentRole;
   email: string;
   phone?: string;
-  // Child info
+  // Children info
+  children?: ChildProfile[];
+  
+  // Legacy fields (optional, for backwards compatibility)
   childName?: string;
   childGender?: ChildGender;
   age?: number;
   grade?: string;
-  // Onboarding extras
   primaryConcerns?: PrimaryConcern[];
+  
+  // Onboarding extras
   city?: string;
   preferredLanguage?: AppLanguage;
   otherLanguageDesc?: string;
@@ -108,7 +121,7 @@ export interface ADHDResult {
   date: string;
 }
 
-export type TestResult = DysgraphiaResult | DyslexiaResult | ASDResult | AsdIasqResult | ADHDResult;
+export type TestResult = (DysgraphiaResult | DyslexiaResult | ASDResult | AsdIasqResult | ADHDResult) & { childId?: string };
 
 export interface Exercise {
   id: string;
@@ -125,6 +138,7 @@ export interface ExerciseLog {
   exerciseId: string;
   disorder: Disorder;
   completedAt: string;
+  childId?: string;
 }
 
 export interface DashboardData {

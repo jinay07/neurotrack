@@ -8,7 +8,7 @@ import { Colors } from '../../constants/colors';
 import { StatusBar } from 'expo-status-bar';
 
 export default function ProfileSetupScreen() {
-  const { user, profile, setProfile } = useAppStore();
+  const { user, profile, setProfile, setCurrentChildId } = useAppStore();
   const [childName, setChildName] = useState(profile?.childName || '');
   const [age, setAge] = useState(profile?.age ? String(profile.age) : '');
   const [grade, setGrade] = useState(profile?.grade || '');
@@ -34,8 +34,18 @@ export default function ProfileSetupScreen() {
 
     setIsLoading(true);
     try {
+      const newChildId = Date.now().toString();
+      const childProfile = {
+        id: newChildId,
+        name: childName,
+        age: ageNum,
+        grade,
+      };
+
       const updatedProfile = {
         ...profile,
+        children: [...(profile?.children || []), childProfile],
+        // Legacy compat
         childName,
         age: ageNum,
         grade,
@@ -43,6 +53,7 @@ export default function ProfileSetupScreen() {
       
       await saveProfile(user.uid, updatedProfile);
       setProfile(updatedProfile as any);
+      setCurrentChildId(newChildId);
       
       router.replace('/(tabs)/dashboard');
     } catch (error: any) {

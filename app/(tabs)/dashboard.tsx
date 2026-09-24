@@ -66,7 +66,28 @@ export default function DashboardScreen() {
     setRecentTests,
     setExerciseLogs,
     setProfile,
+    currentChildId,
+    setCurrentChildId,
   } = useAppStore();
+
+  const [showChildSelector, setShowChildSelector] = useState(false);
+  const activeChild = profile?.children?.find(c => c.id === currentChildId) || profile?.children?.[0];
+
+  useEffect(() => {
+    if (activeChild && activeChild.id !== currentChildId) {
+      setCurrentChildId(activeChild.id);
+    }
+  }, [activeChild, currentChildId]);
+
+  const childLogs = useMemo(() => {
+    if (!currentChildId) return exerciseLogs;
+    return exerciseLogs.filter(l => l.childId === currentChildId || !l.childId); // fallback to all if no childId
+  }, [exerciseLogs, currentChildId]);
+
+  const childTests = useMemo(() => {
+    if (!currentChildId) return recentTests;
+    return recentTests.filter(t => t.childId === currentChildId || !t.childId);
+  }, [recentTests, currentChildId]);
 
   const [refreshing, setRefreshing] = useState(false);
   const router = useRouter();
@@ -282,8 +303,8 @@ export default function DashboardScreen() {
   };
 
   const todayLogs = useMemo(
-    () => exerciseLogs.filter(l => new Date(l.completedAt).toDateString() === todayDateString),
-    [exerciseLogs, todayDateString]
+    () => childLogs.filter(l => new Date(l.completedAt).toDateString() === todayDateString),
+    [childLogs, todayDateString]
   );
 
   const overallProgress = useMemo(() => {
@@ -467,10 +488,20 @@ export default function DashboardScreen() {
             </BottomSheetTouchableOpacity>
 
             <View style={styles.headerRight}>
+              {/* Child Selector */}
+              <BottomSheetTouchableOpacity
+                style={styles.badge}
+                onPress={() => setShowChildSelector(true)}
+              >
+                <MaterialCommunityIcons name="baby-face-outline" size={16} color="#196450" />
+                <Text style={styles.badgeText}>{activeChild?.name || 'Child'}</Text>
+                <MaterialCommunityIcons name="chevron-down" size={14} color="#196450" style={{ marginLeft: 2 }} />
+              </BottomSheetTouchableOpacity>
+
               {/* Free Plan badge */}
               <View style={styles.badge}>
                 <MaterialCommunityIcons name="crown-outline" size={16} color="#196450" />
-                <Text style={styles.badgeText}>Free Plan</Text>
+                <Text style={styles.badgeText}>Free</Text>
               </View>
 
               {/* Today / date picker button */}
@@ -598,7 +629,7 @@ export default function DashboardScreen() {
 
           <Text style={[styles.sectionTitle, { marginTop: 24 }]}>Recent Results</Text>
 
-          {recentTests.length === 0 ? (
+          {childTests.length === 0 ? (
             <View style={styles.emptyCard} renderToHardwareTextureAndroid={true}>
               <View style={styles.emptyIconGroup}>
                 <View
@@ -646,7 +677,7 @@ export default function DashboardScreen() {
               </BottomSheetTouchableOpacity>
             </View>
           ) : (
-            recentTests.slice(0, 3).map((test, index) => (
+            childTests.slice(0, 3).map((test, index) => (
               <View key={index} style={styles.resultCard}>
                 <View style={styles.resultDetails}>
                   <Text style={styles.resultTitle}>{test.disorder.toUpperCase()}</Text>
@@ -688,6 +719,51 @@ export default function DashboardScreen() {
           )}
         </BottomSheetScrollView>
       </BottomSheet>
+
+      {/* Child Selector Modal */}
+      <Modal visible={showChildSelector} transparent animationType="slide">
+        <View style={styles.childModalOverlay}>
+          <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setShowChildSelector(false)} />
+          <View style={styles.childModalContent}>
+            <View style={styles.modalDragIndicator} />
+            <Text style={styles.modalTitle}>Select Child</Text>
+            {(profile?.children || []).map(child => (
+              <TouchableOpacity
+                key={child.id}
+                style={styles.childOption}
+                onPress={() => {
+                  setCurrentChildId(child.id);
+                  setShowChildSelector(false);
+                }}
+              >
+                <View style={styles.childAvatar}>
+                  <MaterialCommunityIcons name="baby-face-outline" size={24} color={child.id === currentChildId ? '#196450' : '#777'} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.childName, child.id === currentChildId && { color: '#196450', fontWeight: '700' }]}>
+                    {child.name}
+                  </Text>
+                  <Text style={styles.childMeta}>
+                    {child.age ? `${child.age} yrs` : 'Age unknown'} • {child.grade || 'Grade unknown'}
+                  </Text>
+                </View>
+                {child.id === currentChildId && (
+                  <MaterialCommunityIcons name="check" size={20} color="#196450" />
+                )}
+              </TouchableOpacity>
+            ))}
+            <TouchableOpacity
+              style={styles.manageBtn}
+              onPress={() => {
+                setShowChildSelector(false);
+                router.push('/profile');
+              }}
+            >
+              <Text style={styles.manageBtnText}>Manage Children</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -1034,6 +1110,77 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
   },
+  childModalOverlay: {
+    flex: 1,
+    backgroundColor: 'transparent',
+    justifyContent: 'flex-end',
+  },
+  childModalContent: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 24,
+    paddingBottom: 24,
+    minWidth: '100%',
+    zIndex: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 20,
+  },
+  modalDragIndicator: {
+    width: 40,
+    height: 5,
+    backgroundColor: '#DDD',
+    borderRadius: 3,
+    alignSelf: 'center',
+    marginBottom: 16,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#111',
+    marginBottom: 16,
+  },
+  childOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F0F0F0',
+  },
+  childAvatar: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#F5F5F5',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  childName: {
+    fontSize: 16,
+    color: '#111',
+    fontWeight: '500',
+    marginBottom: 2,
+  },
+  childMeta: {
+    fontSize: 12,
+    color: '#888',
+  },
+  manageBtn: {
+    marginTop: 20,
+    alignItems: 'center',
+    paddingVertical: 14,
+    backgroundColor: '#F0F9F6',
+    borderRadius: 12,
+  },
+  manageBtnText: {
+    color: '#196450',
+    fontWeight: '700',
+    fontSize: 14,
+  }
 });
 
 // ─── Calendar Styles ──────────────────────────────────────────────────────────

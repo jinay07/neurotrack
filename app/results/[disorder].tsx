@@ -23,7 +23,7 @@ export default function ResultScreen() {
   const { disorder } = useLocalSearchParams<{ disorder: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { user, latestResult, addTestResult } = useAppStore();
+  const { user, latestResult, addTestResult, currentChildId } = useAppStore();
 
   const [aiExplanation, setAiExplanation] = useState<string>('');
   const [isGenerating, setIsGenerating] = useState(true);
@@ -64,7 +64,7 @@ export default function ResultScreen() {
     if (!user || !latestResult) return;
     setIsSaving(true);
     try {
-      const finalResult = { ...latestResult, aiExplanation };
+      const finalResult = { ...latestResult, aiExplanation, childId: currentChildId || undefined };
       await saveTestResult(user.uid, finalResult);
       addTestResult(finalResult);
       router.replace('/(tabs)/exercises');

@@ -10,7 +10,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 export default function ExercisesScreen() {
-  const { user, recentTests, exerciseLogs, addExerciseLog } = useAppStore();
+  const { user, recentTests, exerciseLogs, addExerciseLog, currentChildId } = useAppStore();
   const insets = useSafeAreaInsets();
   const [selectedDisorder, setSelectedDisorder] = useState<string>('all');
   const [isSavingId, setIsSavingId] = useState<string | null>(null);
@@ -40,11 +40,12 @@ export default function ExercisesScreen() {
     }
     setIsSavingId(exerciseId);
     try {
-      await saveExerciseCompletion(user.uid, exerciseId, disorder);
+      await saveExerciseCompletion(user.uid, exerciseId, disorder, currentChildId || undefined);
       addExerciseLog({
         exerciseId,
         disorder: disorder as any,
-        completedAt: new Date().toISOString()
+        completedAt: new Date().toISOString(),
+        childId: currentChildId || undefined
       });
       Alert.alert('Great job! 🎉', 'Activity recorded for today.');
     } catch (error: any) {

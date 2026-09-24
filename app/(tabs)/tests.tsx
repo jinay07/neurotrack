@@ -1,16 +1,28 @@
-import { useEffect } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Platform, StatusBar as RNStatusBar } from 'react-native';
+import { useState, useEffect } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Platform, StatusBar as RNStatusBar, Modal, Alert } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Colors } from '../../constants/colors';
 import { Card } from '../../components/ui/Card';
 import { StatusBar } from 'expo-status-bar';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useAppStore } from '../../store/useAppStore';
+
+const TEST_MIN_AGES: Record<string, number> = {
+  dyslexia: 5,
+  dysgraphia: 5,
+  adhd: 4,
+  asd: 1,
+};
 
 export default function TestsScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { profile, currentChildId, setCurrentChildId } = useAppStore();
+
+  const [showChildModal, setShowChildModal] = useState(false);
+  const [selectedTest, setSelectedTest] = useState<{ id: string; route: string } | null>(null);
 
   const tests = [
     {
@@ -63,6 +75,39 @@ export default function TestsScreen() {
     },
   ];
 
+  const handleTestPress = (testId: string, testRoute: string) => {
+    if (!profile?.children || profile.children.length === 0) {
+      Alert.alert("No Children Found", "Please add a child profile first in the Profile tab.");
+      return;
+    }
+    setSelectedTest({ id: testId, route: testRoute });
+    setShowChildModal(true);
+  };
+
+  const proceedWithTest = (childId: string, testRoute: string) => {
+    setCurrentChildId(childId);
+    setShowChildModal(false);
+    router.push(testRoute as any);
+  };
+
+  const handleChildSelect = (child: any) => {
+    if (!selectedTest) return;
+
+    const minAge = TEST_MIN_AGES[selectedTest.id] || 0;
+    if (child.age !== undefined && child.age < minAge) {
+      Alert.alert(
+        "Age Recommendation",
+        `This screening is recommended for children ${minAge} years and older. The results might not be fully accurate for a ${child.age}-year-old.\n\nDo you want to proceed anyway?`,
+        [
+          { text: "Cancel", style: "cancel" },
+          { text: "Proceed", onPress: () => proceedWithTest(child.id, selectedTest.route) }
+        ]
+      );
+    } else {
+      proceedWithTest(child.id, selectedTest.route);
+    }
+  };
+
 
   return (
     <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
@@ -96,7 +141,7 @@ export default function TestsScreen() {
           <TouchableOpacity
             key={test.id}
             activeOpacity={0.9}
-            onPress={() => router.push(test.route as any)}
+            onPress={() => handleTestPress(test.id, test.route)}
             style={{ marginBottom: 24 }}
           >
             {/* Outer view holds the shadow — no overflow so shadow is never clipped */}
@@ -141,6 +186,50 @@ export default function TestsScreen() {
           </TouchableOpacity>
         ))}
       </ScrollView>
+
+      {/* Child Selector Modal */}
+      <Modal visible={showChildModal} transparent animationType="slide">
+        <View style={styles.modalOverlay}>
+          <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setShowChildModal(false)} />
+          <View style={styles.modalContent}>
+            <View style={styles.modalDragIndicator} />
+            <Text style={styles.modalTitle}>Who is taking this test?</Text>
+            <Text style={styles.modalSubtitle}>Select a child to continue to {tests.find(t => t.id === selectedTest?.id)?.title || 'the test'}.</Text>
+            
+            {(profile?.children || []).map(child => (
+              <TouchableOpacity
+                key={child.id}
+                style={styles.childOption}
+                onPress={() => handleChildSelect(child)}
+              >
+                <View style={styles.childAvatar}>
+                  <MaterialCommunityIcons name="baby-face-outline" size={24} color={child.id === currentChildId ? '#196450' : '#777'} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.childName, child.id === currentChildId && { color: '#196450', fontWeight: '700' }]}>
+                    {child.name}
+                  </Text>
+                  <Text style={styles.childMeta}>
+                    {child.age ? `${child.age} yrs` : 'Age unknown'} • {child.grade || 'Grade unknown'}
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color="#CCC" />
+              </TouchableOpacity>
+            ))}
+
+            <TouchableOpacity
+              style={styles.manageBtn}
+              onPress={() => {
+                setShowChildModal(false);
+                router.push('/profile');
+              }}
+            >
+              <Text style={styles.manageBtnText}>Manage Profiles</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
     </View>
   );
 }
@@ -242,4 +331,81 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
   },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'transparent',
+    justifyContent: 'flex-end',
+  },
+  modalContent: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 24,
+    paddingBottom: 24,
+    minWidth: '100%',
+    zIndex: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 20,
+  },
+  modalDragIndicator: {
+    width: 40,
+    height: 5,
+    backgroundColor: '#DDD',
+    borderRadius: 3,
+    alignSelf: 'center',
+    marginBottom: 16,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#111',
+    marginBottom: 6,
+  },
+  modalSubtitle: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 20,
+    lineHeight: 20,
+  },
+  childOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F0F0F0',
+  },
+  childAvatar: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#F5F5F5',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  childName: {
+    fontSize: 16,
+    color: '#111',
+    fontWeight: '500',
+    marginBottom: 2,
+  },
+  childMeta: {
+    fontSize: 12,
+    color: '#888',
+  },
+  manageBtn: {
+    marginTop: 20,
+    alignItems: 'center',
+    paddingVertical: 14,
+    backgroundColor: '#F0F9F6',
+    borderRadius: 12,
+  },
+  manageBtnText: {
+    color: '#196450',
+    fontWeight: '700',
+    fontSize: 14,
+  }
 });

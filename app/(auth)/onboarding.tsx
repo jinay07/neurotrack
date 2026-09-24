@@ -347,7 +347,7 @@ function StepLocationLanguage({
 // ─── MAIN COMPONENT ──────────────────────────────────────────────────────────
 export default function OnboardingScreen() {
   const router = useRouter();
-  const { user, setProfile } = useAppStore();
+  const { user, setProfile, setCurrentChildId } = useAppStore();
   const [step, setStep] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -460,30 +460,42 @@ export default function OnboardingScreen() {
         }
       }
 
+      const parsedAge = parseInt(age, 10);
+      const newChildId = Date.now().toString();
+      const childProfile = {
+        id: newChildId,
+        name: childName,
+        gender: childGender,
+        age: !isNaN(parsedAge) && parsedAge > 0 ? parsedAge : undefined,
+        grade,
+        primaryConcerns: concerns,
+      };
+
       const profile: any = {
         uid: user.uid,
         email: user.email || '',
         parentRole: role,
-        childName,
-        childGender,
-        grade,
-        primaryConcerns: concerns,
+        children: [childProfile],
         city,
         preferredLanguage: language as AppLanguage,
         onboardingComplete: true,
         createdAt: new Date().toISOString(),
+        // Legacy fields for compat
+        childName,
+        childGender,
+        grade,
+        primaryConcerns: concerns,
       };
 
       if (role === 'other') profile.otherRoleDesc = otherRole;
       if (language === 'Other') profile.otherLanguageDesc = otherLanguage;
       
       profile[roleKey] = name;
-
-      const parsedAge = parseInt(age, 10);
       if (!isNaN(parsedAge) && parsedAge > 0) profile.age = parsedAge;
 
       await saveProfile(user.uid, profile);
       setProfile(profile as any);
+      setCurrentChildId(newChildId);
       router.replace('/(tabs)/dashboard');
     } catch (err: any) {
       Alert.alert('Error', err.message || 'Could not save your profile. Please try again.');

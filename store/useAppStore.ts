@@ -67,6 +67,10 @@ interface AppState {
   profile: UserProfile | null;
   setProfile: (profile: UserProfile | null) => void;
 
+  // Active child context
+  currentChildId: string | null;
+  setCurrentChildId: (id: string | null) => void;
+
   // Signup date
   signupDate: Date | null;
   setSignupDate: (date: Date | null) => void;
@@ -104,6 +108,9 @@ export const useAppStore = create<AppState>((set) => ({
   profile: null,
   setProfile: (profile) => set({ profile }),
 
+  currentChildId: null,
+  setCurrentChildId: (id) => set({ currentChildId: id }),
+
   signupDate: null,
   setSignupDate: (date) => set({ signupDate: date }),
 
@@ -130,6 +137,7 @@ export const useAppStore = create<AppState>((set) => ({
     set({
       user: null,
       profile: null,
+      currentChildId: null,
       signupDate: null,
       selectedInsightsDate: null,
       recentTests: [],
