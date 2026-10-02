@@ -6,7 +6,12 @@ const getRiskLevel = (riskScore: number): RiskLevel => {
   return 'High';
 };
 
-export const analyzeDysgraphia = (predictionText: string, probabilityText: string): Omit<DysgraphiaResult, 'aiExplanation'> => {
+export const analyzeDysgraphia = (
+  predictionText: string, 
+  probabilityText: string, 
+  localImageBase64?: string,
+  imageUrl?: string
+): Omit<DysgraphiaResult, 'aiExplanation'> => {
   // probabilityText e.g., "Model-estimated dysgraphia probability: 85.0%"
   const probMatch = probabilityText.match(/([\d.]+)%/);
   let probability = 0;
@@ -36,5 +41,7 @@ export const analyzeDysgraphia = (predictionText: string, probabilityText: strin
     date: new Date().toISOString(),
     rawPrediction: predictionText,
     rawProbability: probabilityText,
+    localImageBase64,
+    imageUrl,
   };
 };

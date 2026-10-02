@@ -65,6 +65,12 @@ export default function ResultScreen() {
     setIsSaving(true);
     try {
       const finalResult = { ...latestResult, aiExplanation, childId: currentChildId || undefined };
+      
+      // Clean up base64 so it isn't saved to Firestore (imageUrl is already set via Cloudinary)
+      if ('localImageBase64' in finalResult) {
+        delete finalResult.localImageBase64;
+      }
+
       await saveTestResult(user.uid, finalResult);
       addTestResult(finalResult);
       router.replace('/(tabs)/exercises');

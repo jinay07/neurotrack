@@ -57,6 +57,8 @@ export interface DysgraphiaResult {
   date: string;
   rawPrediction?: string;
   rawProbability?: string;
+  imageUrl?: string;
+  localImageBase64?: string;
 }
 
 export interface DyslexiaResult {

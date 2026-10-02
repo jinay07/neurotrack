@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Platform,  View, Text, ScrollView, TouchableOpacity, StyleSheet  } from 'react-native';
+import { Platform,  View, Text, ScrollView, TouchableOpacity, StyleSheet, Image, Modal  } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppStore } from '../store/useAppStore';
 import { ExerciseLog, TestResult } from '../types';
@@ -15,6 +15,7 @@ export default function ProgressScreen() {
   const pathname = usePathname();
   const [selectedDisorder, setSelectedDisorder] = useState<string>('all');
   const [selectedHistoryType, setSelectedHistoryType] = useState<'tests' | 'exercises'>('tests');
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const isStandaloneProgressPage = pathname === '/progress-details';
   const activeInsightsDate = selectedInsightsDate ?? new Date();
   const navTitle = pathname === '/streaks' ? 'My Streaks' : 'My Progress';
@@ -61,7 +62,11 @@ export default function ProgressScreen() {
 
   const getMetricSummary = (test: TestResult) => {
     switch (test.disorder) {
-      case 'dysgraphia': return `Score: ${test.score} · Method: ${test.method}`;
+      case 'dysgraphia': 
+        const prob = (test as any).rawProbability 
+          ? (test as any).rawProbability.match(/([\d.]+%)/)?.[1] || `${100 - test.score}%`
+          : `${100 - test.score}%`;
+        return `Dysgraphia Probability: ${prob}`;
 
       case 'asd':        return `Survey Score: ${test.score}/60`;
       case 'adhd':       return `Reaction: ${test.avgReactionTime}ms · Memory: ${test.memoryAccuracy}%`;
@@ -301,6 +306,7 @@ export default function ProgressScreen() {
             .map((test: TestResult, index: number) => {
               const meta = disorderMeta[test.disorder];
               const risk = getRiskColors((test as any).riskLevel);
+              const childName = profile?.children?.find(c => c.id === test.childId)?.name || profile?.childName || 'Child';
               return (
                 <View key={`test-${index}`} style={{ marginBottom: 16 }}>
                   <View style={styles.cardShadow}>
@@ -310,7 +316,7 @@ export default function ProgressScreen() {
                           <MaterialCommunityIcons name={(meta?.icon ?? 'brain') as any} size={22} color={meta?.iconColor ?? '#555'} />
                         </View>
                         <View style={{ flex: 1, marginLeft: 14 }}>
-                          <Text style={styles.cardHeaderTitle}>Screening: {test.disorder.charAt(0).toUpperCase() + test.disorder.slice(1)}</Text>
+                          <Text style={styles.cardHeaderTitle}>{childName}'s {test.disorder.charAt(0).toUpperCase() + test.disorder.slice(1)} Test</Text>
                           <Text style={styles.cardHeaderSub}>
                             {new Date(test.date).toLocaleDateString([], {
                               weekday: 'short', month: 'short', day: 'numeric',
@@ -332,6 +338,17 @@ export default function ProgressScreen() {
                           <Text style={styles.aiText} numberOfLines={2}>{test.aiExplanation}</Text>
                         </View>
                       )}
+                      {test.disorder === 'dysgraphia' && (test as any).imageUrl && (
+                        <View style={{ marginTop: 0, marginBottom: 16, alignItems: 'center', width: '100%' }}>
+                          <TouchableOpacity 
+                            style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#F0F9F6', paddingVertical: 10, paddingHorizontal: 14, borderRadius: 8, alignSelf: 'center' }}
+                            onPress={() => setSelectedImage((test as any).imageUrl)}
+                          >
+                            <Ionicons name="image-outline" size={18} color="#196450" />
+                            <Text style={{ marginLeft: 8, fontSize: 13, fontWeight: '700', color: '#196450' }}>View Handwriting Sample</Text>
+                          </TouchableOpacity>
+                        </View>
+                      )}
                     </View>
                   </View>
                 </View>
@@ -341,6 +358,7 @@ export default function ProgressScreen() {
           filteredExercises
             .map((exercise: ExerciseLog, index: number) => {
               const meta = disorderMeta[exercise.disorder];
+              const childName = profile?.children?.find(c => c.id === exercise.childId)?.name || profile?.childName || 'Child';
               return (
                 <View key={`exercise-${index}`} style={{ marginBottom: 16 }}>
                   <View style={styles.cardShadow}>
@@ -349,7 +367,7 @@ export default function ProgressScreen() {
                         <Ionicons name="checkmark-circle" size={20} color={meta?.iconColor ?? '#555'} />
                       </View>
                       <View style={{ flex: 1, marginLeft: 14 }}>
-                        <Text style={[styles.cardHeaderTitle, { fontSize: 15 }]}>Completed: {exercise.disorder.charAt(0).toUpperCase() + exercise.disorder.slice(1)} Exercise</Text>
+                        <Text style={[styles.cardHeaderTitle, { fontSize: 15 }]}>{childName}'s {exercise.disorder.charAt(0).toUpperCase() + exercise.disorder.slice(1)} Exercise</Text>
                         <Text style={styles.cardHeaderSub}>
                           {new Date(exercise.completedAt).toLocaleDateString([], {
                             weekday: 'short', month: 'short', day: 'numeric',
@@ -364,6 +382,24 @@ export default function ProgressScreen() {
             })
         )}
       </ScrollView>
+
+      {/* Full Screen Image Modal */}
+      <Modal visible={!!selectedImage} transparent={true} animationType="fade">
+        <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.9)', justifyContent: 'center', alignItems: 'center' }}>
+          <TouchableOpacity 
+            style={{ position: 'absolute', top: insets.top + 20, right: 20, zIndex: 10, padding: 10, backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: 20 }}
+            onPress={() => setSelectedImage(null)}
+          >
+            <Ionicons name="close" size={28} color="#FFF" />
+          </TouchableOpacity>
+          {selectedImage && (
+            <Image 
+              source={{ uri: selectedImage }} 
+              style={{ width: '90%', height: '70%', resizeMode: 'contain' }} 
+            />
+          )}
+        </View>
+      </Modal>
     </View>
   );
 }

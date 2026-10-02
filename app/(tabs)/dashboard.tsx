@@ -536,12 +536,15 @@ export default function DashboardScreen() {
                   {todayLogs.length} Completed
                 </Text>
               </View>
-              <BottomSheetTouchableOpacity style={styles.iconBtn}>
+              <BottomSheetTouchableOpacity 
+                style={styles.iconBtn}
+                onPress={() => router.push('/progress' as any)}
+              >
                 <MaterialCommunityIcons name="history" size={20} color="#555" />
               </BottomSheetTouchableOpacity>
               <BottomSheetTouchableOpacity
                 style={styles.iconBtnFilled}
-                onPress={() => router.push('/progress' as any)}
+                onPress={() => router.push('/(tabs)/exercises' as any)}
               >
                 <MaterialCommunityIcons name="plus" size={20} color="#fff" />
               </BottomSheetTouchableOpacity>

@@ -12,6 +12,7 @@ import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Colors } from '../../constants/colors';
 import { analyzeDysgraphia } from '../../services/scoring/dysgraphia';
+import { uploadImageToCloudinary } from '../../services/cloudinary';
 
 type Step = 'intro' | 'upload' | 'analyzing';
 
@@ -56,8 +57,10 @@ export default function DysgraphiaScreen() {
     setCurrentStep('analyzing');
     
     try {
-      // 1. Submit the prediction job to the Gradio API
-      const response = await fetch('https://tsarthak7-dysgraphia.hf.space/gradio_api/call/predict_handwriting', {
+      // 1. Submit the prediction job to the Gradio API and upload to Cloudinary in parallel
+      const cloudinaryPromise = uploadImageToCloudinary(base64Image);
+
+      const responsePromise = fetch('https://tsarthak7-dysgraphia.hf.space/gradio_api/call/predict_handwriting', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
@@ -72,6 +75,9 @@ export default function DysgraphiaScreen() {
           ]
         })
       });
+      
+      const [cloudinaryUrl, response] = await Promise.all([cloudinaryPromise, responsePromise]);
+      console.log("[DEBUG] Cloudinary URL returned to handleAnalyze:", cloudinaryUrl);
       
       const submitResult = await response.json();
       
@@ -115,7 +121,7 @@ export default function DysgraphiaScreen() {
       console.log(probabilityStr);
       console.log("============================");
       
-      const parsedResult = analyzeDysgraphia(predictionStr, probabilityStr);
+      const parsedResult = analyzeDysgraphia(predictionStr, probabilityStr, base64Image, cloudinaryUrl || undefined);
       setLatestResult(parsedResult);
       
       // Navigate directly to the results screen

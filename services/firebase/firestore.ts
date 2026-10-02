@@ -1,6 +1,8 @@
 // @ts-ignore
 import { doc, setDoc, getDoc, collection, addDoc, query, orderBy, getDocs, updateDoc, serverTimestamp, limit } from 'firebase/firestore';
-import { db } from './init';
+// @ts-ignore
+import { ref, uploadString, getDownloadURL } from 'firebase/storage';
+import { db, storage } from './init';
 import { TestResult, UserProfile, ExerciseLog } from '../../types';
 
 // --- Profile ---
@@ -12,6 +14,13 @@ export const saveProfile = async (uid: string, profile: Partial<UserProfile>): P
 export const getProfile = async (uid: string): Promise<UserProfile | null> => {
   const snap = await getDoc(doc(db, 'users', uid));
   return snap.exists() ? (snap.data() as UserProfile) : null;
+};
+
+// --- Storage ---
+export const uploadHandwritingImage = async (uid: string, base64Str: string): Promise<string> => {
+  const fileRef = ref(storage, `users/${uid}/handwriting/${Date.now()}.jpg`);
+  await uploadString(fileRef, base64Str, 'base64', { contentType: 'image/jpeg' });
+  return await getDownloadURL(fileRef);
 };
 
 // --- Test Results ---

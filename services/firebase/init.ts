@@ -3,6 +3,8 @@ import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth, initializeAuth, getReactNativePersistence } from 'firebase/auth';
 // @ts-ignore
 import { getFirestore } from 'firebase/firestore';
+// @ts-ignore
+import { getStorage } from 'firebase/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import firebaseConfig from '../../firebase.config';
 
@@ -28,4 +30,5 @@ try {
 
 export { auth };
 export const db = getFirestore(app);
+export const storage = getStorage(app);
 export default app;
