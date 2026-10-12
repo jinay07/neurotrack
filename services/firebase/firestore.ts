@@ -88,7 +88,7 @@ export const getExerciseLogs = async (uid: string): Promise<ExerciseLog[]> => {
 export const getDashboardData = async (uid: string) => {
   const [profile, recentTests, exerciseLogs] = await Promise.all([
     getProfile(uid),
-    getRecentTests(uid, 10),
+    getRecentTests(uid, 50),
     getExerciseLogs(uid),
   ]);
 

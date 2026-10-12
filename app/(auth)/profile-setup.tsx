@@ -99,8 +99,8 @@ export default function ProfileSetupScreen() {
                 onChangeText={(val) => {
                   setAge(val);
                   const numAge = parseInt(val, 10);
-                  if (!isNaN(numAge) && numAge >= 6) {
-                    setGrade(String(Math.max(1, numAge - 5)));
+                  if (!isNaN(numAge) && numAge > 0) {
+                    setGrade(numAge <= 5 ? 'Kindergarten / Grade 1' : String(Math.min(12, numAge - 5)));
                   } else if (val === '') {
                     setGrade('');
                   }
@@ -113,8 +113,7 @@ export default function ProfileSetupScreen() {
               <Text className="text-sm font-bold text-gray-500 mb-2">Class / Grade</Text>
               <TextInput
                 className="bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3.5 text-base font-semibold"
-                placeholder="1"
-                keyboardType="numeric"
+                placeholder="Kindergarten / Grade 1"
                 value={grade}
                 onChangeText={setGrade}
               />

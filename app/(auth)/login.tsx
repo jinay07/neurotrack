@@ -368,8 +368,8 @@ const styles = StyleSheet.create({
   cardWrapper: {
     flex: 1,
     backgroundColor: '#FAF8F4',
-    borderTopLeftRadius: 20, // slightly less rounded
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
     overflow: 'hidden',
   },
   scrollArea: {
@@ -397,7 +397,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
-    borderRadius: 6, // less rounded
+    borderRadius: 24,
     height: 48, // reduced height
     paddingHorizontal: 14,
     marginRight: 10,
@@ -415,7 +415,7 @@ const styles = StyleSheet.create({
   phoneInputBox: {
     flex: 1,
     backgroundColor: '#FFFFFF',
-    borderRadius: 6, // less rounded
+    borderRadius: 24,
     height: 48, // reduced height
     paddingHorizontal: 16,
     fontSize: 16,
@@ -453,7 +453,7 @@ const styles = StyleSheet.create({
   // --- Email Inputs ---
   emailInputBox: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 6, // less rounded
+    borderRadius: 24,
     height: 48, // reduced height
     paddingHorizontal: 16,
     fontSize: 16,
@@ -469,7 +469,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
-    borderRadius: 6, // less rounded
+    borderRadius: 24,
     height: 48, // reduced height
     marginBottom: 24,
     paddingRight: 8, // slightly reduced right padding for eye icon
@@ -514,7 +514,7 @@ const styles = StyleSheet.create({
   // --- Buttons ---
   continueBtn: {
     height: 48, // reduced height
-    borderRadius: 6, // less rounded
+    borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 16,
@@ -549,7 +549,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#FFFFFF',
-    borderRadius: 6, // less rounded
+    borderRadius: 24,
     height: 48, // reduced height
     marginBottom: 16,
     shadowColor: '#000',
@@ -575,7 +575,7 @@ const styles = StyleSheet.create({
   socialBtn: {
     flex: 1,
     backgroundColor: '#FFFFFF',
-    borderRadius: 6, // less rounded
+    borderRadius: 24,
     height: 48, // reduced height
     alignItems: 'center',
     justifyContent: 'center',

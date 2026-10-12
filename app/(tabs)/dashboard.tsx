@@ -20,7 +20,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useAppStore } from '../../store/useAppStore';
+import { useAppStore, formatGradeDisplay } from '../../store/useAppStore';
 import { getDashboardData } from '../../services/firebase/firestore';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
@@ -743,7 +743,7 @@ export default function DashboardScreen() {
                     {child.name}
                   </Text>
                   <Text style={styles.childMeta}>
-                    {child.age ? `${child.age} yrs` : 'Age unknown'} • {child.grade ? (/^\d+$/.test(child.grade) ? `Grade ${child.grade}` : child.grade) : 'Grade unknown'}
+                    {child.age ? `${child.age} yrs` : 'Age unknown'} • {formatGradeDisplay(child.grade, child.age)}
                   </Text>
                 </View>
                 {child.id === currentChildId && (

@@ -97,7 +97,7 @@ export default function ASDResultScreen() {
   const [isLoading, setIsLoading] = useState(true);
 
   const result = latestResult as AsdIasqResult | undefined;
-  const isIasq = result?.disorder === 'asd' && result?.testType === 'ASD_SCREENING';
+  const isIasq = result?.disorder === 'asd';
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -402,7 +402,7 @@ const s = StyleSheet.create({
   /* CTA */
   cta: {
     backgroundColor: GREEN,
-    borderRadius: 18,
+    borderRadius: 24,
     height: 58,
     flexDirection: 'row',
     alignItems: 'center',

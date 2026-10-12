@@ -140,8 +140,8 @@ function StepChildDetails({
             onChangeText={(val) => {
               setAge(val);
               const numAge = parseInt(val, 10);
-              if (!isNaN(numAge) && numAge >= 6) {
-                setGrade(String(Math.max(1, numAge - 5)));
+              if (!isNaN(numAge) && numAge > 0) {
+                setGrade(numAge <= 5 ? 'Kindergarten / Grade 1' : String(Math.min(12, numAge - 5)));
               } else if (val === '') {
                 setGrade('');
               }
@@ -153,9 +153,8 @@ function StepChildDetails({
           <Text style={s.inputLabel}>Grade / Class{optText}</Text>
           <TextInput
             style={[s.input, grade ? { borderColor: BRAND_GREEN, borderWidth: 1 } : {}]}
-            placeholder="e.g. 3"
+            placeholder="Kindergarten / Grade 1"
             placeholderTextColor="#999"
-            keyboardType="numeric"
             value={grade}
             onChangeText={setGrade}
           />
@@ -600,7 +599,7 @@ const s = StyleSheet.create({
   },
   input: {
     backgroundColor: '#fff',
-    borderRadius: 6,
+    borderRadius: 24,
     height: 52,
     paddingHorizontal: 16,
     fontSize: 16,
@@ -696,7 +695,7 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#fff',
-    borderRadius: 6,
+    borderRadius: 24,
     height: 52,
     paddingHorizontal: 16,
     shadowColor: '#000',
@@ -827,7 +826,7 @@ const onbStyles = StyleSheet.create({
   },
   nextBtn: {
     backgroundColor: BRAND_GREEN,
-    borderRadius: 6,
+    borderRadius: 24,
     height: 52,
     alignItems: 'center',
     justifyContent: 'center',

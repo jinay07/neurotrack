@@ -517,7 +517,7 @@ const s = StyleSheet.create({
   /* CTA — matches ASD Done button */
   cta: {
     backgroundColor: GREEN,
-    borderRadius: 18,
+    borderRadius: 24,
     height: 58,
     flexDirection: 'row',
     alignItems: 'center',

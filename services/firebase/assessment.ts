@@ -28,7 +28,8 @@ export const createAdhdAssessment = async (
   age: number,
   grade: string,
   informantType: 'parent' | 'teacher' | 'parent+teacher',
-  questionnaireType: 'swan'
+  questionnaireType: 'swan',
+  childId?: string
 ): Promise<string> => {
   const colRef = collection(db, 'users', uid, 'assessments');
   
@@ -58,7 +59,8 @@ export const createAdhdAssessment = async (
   // Create the main assessment doc
   const ref = await addDoc(colRef, {
     ...baseAssessment,
-    informantType
+    informantType,
+    ...(childId ? { childId } : {}),
   });
   const assessmentId = ref.id;
 
@@ -241,7 +243,8 @@ export const completeWorkingMemoryTask = async (
 export const createAsdAssessment = async (
   uid: string,
   childAge: number,
-  informantType: 'parent' | 'caregiver'
+  informantType: 'parent' | 'caregiver',
+  childId?: string
 ) => {
   const colRef = collection(db, 'users', uid, 'assessments');
   
@@ -252,6 +255,7 @@ export const createAsdAssessment = async (
     instrument: 'IASQ',
     childAge,
     informantType,
+    ...(childId ? { childId } : {}),
     startedAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   };

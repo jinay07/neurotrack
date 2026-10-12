@@ -58,6 +58,26 @@ export function calculateStreakAndPoints(logs: ExerciseLog[]) {
   return { streak: currentActiveStreak, points, maxStreak };
 }
 
+export function formatGradeDisplay(grade?: string, age?: number): string {
+  if (typeof age === 'number' && age > 0 && age <= 5) {
+    return 'Kindergarten / Grade 1';
+  }
+  if (!grade) {
+    return 'Grade unknown';
+  }
+  const lower = grade.toLowerCase();
+  if (lower.includes('kindergarten') || lower === 'kg' || lower.includes('pre-k')) {
+    return 'Kindergarten / Grade 1';
+  }
+  if (/^\d+$/.test(grade)) {
+    if (grade === '1' && typeof age === 'number' && age <= 5) {
+      return 'Kindergarten / Grade 1';
+    }
+    return `Grade ${grade}`;
+  }
+  return grade;
+}
+
 interface AppState {
   // Auth
   user: User | null;

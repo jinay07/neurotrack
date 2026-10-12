@@ -45,7 +45,7 @@
       "source_file": "app/index.tsx",
       "source_location": "L1",
       "id": "app_index_tsx",
-      "community": 0,
+      "community": 1,
       "norm_label": "index.tsx"
     },
     {
@@ -54,17 +54,53 @@
       "source_file": "app/profile.tsx",
       "source_location": "L1",
       "id": "app_profile_tsx",
-      "community": 4,
+      "community": 2,
       "norm_label": "profile.tsx"
     },
     {
-      "label": "ProfileScreen()",
+      "label": "handleLogout()",
       "file_type": "code",
       "source_file": "app/profile.tsx",
-      "source_location": "L11",
-      "id": "app_profile_profilescreen",
-      "community": 4,
-      "norm_label": "profilescreen()"
+      "source_location": "L26",
+      "id": "app_profile_handlelogout",
+      "community": 2,
+      "norm_label": "handlelogout()"
+    },
+    {
+      "label": "getDisplayName()",
+      "file_type": "code",
+      "source_file": "app/profile.tsx",
+      "source_location": "L45",
+      "id": "app_profile_getdisplayname",
+      "community": 2,
+      "norm_label": "getdisplayname()"
+    },
+    {
+      "label": "handleSaveName()",
+      "file_type": "code",
+      "source_file": "app/profile.tsx",
+      "source_location": "L52",
+      "id": "app_profile_handlesavename",
+      "community": 2,
+      "norm_label": "handlesavename()"
+    },
+    {
+      "label": "handleAddChild()",
+      "file_type": "code",
+      "source_file": "app/profile.tsx",
+      "source_location": "L68",
+      "id": "app_profile_handleaddchild",
+      "community": 2,
+      "norm_label": "handleaddchild()"
+    },
+    {
+      "label": "handleRemoveChild()",
+      "file_type": "code",
+      "source_file": "app/profile.tsx",
+      "source_location": "L98",
+      "id": "app_profile_handleremovechild",
+      "community": 2,
+      "norm_label": "handleremovechild()"
     },
     {
       "label": "progress.tsx",
@@ -72,88 +108,88 @@
       "source_file": "app/progress.tsx",
       "source_location": "L1",
       "id": "app_progress_tsx",
-      "community": 15,
+      "community": 17,
       "norm_label": "progress.tsx"
     },
     {
       "label": "getTotalDays()",
       "file_type": "code",
       "source_file": "app/progress.tsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "id": "app_progress_gettotaldays",
-      "community": 15,
+      "community": 17,
       "norm_label": "gettotaldays()"
     },
     {
       "label": "getDayProgress()",
       "file_type": "code",
       "source_file": "app/progress.tsx",
-      "source_location": "L33",
+      "source_location": "L34",
       "id": "app_progress_getdayprogress",
-      "community": 15,
+      "community": 17,
       "norm_label": "getdayprogress()"
     },
     {
       "label": "getMetricSummary()",
       "file_type": "code",
       "source_file": "app/progress.tsx",
-      "source_location": "L62",
+      "source_location": "L63",
       "id": "app_progress_getmetricsummary",
-      "community": 15,
+      "community": 17,
       "norm_label": "getmetricsummary()"
     },
     {
       "label": "getRiskColors()",
       "file_type": "code",
       "source_file": "app/progress.tsx",
-      "source_location": "L72",
+      "source_location": "L77",
       "id": "app_progress_getriskcolors",
-      "community": 15,
+      "community": 17,
       "norm_label": "getriskcolors()"
     },
     {
       "label": "calculateProgress()",
       "file_type": "code",
       "source_file": "app/progress.tsx",
-      "source_location": "L78",
+      "source_location": "L83",
       "id": "app_progress_calculateprogress",
-      "community": 15,
+      "community": 17,
       "norm_label": "calculateprogress()"
     },
     {
       "label": "getProgressColor()",
       "file_type": "code",
       "source_file": "app/progress.tsx",
-      "source_location": "L86",
+      "source_location": "L91",
       "id": "app_progress_getprogresscolor",
-      "community": 15,
+      "community": 17,
       "norm_label": "getprogresscolor()"
     },
     {
       "label": "getSelectedDateLogs()",
       "file_type": "code",
       "source_file": "app/progress.tsx",
-      "source_location": "L92",
+      "source_location": "L97",
       "id": "app_progress_getselecteddatelogs",
-      "community": 15,
+      "community": 17,
       "norm_label": "getselecteddatelogs()"
     },
     {
       "label": "calculateDailyOverallProgress()",
       "file_type": "code",
       "source_file": "app/progress.tsx",
-      "source_location": "L97",
+      "source_location": "L102",
       "id": "app_progress_calculatedailyoverallprogress",
-      "community": 15,
+      "community": 17,
       "norm_label": "calculatedailyoverallprogress()"
     },
     {
       "label": "getDailyCategoryProgress()",
       "file_type": "code",
       "source_file": "app/progress.tsx",
-      "source_location": "L103",
+      "source_location": "L108",
       "id": "app_progress_getdailycategoryprogress",
-      "community": 15,
+      "community": 17,
       "norm_label": "getdailycategoryprogress()"
     },
     {
@@ -162,17 +198,8 @@
       "source_file": "app/_layout.tsx",
       "source_location": "L1",
       "id": "app_layout_tsx",
-      "community": 0,
+      "community": 1,
       "norm_label": "_layout.tsx"
-    },
-    {
-      "label": "RootLayout()",
-      "file_type": "code",
-      "source_file": "app/_layout.tsx",
-      "source_location": "L41",
-      "id": "app_layout_rootlayout",
-      "community": 0,
-      "norm_label": "rootlayout()"
     },
     {
       "label": "login.tsx",
@@ -180,97 +207,97 @@
       "source_file": "app/(auth)/login.tsx",
       "source_location": "L1",
       "id": "app_auth_login_tsx",
-      "community": 0,
+      "community": 1,
       "norm_label": "login.tsx"
     },
     {
       "label": "GoogleBrandIcon()",
       "file_type": "code",
       "source_file": "app/(auth)/login.tsx",
-      "source_location": "L23",
+      "source_location": "L24",
       "id": "auth_login_googlebrandicon",
-      "community": 0,
+      "community": 1,
       "norm_label": "googlebrandicon()"
     },
     {
       "label": "FacebookBrandIcon()",
       "file_type": "code",
       "source_file": "app/(auth)/login.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "id": "auth_login_facebookbrandicon",
-      "community": 0,
+      "community": 1,
       "norm_label": "facebookbrandicon()"
     },
     {
       "label": "handleToggleSignIn()",
       "file_type": "code",
       "source_file": "app/(auth)/login.tsx",
-      "source_location": "L59",
+      "source_location": "L60",
       "id": "auth_login_handletogglesignin",
-      "community": 0,
+      "community": 1,
       "norm_label": "handletogglesignin()"
     },
     {
       "label": "handlePhoneChange()",
       "file_type": "code",
       "source_file": "app/(auth)/login.tsx",
-      "source_location": "L74",
+      "source_location": "L75",
       "id": "auth_login_handlephonechange",
-      "community": 0,
+      "community": 1,
       "norm_label": "handlephonechange()"
     },
     {
       "label": "handleEmailChange()",
       "file_type": "code",
       "source_file": "app/(auth)/login.tsx",
-      "source_location": "L84",
+      "source_location": "L85",
       "id": "auth_login_handleemailchange",
-      "community": 0,
+      "community": 1,
       "norm_label": "handleemailchange()"
     },
     {
       "label": "handlePasswordChange()",
       "file_type": "code",
       "source_file": "app/(auth)/login.tsx",
-      "source_location": "L93",
+      "source_location": "L94",
       "id": "auth_login_handlepasswordchange",
-      "community": 0,
+      "community": 1,
       "norm_label": "handlepasswordchange()"
     },
     {
       "label": "handleEmailContinue()",
       "file_type": "code",
       "source_file": "app/(auth)/login.tsx",
-      "source_location": "L110",
+      "source_location": "L111",
       "id": "auth_login_handleemailcontinue",
-      "community": 0,
+      "community": 1,
       "norm_label": "handleemailcontinue()"
     },
     {
       "label": "handleForgotPassword()",
       "file_type": "code",
       "source_file": "app/(auth)/login.tsx",
-      "source_location": "L143",
+      "source_location": "L144",
       "id": "auth_login_handleforgotpassword",
-      "community": 0,
+      "community": 1,
       "norm_label": "handleforgotpassword()"
     },
     {
       "label": "handlePhoneContinue()",
       "file_type": "code",
       "source_file": "app/(auth)/login.tsx",
-      "source_location": "L173",
+      "source_location": "L174",
       "id": "auth_login_handlephonecontinue",
-      "community": 0,
+      "community": 1,
       "norm_label": "handlephonecontinue()"
     },
     {
       "label": "handleGoogleLogin()",
       "file_type": "code",
       "source_file": "app/(auth)/login.tsx",
-      "source_location": "L181",
+      "source_location": "L182",
       "id": "auth_login_handlegooglelogin",
-      "community": 0,
+      "community": 1,
       "norm_label": "handlegooglelogin()"
     },
     {
@@ -279,7 +306,7 @@
       "source_file": "app/(auth)/onboarding.tsx",
       "source_location": "L1",
       "id": "app_auth_onboarding_tsx",
-      "community": 4,
+      "community": 2,
       "norm_label": "onboarding.tsx"
     },
     {
@@ -288,7 +315,7 @@
       "source_file": "app/(auth)/onboarding.tsx",
       "source_location": "L203",
       "id": "auth_onboarding_toggle",
-      "community": 4,
+      "community": 2,
       "norm_label": "toggle()"
     },
     {
@@ -297,7 +324,7 @@
       "source_file": "app/(auth)/onboarding.tsx",
       "source_location": "L380",
       "id": "auth_onboarding_validatestep",
-      "community": 4,
+      "community": 2,
       "norm_label": "validatestep()"
     },
     {
@@ -306,7 +333,7 @@
       "source_file": "app/(auth)/onboarding.tsx",
       "source_location": "L430",
       "id": "auth_onboarding_handlenext",
-      "community": 4,
+      "community": 2,
       "norm_label": "handlenext()"
     },
     {
@@ -315,7 +342,7 @@
       "source_file": "app/(auth)/onboarding.tsx",
       "source_location": "L439",
       "id": "auth_onboarding_handlefinish",
-      "community": 4,
+      "community": 2,
       "norm_label": "handlefinish()"
     },
     {
@@ -324,7 +351,7 @@
       "source_file": "app/(auth)/profile-setup.tsx",
       "source_location": "L1",
       "id": "app_auth_profile_setup_tsx",
-      "community": 4,
+      "community": 2,
       "norm_label": "profile-setup.tsx"
     },
     {
@@ -333,7 +360,7 @@
       "source_file": "app/(auth)/profile-setup.tsx",
       "source_location": "L18",
       "id": "auth_profile_setup_handlesave",
-      "community": 4,
+      "community": 2,
       "norm_label": "handlesave()"
     },
     {
@@ -342,43 +369,43 @@
       "source_file": "app/(auth)/signup.tsx",
       "source_location": "L1",
       "id": "app_auth_signup_tsx",
-      "community": 0,
+      "community": 1,
       "norm_label": "signup.tsx"
     },
     {
       "label": "handleEmailChange()",
       "file_type": "code",
       "source_file": "app/(auth)/signup.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "id": "auth_signup_handleemailchange",
-      "community": 0,
+      "community": 1,
       "norm_label": "handleemailchange()"
     },
     {
       "label": "handlePasswordChange()",
       "file_type": "code",
       "source_file": "app/(auth)/signup.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "id": "auth_signup_handlepasswordchange",
-      "community": 0,
+      "community": 1,
       "norm_label": "handlepasswordchange()"
     },
     {
       "label": "handleSignup()",
       "file_type": "code",
       "source_file": "app/(auth)/signup.tsx",
-      "source_location": "L54",
+      "source_location": "L55",
       "id": "auth_signup_handlesignup",
-      "community": 0,
+      "community": 1,
       "norm_label": "handlesignup()"
     },
     {
       "label": "handleGoogleSignup()",
       "file_type": "code",
       "source_file": "app/(auth)/signup.tsx",
-      "source_location": "L70",
+      "source_location": "L71",
       "id": "auth_signup_handlegooglesignup",
-      "community": 0,
+      "community": 1,
       "norm_label": "handlegooglesignup()"
     },
     {
@@ -405,7 +432,7 @@
       "source_file": "app/(tabs)/add.tsx",
       "source_location": "L1",
       "id": "app_tabs_add_tsx",
-      "community": 18,
+      "community": 19,
       "norm_label": "add.tsx"
     },
     {
@@ -414,7 +441,7 @@
       "source_file": "app/(tabs)/add.tsx",
       "source_location": "L58",
       "id": "tabs_add_closesheet",
-      "community": 18,
+      "community": 19,
       "norm_label": "closesheet()"
     },
     {
@@ -423,7 +450,7 @@
       "source_file": "app/(tabs)/add.tsx",
       "source_location": "L69",
       "id": "tabs_add_handleactionpress",
-      "community": 18,
+      "community": 19,
       "norm_label": "handleactionpress()"
     },
     {
@@ -457,7 +484,7 @@
       "label": "loadData()",
       "file_type": "code",
       "source_file": "app/(tabs)/dashboard.tsx",
-      "source_location": "L241",
+      "source_location": "L262",
       "id": "tabs_dashboard_loaddata",
       "community": 6,
       "norm_label": "loaddata()"
@@ -466,7 +493,7 @@
       "label": "onRefresh()",
       "file_type": "code",
       "source_file": "app/(tabs)/dashboard.tsx",
-      "source_location": "L278",
+      "source_location": "L299",
       "id": "tabs_dashboard_onrefresh",
       "community": 6,
       "norm_label": "onrefresh()"
@@ -475,7 +502,7 @@
       "label": "getCatProgress()",
       "file_type": "code",
       "source_file": "app/(tabs)/dashboard.tsx",
-      "source_location": "L309",
+      "source_location": "L330",
       "id": "tabs_dashboard_getcatprogress",
       "community": 6,
       "norm_label": "getcatprogress()"
@@ -484,7 +511,7 @@
       "label": "getProgressColor()",
       "file_type": "code",
       "source_file": "app/(tabs)/dashboard.tsx",
-      "source_location": "L313",
+      "source_location": "L334",
       "id": "tabs_dashboard_getprogresscolor",
       "community": 6,
       "norm_label": "getprogresscolor()"
@@ -513,7 +540,7 @@
       "source_file": "app/(tabs)/streaks.tsx",
       "source_location": "L1",
       "id": "app_tabs_streaks_tsx",
-      "community": 4,
+      "community": 2,
       "norm_label": "streaks.tsx"
     },
     {
@@ -522,7 +549,7 @@
       "source_file": "app/(tabs)/streaks.tsx",
       "source_location": "L26",
       "id": "tabs_streaks_getdaysincurrentmonth",
-      "community": 4,
+      "community": 2,
       "norm_label": "getdaysincurrentmonth()"
     },
     {
@@ -531,7 +558,7 @@
       "source_file": "app/(tabs)/streaks.tsx",
       "source_location": "L31",
       "id": "tabs_streaks_builddayslist",
-      "community": 4,
+      "community": 2,
       "norm_label": "builddayslist()"
     },
     {
@@ -540,7 +567,7 @@
       "source_file": "app/(tabs)/streaks.tsx",
       "source_location": "L90",
       "id": "tabs_streaks_arcbase",
-      "community": 4,
+      "community": 2,
       "norm_label": "arcbase()"
     },
     {
@@ -549,7 +576,7 @@
       "source_file": "app/(tabs)/streaks.tsx",
       "source_location": "L339",
       "id": "tabs_streaks_scrolltotop",
-      "community": 4,
+      "community": 2,
       "norm_label": "scrolltotop()"
     },
     {
@@ -558,8 +585,35 @@
       "source_file": "app/(tabs)/tests.tsx",
       "source_location": "L1",
       "id": "app_tabs_tests_tsx",
-      "community": 7,
+      "community": 16,
       "norm_label": "tests.tsx"
+    },
+    {
+      "label": "handleTestPress()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/tests.tsx",
+      "source_location": "L94",
+      "id": "tabs_tests_handletestpress",
+      "community": 16,
+      "norm_label": "handletestpress()"
+    },
+    {
+      "label": "proceedWithTest()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/tests.tsx",
+      "source_location": "L103",
+      "id": "tabs_tests_proceedwithtest",
+      "community": 16,
+      "norm_label": "proceedwithtest()"
+    },
+    {
+      "label": "handleChildSelect()",
+      "file_type": "code",
+      "source_file": "app/(tabs)/tests.tsx",
+      "source_location": "L109",
+      "id": "tabs_tests_handlechildselect",
+      "community": 16,
+      "norm_label": "handlechildselect()"
     },
     {
       "label": "_layout.tsx",
@@ -580,58 +634,31 @@
       "norm_label": "tablayout()"
     },
     {
+      "label": "adhd.tsx",
+      "file_type": "code",
+      "source_file": "app/results/adhd.tsx",
+      "source_location": "L1",
+      "id": "app_results_adhd_tsx",
+      "community": 28,
+      "norm_label": "adhd.tsx"
+    },
+    {
       "label": "asd.tsx",
       "file_type": "code",
       "source_file": "app/results/asd.tsx",
       "source_location": "L1",
       "id": "app_results_asd_tsx",
-      "community": 28,
+      "community": 29,
       "norm_label": "asd.tsx"
     },
     {
-      "label": "[disorder].tsx",
+      "label": "dysgraphia.tsx",
       "file_type": "code",
-      "source_file": "app/results/[disorder].tsx",
+      "source_file": "app/results/dysgraphia.tsx",
       "source_location": "L1",
-      "id": "app_results_disorder_tsx",
-      "community": 2,
-      "norm_label": "[disorder].tsx"
-    },
-    {
-      "label": "fetchExplanation()",
-      "file_type": "code",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L45",
-      "id": "results_disorder_fetchexplanation",
-      "community": 2,
-      "norm_label": "fetchexplanation()"
-    },
-    {
-      "label": "handleSaveAndContinue()",
-      "file_type": "code",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L63",
-      "id": "results_disorder_handlesaveandcontinue",
-      "community": 2,
-      "norm_label": "handlesaveandcontinue()"
-    },
-    {
-      "label": "getMetricCards()",
-      "file_type": "code",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L80",
-      "id": "results_disorder_getmetriccards",
-      "community": 2,
-      "norm_label": "getmetriccards()"
-    },
-    {
-      "label": "getInsightsList()",
-      "file_type": "code",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L98",
-      "id": "results_disorder_getinsightslist",
-      "community": 2,
-      "norm_label": "getinsightslist()"
+      "id": "app_results_dysgraphia_tsx",
+      "community": 30,
+      "norm_label": "dysgraphia.tsx"
     },
     {
       "label": "adhd.tsx",
@@ -639,7 +666,7 @@
       "source_file": "app/tests/adhd.tsx",
       "source_location": "L1",
       "id": "app_tests_adhd_tsx",
-      "community": 10,
+      "community": 9,
       "norm_label": "adhd.tsx"
     },
     {
@@ -648,7 +675,7 @@
       "source_file": "app/tests/adhd.tsx",
       "source_location": "L34",
       "id": "tests_adhd_handlestart",
-      "community": 10,
+      "community": 9,
       "norm_label": "handlestart()"
     },
     {
@@ -657,7 +684,7 @@
       "source_file": "app/tests/adhd.tsx",
       "source_location": "L38",
       "id": "tests_adhd_handleinformantselection",
-      "community": 10,
+      "community": 9,
       "norm_label": "handleinformantselection()"
     },
     {
@@ -666,7 +693,7 @@
       "source_file": "app/tests/asd.tsx",
       "source_location": "L1",
       "id": "app_tests_asd_tsx",
-      "community": 12,
+      "community": 13,
       "norm_label": "asd.tsx"
     },
     {
@@ -675,7 +702,7 @@
       "source_file": "app/tests/asd.tsx",
       "source_location": "L31",
       "id": "tests_asd_handlestart",
-      "community": 12,
+      "community": 13,
       "norm_label": "handlestart()"
     },
     {
@@ -684,7 +711,7 @@
       "source_file": "app/tests/asd.tsx",
       "source_location": "L35",
       "id": "tests_asd_handleinformantselection",
-      "community": 12,
+      "community": 13,
       "norm_label": "handleinformantselection()"
     },
     {
@@ -693,43 +720,43 @@
       "source_file": "app/tests/dysgraphia.tsx",
       "source_location": "L1",
       "id": "app_tests_dysgraphia_tsx",
-      "community": 7,
+      "community": 11,
       "norm_label": "dysgraphia.tsx"
     },
     {
       "label": "pickImage()",
       "file_type": "code",
       "source_file": "app/tests/dysgraphia.tsx",
-      "source_location": "L26",
+      "source_location": "L31",
       "id": "tests_dysgraphia_pickimage",
-      "community": 7,
+      "community": 11,
       "norm_label": "pickimage()"
     },
     {
       "label": "takePhoto()",
       "file_type": "code",
       "source_file": "app/tests/dysgraphia.tsx",
-      "source_location": "L38",
+      "source_location": "L43",
       "id": "tests_dysgraphia_takephoto",
-      "community": 7,
+      "community": 11,
       "norm_label": "takephoto()"
     },
     {
       "label": "handleAnalyze()",
       "file_type": "code",
       "source_file": "app/tests/dysgraphia.tsx",
-      "source_location": "L54",
+      "source_location": "L59",
       "id": "tests_dysgraphia_handleanalyze",
-      "community": 7,
+      "community": 11,
       "norm_label": "handleanalyze()"
     },
     {
       "label": "handleBack()",
       "file_type": "code",
       "source_file": "app/tests/dysgraphia.tsx",
-      "source_location": "L131",
+      "source_location": "L153",
       "id": "tests_dysgraphia_handleback",
-      "community": 7,
+      "community": 11,
       "norm_label": "handleback()"
     },
     {
@@ -738,25 +765,25 @@
       "source_file": "app/tests/dyslexia.tsx",
       "source_location": "L1",
       "id": "app_tests_dyslexia_tsx",
-      "community": 2,
+      "community": 3,
       "norm_label": "dyslexia.tsx"
     },
     {
       "label": "handleStart()",
       "file_type": "code",
       "source_file": "app/tests/dyslexia.tsx",
-      "source_location": "L24",
+      "source_location": "L27",
       "id": "tests_dyslexia_handlestart",
-      "community": 2,
+      "community": 3,
       "norm_label": "handlestart()"
     },
     {
       "label": "handleBack()",
       "file_type": "code",
       "source_file": "app/tests/dyslexia.tsx",
-      "source_location": "L40",
+      "source_location": "L43",
       "id": "tests_dyslexia_handleback",
-      "community": 2,
+      "community": 3,
       "norm_label": "handleback()"
     },
     {
@@ -765,7 +792,7 @@
       "source_file": "app/tests/adhd/attention.tsx",
       "source_location": "L1",
       "id": "app_tests_adhd_attention_tsx",
-      "community": 3,
+      "community": 5,
       "norm_label": "attention.tsx"
     },
     {
@@ -774,7 +801,7 @@
       "source_file": "app/tests/adhd/attention.tsx",
       "source_location": "L98",
       "id": "adhd_attention_loop",
-      "community": 3,
+      "community": 5,
       "norm_label": "loop()"
     },
     {
@@ -783,79 +810,79 @@
       "source_file": "app/tests/adhd/attention.tsx",
       "source_location": "L233",
       "id": "adhd_attention_loadconfig",
-      "community": 3,
+      "community": 5,
       "norm_label": "loadconfig()"
     },
     {
       "label": "playGameSound()",
       "file_type": "code",
       "source_file": "app/tests/adhd/attention.tsx",
-      "source_location": "L355",
+      "source_location": "L356",
       "id": "adhd_attention_playgamesound",
-      "community": 3,
+      "community": 5,
       "norm_label": "playgamesound()"
     },
     {
       "label": "runPracticeTrial()",
       "file_type": "code",
       "source_file": "app/tests/adhd/attention.tsx",
-      "source_location": "L441",
+      "source_location": "L442",
       "id": "adhd_attention_runpracticetrial",
-      "community": 3,
+      "community": 5,
       "norm_label": "runpracticetrial()"
     },
     {
       "label": "handlePracticeTap()",
       "file_type": "code",
       "source_file": "app/tests/adhd/attention.tsx",
-      "source_location": "L461",
+      "source_location": "L462",
       "id": "adhd_attention_handlepracticetap",
-      "community": 3,
+      "community": 5,
       "norm_label": "handlepracticetap()"
     },
     {
       "label": "showPracticeFB()",
       "file_type": "code",
       "source_file": "app/tests/adhd/attention.tsx",
-      "source_location": "L477",
+      "source_location": "L478",
       "id": "adhd_attention_showpracticefb",
-      "community": 3,
+      "community": 5,
       "norm_label": "showpracticefb()"
     },
     {
       "label": "runActualTrial()",
       "file_type": "code",
       "source_file": "app/tests/adhd/attention.tsx",
-      "source_location": "L489",
+      "source_location": "L490",
       "id": "adhd_attention_runactualtrial",
-      "community": 3,
+      "community": 5,
       "norm_label": "runactualtrial()"
     },
     {
       "label": "handleTaskTap()",
       "file_type": "code",
       "source_file": "app/tests/adhd/attention.tsx",
-      "source_location": "L512",
+      "source_location": "L513",
       "id": "adhd_attention_handletasktap",
-      "community": 3,
+      "community": 5,
       "norm_label": "handletasktap()"
     },
     {
       "label": "handleTaskComplete()",
       "file_type": "code",
       "source_file": "app/tests/adhd/attention.tsx",
-      "source_location": "L529",
+      "source_location": "L530",
       "id": "adhd_attention_handletaskcomplete",
-      "community": 3,
+      "community": 5,
       "norm_label": "handletaskcomplete()"
     },
     {
       "label": "handleBeginTask()",
       "file_type": "code",
       "source_file": "app/tests/adhd/attention.tsx",
-      "source_location": "L540",
+      "source_location": "L541",
       "id": "adhd_attention_handlebegintask",
-      "community": 3,
+      "community": 5,
       "norm_label": "handlebegintask()"
     },
     {
@@ -864,7 +891,7 @@
       "source_file": "app/tests/adhd/completion.tsx",
       "source_location": "L1",
       "id": "app_tests_adhd_completion_tsx",
-      "community": 23,
+      "community": 22,
       "norm_label": "completion.tsx"
     },
     {
@@ -873,7 +900,7 @@
       "source_file": "app/tests/adhd/intermediate.tsx",
       "source_location": "L1",
       "id": "app_tests_adhd_intermediate_tsx",
-      "community": 29,
+      "community": 31,
       "norm_label": "intermediate.tsx"
     },
     {
@@ -882,7 +909,7 @@
       "source_file": "app/tests/adhd/questionnaire.tsx",
       "source_location": "L1",
       "id": "app_tests_adhd_questionnaire_tsx",
-      "community": 9,
+      "community": 8,
       "norm_label": "questionnaire.tsx"
     },
     {
@@ -891,7 +918,7 @@
       "source_file": "app/tests/adhd/questionnaire.tsx",
       "source_location": "L30",
       "id": "adhd_questionnaire_useoptionscaleanims",
-      "community": 9,
+      "community": 8,
       "norm_label": "useoptionscaleanims()"
     },
     {
@@ -900,7 +927,7 @@
       "source_file": "app/tests/adhd/questionnaire.tsx",
       "source_location": "L62",
       "id": "adhd_questionnaire_animatein",
-      "community": 9,
+      "community": 8,
       "norm_label": "animatein()"
     },
     {
@@ -909,7 +936,7 @@
       "source_file": "app/tests/adhd/questionnaire.tsx",
       "source_location": "L82",
       "id": "adhd_questionnaire_animateprogress",
-      "community": 9,
+      "community": 8,
       "norm_label": "animateprogress()"
     },
     {
@@ -918,7 +945,7 @@
       "source_file": "app/tests/adhd/questionnaire.tsx",
       "source_location": "L91",
       "id": "adhd_questionnaire_bouncetap",
-      "community": 9,
+      "community": 8,
       "norm_label": "bouncetap()"
     },
     {
@@ -927,7 +954,7 @@
       "source_file": "app/tests/adhd/questionnaire.tsx",
       "source_location": "L130",
       "id": "adhd_questionnaire_navigateto",
-      "community": 9,
+      "community": 8,
       "norm_label": "navigateto()"
     },
     {
@@ -936,7 +963,7 @@
       "source_file": "app/tests/adhd/questionnaire.tsx",
       "source_location": "L148",
       "id": "adhd_questionnaire_handleselect",
-      "community": 9,
+      "community": 8,
       "norm_label": "handleselect()"
     },
     {
@@ -945,7 +972,7 @@
       "source_file": "app/tests/adhd/questionnaire.tsx",
       "source_location": "L153",
       "id": "adhd_questionnaire_handleback",
-      "community": 9,
+      "community": 8,
       "norm_label": "handleback()"
     },
     {
@@ -954,7 +981,7 @@
       "source_file": "app/tests/adhd/questionnaire.tsx",
       "source_location": "L158",
       "id": "adhd_questionnaire_handlenext",
-      "community": 9,
+      "community": 8,
       "norm_label": "handlenext()"
     },
     {
@@ -963,7 +990,7 @@
       "source_file": "app/tests/adhd/questionnaire.tsx",
       "source_location": "L167",
       "id": "adhd_questionnaire_handlefinish",
-      "community": 9,
+      "community": 8,
       "norm_label": "handlefinish()"
     },
     {
@@ -972,7 +999,7 @@
       "source_file": "app/tests/adhd/working-memory.tsx",
       "source_location": "L1",
       "id": "app_tests_adhd_working_memory_tsx",
-      "community": 5,
+      "community": 4,
       "norm_label": "working-memory.tsx"
     },
     {
@@ -981,7 +1008,7 @@
       "source_file": "app/tests/adhd/working-memory.tsx",
       "source_location": "L115",
       "id": "adhd_working_memory_loadconfig",
-      "community": 5,
+      "community": 4,
       "norm_label": "loadconfig()"
     },
     {
@@ -990,7 +1017,7 @@
       "source_file": "app/tests/adhd/working-memory.tsx",
       "source_location": "L160",
       "id": "adhd_working_memory_clearplaybacktimers",
-      "community": 5,
+      "community": 4,
       "norm_label": "clearplaybacktimers()"
     },
     {
@@ -999,88 +1026,88 @@
       "source_file": "app/tests/adhd/working-memory.tsx",
       "source_location": "L181",
       "id": "adhd_working_memory_fadeaudiovolume",
-      "community": 5,
+      "community": 4,
       "norm_label": "fadeaudiovolume()"
     },
     {
       "label": "playGameSound()",
       "file_type": "code",
       "source_file": "app/tests/adhd/working-memory.tsx",
-      "source_location": "L246",
+      "source_location": "L247",
       "id": "adhd_working_memory_playgamesound",
-      "community": 5,
+      "community": 4,
       "norm_label": "playgamesound()"
     },
     {
       "label": "startRound()",
       "file_type": "code",
       "source_file": "app/tests/adhd/working-memory.tsx",
-      "source_location": "L256",
+      "source_location": "L257",
       "id": "adhd_working_memory_startround",
-      "community": 5,
+      "community": 4,
       "norm_label": "startround()"
     },
     {
       "label": "playSequence()",
       "file_type": "code",
       "source_file": "app/tests/adhd/working-memory.tsx",
-      "source_location": "L279",
+      "source_location": "L280",
       "id": "adhd_working_memory_playsequence",
-      "community": 5,
+      "community": 4,
       "norm_label": "playsequence()"
     },
     {
       "label": "handlePadTap()",
       "file_type": "code",
       "source_file": "app/tests/adhd/working-memory.tsx",
-      "source_location": "L309",
+      "source_location": "L310",
       "id": "adhd_working_memory_handlepadtap",
-      "community": 5,
+      "community": 4,
       "norm_label": "handlepadtap()"
     },
     {
       "label": "endRound()",
       "file_type": "code",
       "source_file": "app/tests/adhd/working-memory.tsx",
-      "source_location": "L352",
+      "source_location": "L353",
       "id": "adhd_working_memory_endround",
-      "community": 5,
+      "community": 4,
       "norm_label": "endround()"
     },
     {
       "label": "showPracticeFeedbackBubble()",
       "file_type": "code",
       "source_file": "app/tests/adhd/working-memory.tsx",
-      "source_location": "L425",
+      "source_location": "L426",
       "id": "adhd_working_memory_showpracticefeedbackbubble",
-      "community": 5,
+      "community": 4,
       "norm_label": "showpracticefeedbackbubble()"
     },
     {
       "label": "runCountdown()",
       "file_type": "code",
       "source_file": "app/tests/adhd/working-memory.tsx",
-      "source_location": "L435",
+      "source_location": "L436",
       "id": "adhd_working_memory_runcountdown",
-      "community": 5,
+      "community": 4,
       "norm_label": "runcountdown()"
     },
     {
       "label": "handleCompleteTask()",
       "file_type": "code",
       "source_file": "app/tests/adhd/working-memory.tsx",
-      "source_location": "L463",
+      "source_location": "L464",
       "id": "adhd_working_memory_handlecompletetask",
-      "community": 5,
+      "community": 4,
       "norm_label": "handlecompletetask()"
     },
     {
       "label": "handleBeginTask()",
       "file_type": "code",
       "source_file": "app/tests/adhd/working-memory.tsx",
-      "source_location": "L476",
+      "source_location": "L477",
       "id": "adhd_working_memory_handlebegintask",
-      "community": 5,
+      "community": 4,
       "norm_label": "handlebegintask()"
     },
     {
@@ -1089,7 +1116,7 @@
       "source_file": "app/tests/asd/completion.tsx",
       "source_location": "L1",
       "id": "app_tests_asd_completion_tsx",
-      "community": 22,
+      "community": 23,
       "norm_label": "completion.tsx"
     },
     {
@@ -1098,7 +1125,7 @@
       "source_file": "app/tests/asd/completion.tsx",
       "source_location": "L22",
       "id": "asd_completion_finalize",
-      "community": 22,
+      "community": 23,
       "norm_label": "finalize()"
     },
     {
@@ -1107,7 +1134,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L1",
       "id": "app_tests_asd_developmental_history_tsx",
-      "community": 11,
+      "community": 10,
       "norm_label": "developmental-history.tsx"
     },
     {
@@ -1116,7 +1143,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L82",
       "id": "asd_developmental_history_useoptionscaleanims",
-      "community": 11,
+      "community": 10,
       "norm_label": "useoptionscaleanims()"
     },
     {
@@ -1125,7 +1152,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L110",
       "id": "asd_developmental_history_animatein",
-      "community": 11,
+      "community": 10,
       "norm_label": "animatein()"
     },
     {
@@ -1134,7 +1161,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L130",
       "id": "asd_developmental_history_animateprogress",
-      "community": 11,
+      "community": 10,
       "norm_label": "animateprogress()"
     },
     {
@@ -1143,7 +1170,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L139",
       "id": "asd_developmental_history_bouncetap",
-      "community": 11,
+      "community": 10,
       "norm_label": "bouncetap()"
     },
     {
@@ -1152,7 +1179,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L146",
       "id": "asd_developmental_history_navigateto",
-      "community": 11,
+      "community": 10,
       "norm_label": "navigateto()"
     },
     {
@@ -1161,7 +1188,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L161",
       "id": "asd_developmental_history_handleselect",
-      "community": 11,
+      "community": 10,
       "norm_label": "handleselect()"
     },
     {
@@ -1170,7 +1197,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L200",
       "id": "asd_developmental_history_handletextchange",
-      "community": 11,
+      "community": 10,
       "norm_label": "handletextchange()"
     },
     {
@@ -1179,7 +1206,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L204",
       "id": "asd_developmental_history_handleselectdiagnosis",
-      "community": 11,
+      "community": 10,
       "norm_label": "handleselectdiagnosis()"
     },
     {
@@ -1188,7 +1215,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L225",
       "id": "asd_developmental_history_iscurrentanswered",
-      "community": 11,
+      "community": 10,
       "norm_label": "iscurrentanswered()"
     },
     {
@@ -1197,7 +1224,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L258",
       "id": "asd_developmental_history_handleback",
-      "community": 11,
+      "community": 10,
       "norm_label": "handleback()"
     },
     {
@@ -1206,7 +1233,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L263",
       "id": "asd_developmental_history_handlenext",
-      "community": 11,
+      "community": 10,
       "norm_label": "handlenext()"
     },
     {
@@ -1215,7 +1242,7 @@
       "source_file": "app/tests/asd/developmental-history.tsx",
       "source_location": "L272",
       "id": "asd_developmental_history_handlefinish",
-      "community": 11,
+      "community": 10,
       "norm_label": "handlefinish()"
     },
     {
@@ -1224,7 +1251,7 @@
       "source_file": "app/tests/asd/functioning-intro.tsx",
       "source_location": "L1",
       "id": "app_tests_asd_functioning_intro_tsx",
-      "community": 7,
+      "community": 16,
       "norm_label": "functioning-intro.tsx"
     },
     {
@@ -1233,7 +1260,7 @@
       "source_file": "app/tests/asd/functioning-intro.tsx",
       "source_location": "L24",
       "id": "asd_functioning_intro_handlestart",
-      "community": 7,
+      "community": 16,
       "norm_label": "handlestart()"
     },
     {
@@ -1242,7 +1269,7 @@
       "source_file": "app/tests/asd/functioning.tsx",
       "source_location": "L1",
       "id": "app_tests_asd_functioning_tsx",
-      "community": 13,
+      "community": 14,
       "norm_label": "functioning.tsx"
     },
     {
@@ -1251,7 +1278,7 @@
       "source_file": "app/tests/asd/functioning.tsx",
       "source_location": "L63",
       "id": "asd_functioning_useoptionscaleanims",
-      "community": 13,
+      "community": 14,
       "norm_label": "useoptionscaleanims()"
     },
     {
@@ -1260,7 +1287,7 @@
       "source_file": "app/tests/asd/functioning.tsx",
       "source_location": "L89",
       "id": "asd_functioning_animatein",
-      "community": 13,
+      "community": 14,
       "norm_label": "animatein()"
     },
     {
@@ -1269,7 +1296,7 @@
       "source_file": "app/tests/asd/functioning.tsx",
       "source_location": "L109",
       "id": "asd_functioning_animateprogress",
-      "community": 13,
+      "community": 14,
       "norm_label": "animateprogress()"
     },
     {
@@ -1278,7 +1305,7 @@
       "source_file": "app/tests/asd/functioning.tsx",
       "source_location": "L118",
       "id": "asd_functioning_bouncetap",
-      "community": 13,
+      "community": 14,
       "norm_label": "bouncetap()"
     },
     {
@@ -1287,7 +1314,7 @@
       "source_file": "app/tests/asd/functioning.tsx",
       "source_location": "L158",
       "id": "asd_functioning_navigateto",
-      "community": 13,
+      "community": 14,
       "norm_label": "navigateto()"
     },
     {
@@ -1296,7 +1323,7 @@
       "source_file": "app/tests/asd/functioning.tsx",
       "source_location": "L173",
       "id": "asd_functioning_handleselect",
-      "community": 13,
+      "community": 14,
       "norm_label": "handleselect()"
     },
     {
@@ -1305,7 +1332,7 @@
       "source_file": "app/tests/asd/functioning.tsx",
       "source_location": "L178",
       "id": "asd_functioning_iscurrentanswered",
-      "community": 13,
+      "community": 14,
       "norm_label": "iscurrentanswered()"
     },
     {
@@ -1314,7 +1341,7 @@
       "source_file": "app/tests/asd/functioning.tsx",
       "source_location": "L183",
       "id": "asd_functioning_handleback",
-      "community": 13,
+      "community": 14,
       "norm_label": "handleback()"
     },
     {
@@ -1323,7 +1350,7 @@
       "source_file": "app/tests/asd/functioning.tsx",
       "source_location": "L188",
       "id": "asd_functioning_handlenext",
-      "community": 13,
+      "community": 14,
       "norm_label": "handlenext()"
     },
     {
@@ -1332,7 +1359,7 @@
       "source_file": "app/tests/asd/functioning.tsx",
       "source_location": "L197",
       "id": "asd_functioning_handlefinish",
-      "community": 13,
+      "community": 14,
       "norm_label": "handlefinish()"
     },
     {
@@ -1341,7 +1368,7 @@
       "source_file": "app/tests/asd/iasq-intro.tsx",
       "source_location": "L1",
       "id": "app_tests_asd_iasq_intro_tsx",
-      "community": 7,
+      "community": 16,
       "norm_label": "iasq-intro.tsx"
     },
     {
@@ -1350,7 +1377,7 @@
       "source_file": "app/tests/asd/iasq-intro.tsx",
       "source_location": "L24",
       "id": "asd_iasq_intro_handlestart",
-      "community": 7,
+      "community": 16,
       "norm_label": "handlestart()"
     },
     {
@@ -1359,7 +1386,7 @@
       "source_file": "app/tests/asd/questionnaire.tsx",
       "source_location": "L1",
       "id": "app_tests_asd_questionnaire_tsx",
-      "community": 14,
+      "community": 15,
       "norm_label": "questionnaire.tsx"
     },
     {
@@ -1368,7 +1395,7 @@
       "source_file": "app/tests/asd/questionnaire.tsx",
       "source_location": "L28",
       "id": "asd_questionnaire_useoptionscaleanims",
-      "community": 14,
+      "community": 15,
       "norm_label": "useoptionscaleanims()"
     },
     {
@@ -1377,7 +1404,7 @@
       "source_file": "app/tests/asd/questionnaire.tsx",
       "source_location": "L51",
       "id": "asd_questionnaire_animatein",
-      "community": 14,
+      "community": 15,
       "norm_label": "animatein()"
     },
     {
@@ -1386,7 +1413,7 @@
       "source_file": "app/tests/asd/questionnaire.tsx",
       "source_location": "L71",
       "id": "asd_questionnaire_animateprogress",
-      "community": 14,
+      "community": 15,
       "norm_label": "animateprogress()"
     },
     {
@@ -1395,7 +1422,7 @@
       "source_file": "app/tests/asd/questionnaire.tsx",
       "source_location": "L80",
       "id": "asd_questionnaire_bouncetap",
-      "community": 14,
+      "community": 15,
       "norm_label": "bouncetap()"
     },
     {
@@ -1404,7 +1431,7 @@
       "source_file": "app/tests/asd/questionnaire.tsx",
       "source_location": "L114",
       "id": "asd_questionnaire_navigateto",
-      "community": 14,
+      "community": 15,
       "norm_label": "navigateto()"
     },
     {
@@ -1413,7 +1440,7 @@
       "source_file": "app/tests/asd/questionnaire.tsx",
       "source_location": "L131",
       "id": "asd_questionnaire_handleselect",
-      "community": 14,
+      "community": 15,
       "norm_label": "handleselect()"
     },
     {
@@ -1422,7 +1449,7 @@
       "source_file": "app/tests/asd/questionnaire.tsx",
       "source_location": "L136",
       "id": "asd_questionnaire_handleback",
-      "community": 14,
+      "community": 15,
       "norm_label": "handleback()"
     },
     {
@@ -1431,7 +1458,7 @@
       "source_file": "app/tests/asd/questionnaire.tsx",
       "source_location": "L141",
       "id": "asd_questionnaire_handlenext",
-      "community": 14,
+      "community": 15,
       "norm_label": "handlenext()"
     },
     {
@@ -1440,7 +1467,7 @@
       "source_file": "app/tests/asd/questionnaire.tsx",
       "source_location": "L150",
       "id": "asd_questionnaire_handlefinish",
-      "community": 14,
+      "community": 15,
       "norm_label": "handlefinish()"
     },
     {
@@ -1449,7 +1476,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L1",
       "id": "app_tests_dyslexia_letter_sound_tsx",
-      "community": 1,
+      "community": 12,
       "norm_label": "letter-sound.tsx"
     },
     {
@@ -1458,7 +1485,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L75",
       "id": "dyslexia_letter_sound_playpracticesound",
-      "community": 1,
+      "community": 12,
       "norm_label": "playpracticesound()"
     },
     {
@@ -1467,7 +1494,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L133",
       "id": "dyslexia_letter_sound_locklandscape",
-      "community": 1,
+      "community": 12,
       "norm_label": "locklandscape()"
     },
     {
@@ -1476,7 +1503,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L141",
       "id": "dyslexia_letter_sound_restoreorientation",
-      "community": 1,
+      "community": 12,
       "norm_label": "restoreorientation()"
     },
     {
@@ -1485,7 +1512,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L150",
       "id": "dyslexia_letter_sound_clearhesitationtimer",
-      "community": 1,
+      "community": 12,
       "norm_label": "clearhesitationtimer()"
     },
     {
@@ -1494,7 +1521,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L157",
       "id": "dyslexia_letter_sound_clearalltimers",
-      "community": 1,
+      "community": 12,
       "norm_label": "clearalltimers()"
     },
     {
@@ -1503,7 +1530,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L163",
       "id": "dyslexia_letter_sound_starthesitationtimer",
-      "community": 1,
+      "community": 12,
       "norm_label": "starthesitationtimer()"
     },
     {
@@ -1512,7 +1539,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L173",
       "id": "dyslexia_letter_sound_startglobaltimer",
-      "community": 1,
+      "community": 12,
       "norm_label": "startglobaltimer()"
     },
     {
@@ -1521,7 +1548,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L189",
       "id": "dyslexia_letter_sound_recordresponse",
-      "community": 1,
+      "community": 12,
       "norm_label": "recordresponse()"
     },
     {
@@ -1530,7 +1557,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L248",
       "id": "dyslexia_letter_sound_handleresponse",
-      "community": 1,
+      "community": 12,
       "norm_label": "handleresponse()"
     },
     {
@@ -1539,7 +1566,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L253",
       "id": "dyslexia_letter_sound_handleundo",
-      "community": 1,
+      "community": 12,
       "norm_label": "handleundo()"
     },
     {
@@ -1548,7 +1575,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L268",
       "id": "dyslexia_letter_sound_handleselfcorrect",
-      "community": 1,
+      "community": 12,
       "norm_label": "handleselfcorrect()"
     },
     {
@@ -1557,7 +1584,7 @@
       "source_file": "app/tests/dyslexia/letter-sound.tsx",
       "source_location": "L273",
       "id": "dyslexia_letter_sound_finishtest",
-      "community": 1,
+      "community": 12,
       "norm_label": "finishtest()"
     },
     {
@@ -1566,7 +1593,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L1",
       "id": "app_tests_dyslexia_nonword_decoding_tsx",
-      "community": 8,
+      "community": 7,
       "norm_label": "nonword-decoding.tsx"
     },
     {
@@ -1575,7 +1602,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L104",
       "id": "dyslexia_nonword_decoding_locklandscape",
-      "community": 8,
+      "community": 7,
       "norm_label": "locklandscape()"
     },
     {
@@ -1584,7 +1611,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L110",
       "id": "dyslexia_nonword_decoding_restoreorientation",
-      "community": 8,
+      "community": 7,
       "norm_label": "restoreorientation()"
     },
     {
@@ -1593,7 +1620,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L117",
       "id": "dyslexia_nonword_decoding_playpracticeaudio",
-      "community": 8,
+      "community": 7,
       "norm_label": "playpracticeaudio()"
     },
     {
@@ -1602,7 +1629,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L131",
       "id": "dyslexia_nonword_decoding_clearhesitationtimer",
-      "community": 8,
+      "community": 7,
       "norm_label": "clearhesitationtimer()"
     },
     {
@@ -1611,7 +1638,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L138",
       "id": "dyslexia_nonword_decoding_clearalltimers",
-      "community": 8,
+      "community": 7,
       "norm_label": "clearalltimers()"
     },
     {
@@ -1620,7 +1647,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L143",
       "id": "dyslexia_nonword_decoding_starthesitationtimer",
-      "community": 8,
+      "community": 7,
       "norm_label": "starthesitationtimer()"
     },
     {
@@ -1629,7 +1656,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L153",
       "id": "dyslexia_nonword_decoding_startglobaltimer",
-      "community": 8,
+      "community": 7,
       "norm_label": "startglobaltimer()"
     },
     {
@@ -1638,7 +1665,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L170",
       "id": "dyslexia_nonword_decoding_recordresponse",
-      "community": 8,
+      "community": 7,
       "norm_label": "recordresponse()"
     },
     {
@@ -1647,7 +1674,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L228",
       "id": "dyslexia_nonword_decoding_handleresponse",
-      "community": 8,
+      "community": 7,
       "norm_label": "handleresponse()"
     },
     {
@@ -1656,7 +1683,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L233",
       "id": "dyslexia_nonword_decoding_handleselfcorrect",
-      "community": 8,
+      "community": 7,
       "norm_label": "handleselfcorrect()"
     },
     {
@@ -1665,7 +1692,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L238",
       "id": "dyslexia_nonword_decoding_handleundo",
-      "community": 8,
+      "community": 7,
       "norm_label": "handleundo()"
     },
     {
@@ -1674,7 +1701,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L253",
       "id": "dyslexia_nonword_decoding_begintest",
-      "community": 8,
+      "community": 7,
       "norm_label": "begintest()"
     },
     {
@@ -1683,7 +1710,7 @@
       "source_file": "app/tests/dyslexia/nonword-decoding.tsx",
       "source_location": "L266",
       "id": "dyslexia_nonword_decoding_finishtask",
-      "community": 8,
+      "community": 7,
       "norm_label": "finishtask()"
     },
     {
@@ -1692,7 +1719,7 @@
       "source_file": "app/tests/dyslexia/oral-reading-fluency.tsx",
       "source_location": "L1",
       "id": "app_tests_dyslexia_oral_reading_fluency_tsx",
-      "community": 16,
+      "community": 0,
       "norm_label": "oral-reading-fluency.tsx"
     },
     {
@@ -1701,7 +1728,7 @@
       "source_file": "app/tests/dyslexia/oral-reading-fluency.tsx",
       "source_location": "L94",
       "id": "dyslexia_oral_reading_fluency_handlestartreading",
-      "community": 16,
+      "community": 0,
       "norm_label": "handlestartreading()"
     },
     {
@@ -1710,7 +1737,7 @@
       "source_file": "app/tests/dyslexia/oral-reading-fluency.tsx",
       "source_location": "L99",
       "id": "dyslexia_oral_reading_fluency_handlewordtap",
-      "community": 16,
+      "community": 0,
       "norm_label": "handlewordtap()"
     },
     {
@@ -1719,7 +1746,7 @@
       "source_file": "app/tests/dyslexia/oral-reading-fluency.tsx",
       "source_location": "L126",
       "id": "dyslexia_oral_reading_fluency_handleearlystop",
-      "community": 16,
+      "community": 0,
       "norm_label": "handleearlystop()"
     },
     {
@@ -1728,7 +1755,7 @@
       "source_file": "app/tests/dyslexia/oral-reading-fluency.tsx",
       "source_location": "L144",
       "id": "dyslexia_oral_reading_fluency_handlefinishreading",
-      "community": 16,
+      "community": 0,
       "norm_label": "handlefinishreading()"
     },
     {
@@ -1737,7 +1764,7 @@
       "source_file": "app/tests/dyslexia/oral-reading-fluency.tsx",
       "source_location": "L182",
       "id": "dyslexia_oral_reading_fluency_processfinishreading",
-      "community": 16,
+      "community": 0,
       "norm_label": "processfinishreading()"
     },
     {
@@ -1746,7 +1773,7 @@
       "source_file": "app/tests/dyslexia/oral-reading-fluency.tsx",
       "source_location": "L224",
       "id": "dyslexia_oral_reading_fluency_handlequestionresponse",
-      "community": 16,
+      "community": 0,
       "norm_label": "handlequestionresponse()"
     },
     {
@@ -1755,7 +1782,7 @@
       "source_file": "app/tests/dyslexia/oral-reading-fluency.tsx",
       "source_location": "L241",
       "id": "dyslexia_oral_reading_fluency_saveandcomplete",
-      "community": 16,
+      "community": 0,
       "norm_label": "saveandcomplete()"
     },
     {
@@ -1764,7 +1791,7 @@
       "source_file": "app/tests/dyslexia/results.tsx",
       "source_location": "L1",
       "id": "app_tests_dyslexia_results_tsx",
-      "community": 17,
+      "community": 0,
       "norm_label": "results.tsx"
     },
     {
@@ -1773,7 +1800,7 @@
       "source_file": "app/tests/dyslexia/results.tsx",
       "source_location": "L116",
       "id": "dyslexia_results_loaddata",
-      "community": 17,
+      "community": 0,
       "norm_label": "loaddata()"
     },
     {
@@ -1782,7 +1809,7 @@
       "source_file": "app/tests/dyslexia/sound-awareness.tsx",
       "source_location": "L1",
       "id": "app_tests_dyslexia_sound_awareness_tsx",
-      "community": 1,
+      "community": 0,
       "norm_label": "sound-awareness.tsx"
     },
     {
@@ -1791,7 +1818,7 @@
       "source_file": "app/tests/dyslexia/sound-awareness.tsx",
       "source_location": "L36",
       "id": "dyslexia_sound_awareness_handlestartpractice",
-      "community": 1,
+      "community": 0,
       "norm_label": "handlestartpractice()"
     },
     {
@@ -1800,7 +1827,7 @@
       "source_file": "app/tests/dyslexia/sound-awareness.tsx",
       "source_location": "L40",
       "id": "dyslexia_sound_awareness_handlepracticeresponse",
-      "community": 1,
+      "community": 0,
       "norm_label": "handlepracticeresponse()"
     },
     {
@@ -1809,7 +1836,7 @@
       "source_file": "app/tests/dyslexia/sound-awareness.tsx",
       "source_location": "L48",
       "id": "dyslexia_sound_awareness_handletestresponse",
-      "community": 1,
+      "community": 0,
       "norm_label": "handletestresponse()"
     },
     {
@@ -1818,7 +1845,7 @@
       "source_file": "app/tests/dyslexia/sound-awareness.tsx",
       "source_location": "L78",
       "id": "dyslexia_sound_awareness_finishtest",
-      "community": 1,
+      "community": 0,
       "norm_label": "finishtest()"
     },
     {
@@ -1827,7 +1854,7 @@
       "source_file": "app/tests/dyslexia/spelling.tsx",
       "source_location": "L1",
       "id": "app_tests_dyslexia_spelling_tsx",
-      "community": 1,
+      "community": 0,
       "norm_label": "spelling.tsx"
     },
     {
@@ -1836,7 +1863,7 @@
       "source_file": "app/tests/dyslexia/spelling.tsx",
       "source_location": "L35",
       "id": "dyslexia_spelling_shufflearray",
-      "community": 1,
+      "community": 0,
       "norm_label": "shufflearray()"
     },
     {
@@ -1845,7 +1872,7 @@
       "source_file": "app/tests/dyslexia/spelling.tsx",
       "source_location": "L125",
       "id": "dyslexia_spelling_handlepracticeanswer",
-      "community": 1,
+      "community": 0,
       "norm_label": "handlepracticeanswer()"
     },
     {
@@ -1854,7 +1881,7 @@
       "source_file": "app/tests/dyslexia/spelling.tsx",
       "source_location": "L136",
       "id": "dyslexia_spelling_nextpractice",
-      "community": 1,
+      "community": 0,
       "norm_label": "nextpractice()"
     },
     {
@@ -1863,7 +1890,7 @@
       "source_file": "app/tests/dyslexia/spelling.tsx",
       "source_location": "L151",
       "id": "dyslexia_spelling_handlescoredanswer",
-      "community": 1,
+      "community": 0,
       "norm_label": "handlescoredanswer()"
     },
     {
@@ -1872,7 +1899,7 @@
       "source_file": "app/tests/dyslexia/spelling.tsx",
       "source_location": "L156",
       "id": "dyslexia_spelling_nexttaskitem",
-      "community": 1,
+      "community": 0,
       "norm_label": "nexttaskitem()"
     },
     {
@@ -1881,7 +1908,7 @@
       "source_file": "app/tests/dyslexia/spelling.tsx",
       "source_location": "L186",
       "id": "dyslexia_spelling_finishtask",
-      "community": 1,
+      "community": 0,
       "norm_label": "finishtask()"
     },
     {
@@ -1890,7 +1917,7 @@
       "source_file": "app/tests/dyslexia/word-reading.tsx",
       "source_location": "L1",
       "id": "app_tests_dyslexia_word_reading_tsx",
-      "community": 1,
+      "community": 0,
       "norm_label": "word-reading.tsx"
     },
     {
@@ -1899,7 +1926,7 @@
       "source_file": "app/tests/dyslexia/word-reading.tsx",
       "source_location": "L75",
       "id": "dyslexia_word_reading_handlestarttask",
-      "community": 1,
+      "community": 0,
       "norm_label": "handlestarttask()"
     },
     {
@@ -1908,7 +1935,7 @@
       "source_file": "app/tests/dyslexia/word-reading.tsx",
       "source_location": "L88",
       "id": "dyslexia_word_reading_handlewordtap",
-      "community": 1,
+      "community": 0,
       "norm_label": "handlewordtap()"
     },
     {
@@ -1917,7 +1944,7 @@
       "source_file": "app/tests/dyslexia/word-reading.tsx",
       "source_location": "L96",
       "id": "dyslexia_word_reading_handleresponse",
-      "community": 1,
+      "community": 0,
       "norm_label": "handleresponse()"
     },
     {
@@ -1926,7 +1953,7 @@
       "source_file": "app/tests/dyslexia/word-reading.tsx",
       "source_location": "L127",
       "id": "dyslexia_word_reading_handleundo",
-      "community": 1,
+      "community": 0,
       "norm_label": "handleundo()"
     },
     {
@@ -1935,7 +1962,7 @@
       "source_file": "app/tests/dyslexia/word-reading.tsx",
       "source_location": "L142",
       "id": "dyslexia_word_reading_finishtask",
-      "community": 1,
+      "community": 0,
       "norm_label": "finishtask()"
     },
     {
@@ -1944,7 +1971,7 @@
       "source_file": "components/ui/Button.tsx",
       "source_location": "L1",
       "id": "c_users_admin_downloads_neurotrack_components_ui_button_tsx",
-      "community": 30,
+      "community": 32,
       "norm_label": "button.tsx"
     },
     {
@@ -1953,7 +1980,7 @@
       "source_file": "components/ui/Card.tsx",
       "source_location": "L1",
       "id": "c_users_admin_downloads_neurotrack_components_ui_card_tsx",
-      "community": 7,
+      "community": 16,
       "norm_label": "card.tsx"
     },
     {
@@ -1962,7 +1989,7 @@
       "source_file": "components/ui/Card.tsx",
       "source_location": "L12",
       "id": "ui_card_card",
-      "community": 7,
+      "community": 16,
       "norm_label": "card()"
     },
     {
@@ -1971,7 +1998,7 @@
       "source_file": "components/ui/CustomTabBar.tsx",
       "source_location": "L1",
       "id": "components_ui_customtabbar_tsx",
-      "community": 19,
+      "community": 18,
       "norm_label": "customtabbar.tsx"
     },
     {
@@ -1980,7 +2007,7 @@
       "source_file": "components/ui/CustomTabBar.tsx",
       "source_location": "L28",
       "id": "ui_customtabbar_onpress",
-      "community": 19,
+      "community": 18,
       "norm_label": "onpress()"
     },
     {
@@ -1989,7 +2016,7 @@
       "source_file": "components/ui/CustomTabBar.tsx",
       "source_location": "L40",
       "id": "ui_customtabbar_onlongpress",
-      "community": 19,
+      "community": 18,
       "norm_label": "onlongpress()"
     },
     {
@@ -1998,7 +2025,7 @@
       "source_file": "components/ui/ProgressBar.tsx",
       "source_location": "L1",
       "id": "c_users_admin_downloads_neurotrack_components_ui_progressbar_tsx",
-      "community": 31,
+      "community": 33,
       "norm_label": "progressbar.tsx"
     },
     {
@@ -2007,7 +2034,7 @@
       "source_file": "components/ui/RiskMeter.tsx",
       "source_location": "L1",
       "id": "c_users_admin_downloads_neurotrack_components_ui_riskmeter_tsx",
-      "community": 2,
+      "community": 3,
       "norm_label": "riskmeter.tsx"
     },
     {
@@ -2016,8 +2043,17 @@
       "source_file": "components/ui/RiskMeter.tsx",
       "source_location": "L19",
       "id": "ui_riskmeter_riskmeter",
-      "community": 2,
+      "community": 3,
       "norm_label": "riskmeter()"
+    },
+    {
+      "label": "TestHistoryList.tsx",
+      "file_type": "code",
+      "source_file": "components/ui/TestHistoryList.tsx",
+      "source_location": "L1",
+      "id": "components_ui_testhistorylist_tsx",
+      "community": 34,
+      "norm_label": "testhistorylist.tsx"
     },
     {
       "label": "TextFix.tsx",
@@ -2025,7 +2061,7 @@
       "source_file": "components/ui/TextFix.tsx",
       "source_location": "L1",
       "id": "c_users_admin_downloads_neurotrack_components_ui_textfix_tsx",
-      "community": 32,
+      "community": 35,
       "norm_label": "textfix.tsx"
     },
     {
@@ -2034,7 +2070,7 @@
       "source_file": "constants/ageBands.ts",
       "source_location": "L1",
       "id": "constants_agebands_ts",
-      "community": 3,
+      "community": 4,
       "norm_label": "agebands.ts"
     },
     {
@@ -2043,7 +2079,7 @@
       "source_file": "constants/ageBands.ts",
       "source_location": "L7",
       "id": "constants_agebands_getageband",
-      "community": 3,
+      "community": 4,
       "norm_label": "getageband()"
     },
     {
@@ -2052,7 +2088,7 @@
       "source_file": "constants/attentionTask.ts",
       "source_location": "L1",
       "id": "constants_attentiontask_ts",
-      "community": 3,
+      "community": 5,
       "norm_label": "attentiontask.ts"
     },
     {
@@ -2061,7 +2097,7 @@
       "source_file": "constants/attentionTask.ts",
       "source_location": "L63",
       "id": "constants_attentiontask_getattentiontaskconfig",
-      "community": 3,
+      "community": 5,
       "norm_label": "getattentiontaskconfig()"
     },
     {
@@ -2070,7 +2106,7 @@
       "source_file": "constants/attentionTask.ts",
       "source_location": "L109",
       "id": "constants_attentiontask_shuffle",
-      "community": 3,
+      "community": 5,
       "norm_label": "shuffle()"
     },
     {
@@ -2079,7 +2115,7 @@
       "source_file": "constants/attentionTask.ts",
       "source_location": "L122",
       "id": "constants_attentiontask_generatetrialsequence",
-      "community": 3,
+      "community": 5,
       "norm_label": "generatetrialsequence()"
     },
     {
@@ -2088,7 +2124,7 @@
       "source_file": "constants/attentionTask.ts",
       "source_location": "L141",
       "id": "constants_attentiontask_haslonggorun",
-      "community": 3,
+      "community": 5,
       "norm_label": "haslonggorun()"
     },
     {
@@ -2097,7 +2133,7 @@
       "source_file": "constants/attentionTask.ts",
       "source_location": "L151",
       "id": "constants_attentiontask_generatepracticesequence",
-      "community": 3,
+      "community": 5,
       "norm_label": "generatepracticesequence()"
     },
     {
@@ -2106,7 +2142,7 @@
       "source_file": "constants/attentionTask.ts",
       "source_location": "L159",
       "id": "constants_attentiontask_calculatemetrics",
-      "community": 3,
+      "community": 5,
       "norm_label": "calculatemetrics()"
     },
     {
@@ -2115,7 +2151,7 @@
       "source_file": "constants/colors.ts",
       "source_location": "L1",
       "id": "constants_colors_ts",
-      "community": 33,
+      "community": 36,
       "norm_label": "colors.ts"
     },
     {
@@ -2124,7 +2160,7 @@
       "source_file": "constants/exercises.ts",
       "source_location": "L1",
       "id": "c_users_admin_downloads_neurotrack_constants_exercises_ts",
-      "community": 34,
+      "community": 37,
       "norm_label": "exercises.ts"
     },
     {
@@ -2133,7 +2169,7 @@
       "source_file": "constants/iasqData.ts",
       "source_location": "L1",
       "id": "constants_iasqdata_ts",
-      "community": 35,
+      "community": 38,
       "norm_label": "iasqdata.ts"
     },
     {
@@ -2142,7 +2178,7 @@
       "source_file": "constants/swanData.ts",
       "source_location": "L1",
       "id": "constants_swandata_ts",
-      "community": 36,
+      "community": 39,
       "norm_label": "swandata.ts"
     },
     {
@@ -2151,7 +2187,7 @@
       "source_file": "constants/workingMemoryTask.ts",
       "source_location": "L1",
       "id": "constants_workingmemorytask_ts",
-      "community": 5,
+      "community": 4,
       "norm_label": "workingmemorytask.ts"
     },
     {
@@ -2160,7 +2196,7 @@
       "source_file": "constants/workingMemoryTask.ts",
       "source_location": "L63",
       "id": "constants_workingmemorytask_getworkingmemoryconfig",
-      "community": 5,
+      "community": 4,
       "norm_label": "getworkingmemoryconfig()"
     },
     {
@@ -2169,7 +2205,7 @@
       "source_file": "constants/workingMemoryTask.ts",
       "source_location": "L147",
       "id": "constants_workingmemorytask_generatewmsequence",
-      "community": 5,
+      "community": 4,
       "norm_label": "generatewmsequence()"
     },
     {
@@ -2178,7 +2214,7 @@
       "source_file": "constants/workingMemoryTask.ts",
       "source_location": "L167",
       "id": "constants_workingmemorytask_generatewmpracticesequences",
-      "community": 5,
+      "community": 4,
       "norm_label": "generatewmpracticesequences()"
     },
     {
@@ -2187,7 +2223,7 @@
       "source_file": "constants/workingMemoryTask.ts",
       "source_location": "L177",
       "id": "constants_workingmemorytask_calculatewmmetrics",
-      "community": 5,
+      "community": 4,
       "norm_label": "calculatewmmetrics()"
     },
     {
@@ -2196,7 +2232,7 @@
       "source_file": "constants/dyslexia/aser.ts",
       "source_location": "L1",
       "id": "constants_dyslexia_aser_ts",
-      "community": 37,
+      "community": 40,
       "norm_label": "aser.ts"
     },
     {
@@ -2205,7 +2241,7 @@
       "source_file": "constants/dyslexia/egra.ts",
       "source_location": "L1",
       "id": "constants_dyslexia_egra_ts",
-      "community": 38,
+      "community": 41,
       "norm_label": "egra.ts"
     },
     {
@@ -2214,7 +2250,7 @@
       "source_file": "constants/dyslexia/nonword.ts",
       "source_location": "L1",
       "id": "constants_dyslexia_nonword_ts",
-      "community": 8,
+      "community": 7,
       "norm_label": "nonword.ts"
     },
     {
@@ -2223,7 +2259,7 @@
       "source_file": "constants/dyslexia/nonword.ts",
       "source_location": "L48",
       "id": "dyslexia_nonword_maptogrid",
-      "community": 8,
+      "community": 7,
       "norm_label": "maptogrid()"
     },
     {
@@ -2232,7 +2268,7 @@
       "source_file": "constants/dyslexia/nonword.ts",
       "source_location": "L132",
       "id": "dyslexia_nonword_getnonwordformconfig",
-      "community": 8,
+      "community": 7,
       "norm_label": "getnonwordformconfig()"
     },
     {
@@ -2241,7 +2277,7 @@
       "source_file": "constants/dyslexia/orf.ts",
       "source_location": "L1",
       "id": "constants_dyslexia_orf_ts",
-      "community": 16,
+      "community": 0,
       "norm_label": "orf.ts"
     },
     {
@@ -2250,7 +2286,7 @@
       "source_file": "constants/dyslexia/orf.ts",
       "source_location": "L34",
       "id": "dyslexia_orf_parsepassage",
-      "community": 16,
+      "community": 0,
       "norm_label": "parsepassage()"
     },
     {
@@ -2259,7 +2295,7 @@
       "source_file": "constants/dyslexia/orf.ts",
       "source_location": "L102",
       "id": "dyslexia_orf_getorfformforchild",
-      "community": 16,
+      "community": 0,
       "norm_label": "getorfformforchild()"
     },
     {
@@ -2268,7 +2304,7 @@
       "source_file": "constants/dyslexia/spelling.ts",
       "source_location": "L1",
       "id": "constants_dyslexia_spelling_ts",
-      "community": 39,
+      "community": 42,
       "norm_label": "spelling.ts"
     },
     {
@@ -2277,7 +2313,7 @@
       "source_file": "hooks/useAuth.ts",
       "source_location": "L1",
       "id": "hooks_useauth_ts",
-      "community": 0,
+      "community": 1,
       "norm_label": "useauth.ts"
     },
     {
@@ -2286,8 +2322,26 @@
       "source_file": "hooks/useAuth.ts",
       "source_location": "L6",
       "id": "hooks_useauth_useauth",
-      "community": 0,
+      "community": 1,
       "norm_label": "useauth()"
+    },
+    {
+      "label": "cloudinary.ts",
+      "file_type": "code",
+      "source_file": "services/cloudinary.ts",
+      "source_location": "L1",
+      "id": "services_cloudinary_ts",
+      "community": 11,
+      "norm_label": "cloudinary.ts"
+    },
+    {
+      "label": "uploadImageToCloudinary()",
+      "file_type": "code",
+      "source_file": "services/cloudinary.ts",
+      "source_location": "L1",
+      "id": "services_cloudinary_uploadimagetocloudinary",
+      "community": 11,
+      "norm_label": "uploadimagetocloudinary()"
     },
     {
       "label": "dyslexiaGuidance.ts",
@@ -2295,7 +2349,7 @@
       "source_file": "services/dyslexiaGuidance.ts",
       "source_location": "L1",
       "id": "services_dyslexiaguidance_ts",
-      "community": 17,
+      "community": 0,
       "norm_label": "dyslexiaguidance.ts"
     },
     {
@@ -2304,7 +2358,7 @@
       "source_file": "services/dyslexiaGuidance.ts",
       "source_location": "L21",
       "id": "services_dyslexiaguidance_getdyslexiaguidance",
-      "community": 17,
+      "community": 0,
       "norm_label": "getdyslexiaguidance()"
     },
     {
@@ -2313,7 +2367,7 @@
       "source_file": "services/gemini.ts",
       "source_location": "L1",
       "id": "c_users_admin_downloads_neurotrack_services_gemini_ts",
-      "community": 2,
+      "community": 3,
       "norm_label": "gemini.ts"
     },
     {
@@ -2322,7 +2376,7 @@
       "source_file": "services/gemini.ts",
       "source_location": "L14",
       "id": "services_gemini_callgemini",
-      "community": 2,
+      "community": 3,
       "norm_label": "callgemini()"
     },
     {
@@ -2331,7 +2385,7 @@
       "source_file": "services/gemini.ts",
       "source_location": "L35",
       "id": "services_gemini_explainresult",
-      "community": 2,
+      "community": 3,
       "norm_label": "explainresult()"
     },
     {
@@ -2340,7 +2394,7 @@
       "source_file": "services/gemini.ts",
       "source_location": "L74",
       "id": "services_gemini_transcribeaudio",
-      "community": 2,
+      "community": 3,
       "norm_label": "transcribeaudio()"
     },
     {
@@ -2349,7 +2403,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L1",
       "id": "services_firebase_assessment_ts",
-      "community": 9,
+      "community": 8,
       "norm_label": "assessment.ts"
     },
     {
@@ -2358,7 +2412,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L20",
       "id": "firebase_assessment_getadhdassessment",
-      "community": 3,
+      "community": 5,
       "norm_label": "getadhdassessment()"
     },
     {
@@ -2367,7 +2421,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L26",
       "id": "firebase_assessment_createadhdassessment",
-      "community": 10,
+      "community": 9,
       "norm_label": "createadhdassessment()"
     },
     {
@@ -2376,7 +2430,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L89",
       "id": "firebase_assessment_updatequestionnaireprogress",
-      "community": 9,
+      "community": 8,
       "norm_label": "updatequestionnaireprogress()"
     },
     {
@@ -2385,7 +2439,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L115",
       "id": "firebase_assessment_completequestionnaire",
-      "community": 9,
+      "community": 8,
       "norm_label": "completequestionnaire()"
     },
     {
@@ -2394,7 +2448,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L131",
       "id": "firebase_assessment_checkandupdatemainassessmentstatus",
-      "community": 9,
+      "community": 8,
       "norm_label": "checkandupdatemainassessmentstatus()"
     },
     {
@@ -2403,7 +2457,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L165",
       "id": "firebase_assessment_startattentiontask",
-      "community": 3,
+      "community": 5,
       "norm_label": "startattentiontask()"
     },
     {
@@ -2412,7 +2466,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L182",
       "id": "firebase_assessment_completeattentiontask",
-      "community": 3,
+      "community": 5,
       "norm_label": "completeattentiontask()"
     },
     {
@@ -2421,7 +2475,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L203",
       "id": "firebase_assessment_startworkingmemorytask",
-      "community": 5,
+      "community": 4,
       "norm_label": "startworkingmemorytask()"
     },
     {
@@ -2430,7 +2484,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L219",
       "id": "firebase_assessment_completeworkingmemorytask",
-      "community": 5,
+      "community": 4,
       "norm_label": "completeworkingmemorytask()"
     },
     {
@@ -2439,7 +2493,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L241",
       "id": "firebase_assessment_createasdassessment",
-      "community": 12,
+      "community": 13,
       "norm_label": "createasdassessment()"
     },
     {
@@ -2448,7 +2502,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L280",
       "id": "firebase_assessment_updateasddevelopmentalhistory",
-      "community": 11,
+      "community": 10,
       "norm_label": "updateasddevelopmentalhistory()"
     },
     {
@@ -2457,7 +2511,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L293",
       "id": "firebase_assessment_updateasdfunctioningcontext",
-      "community": 13,
+      "community": 14,
       "norm_label": "updateasdfunctioningcontext()"
     },
     {
@@ -2466,7 +2520,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L306",
       "id": "firebase_assessment_updateasdquestionnaireprogress",
-      "community": 14,
+      "community": 15,
       "norm_label": "updateasdquestionnaireprogress()"
     },
     {
@@ -2475,7 +2529,7 @@
       "source_file": "services/firebase/assessment.ts",
       "source_location": "L332",
       "id": "firebase_assessment_completeasdquestionnaire",
-      "community": 14,
+      "community": 15,
       "norm_label": "completeasdquestionnaire()"
     },
     {
@@ -2484,7 +2538,7 @@
       "source_file": "services/firebase/auth.ts",
       "source_location": "L1",
       "id": "services_firebase_auth_ts",
-      "community": 0,
+      "community": 1,
       "norm_label": "auth.ts"
     },
     {
@@ -2493,88 +2547,88 @@
       "source_file": "services/firebase/auth.ts",
       "source_location": "L23",
       "id": "firebase_auth_createblankprofile",
-      "community": 0,
+      "community": 1,
       "norm_label": "createblankprofile()"
     },
     {
       "label": "signUp()",
       "file_type": "code",
       "source_file": "services/firebase/auth.ts",
-      "source_location": "L48",
+      "source_location": "L50",
       "id": "firebase_auth_signup",
-      "community": 0,
+      "community": 1,
       "norm_label": "signup()"
     },
     {
       "label": "signIn()",
       "file_type": "code",
       "source_file": "services/firebase/auth.ts",
-      "source_location": "L58",
+      "source_location": "L60",
       "id": "firebase_auth_signin",
-      "community": 0,
+      "community": 1,
       "norm_label": "signin()"
     },
     {
       "label": "checkUserExists()",
       "file_type": "code",
       "source_file": "services/firebase/auth.ts",
-      "source_location": "L63",
+      "source_location": "L65",
       "id": "firebase_auth_checkuserexists",
-      "community": 0,
+      "community": 1,
       "norm_label": "checkuserexists()"
     },
     {
       "label": "resetPassword()",
       "file_type": "code",
       "source_file": "services/firebase/auth.ts",
-      "source_location": "L73",
+      "source_location": "L75",
       "id": "firebase_auth_resetpassword",
-      "community": 0,
+      "community": 1,
       "norm_label": "resetpassword()"
     },
     {
       "label": "signInWithGoogle()",
       "file_type": "code",
       "source_file": "services/firebase/auth.ts",
-      "source_location": "L78",
+      "source_location": "L80",
       "id": "firebase_auth_signinwithgoogle",
-      "community": 0,
+      "community": 1,
       "norm_label": "signinwithgoogle()"
     },
     {
       "label": "sendOTP()",
       "file_type": "code",
       "source_file": "services/firebase/auth.ts",
-      "source_location": "L98",
+      "source_location": "L100",
       "id": "firebase_auth_sendotp",
-      "community": 0,
+      "community": 1,
       "norm_label": "sendotp()"
     },
     {
       "label": "signOut()",
       "file_type": "code",
       "source_file": "services/firebase/auth.ts",
-      "source_location": "L106",
+      "source_location": "L108",
       "id": "firebase_auth_signout",
-      "community": 4,
+      "community": 2,
       "norm_label": "signout()"
     },
     {
       "label": "setupAuthListener()",
       "file_type": "code",
       "source_file": "services/firebase/auth.ts",
-      "source_location": "L110",
+      "source_location": "L112",
       "id": "firebase_auth_setupauthlistener",
-      "community": 0,
+      "community": 1,
       "norm_label": "setupauthlistener()"
     },
     {
       "label": "getUserProfile()",
       "file_type": "code",
       "source_file": "services/firebase/auth.ts",
-      "source_location": "L114",
+      "source_location": "L116",
       "id": "firebase_auth_getuserprofile",
-      "community": 0,
+      "community": 1,
       "norm_label": "getuserprofile()"
     },
     {
@@ -2583,7 +2637,7 @@
       "source_file": "services/firebase/dyslexiaAssessment.ts",
       "source_location": "L1",
       "id": "services_firebase_dyslexiaassessment_ts",
-      "community": 17,
+      "community": 0,
       "norm_label": "dyslexiaassessment.ts"
     },
     {
@@ -2592,7 +2646,7 @@
       "source_file": "services/firebase/dyslexiaAssessment.ts",
       "source_location": "L4",
       "id": "firebase_dyslexiaassessment_getlatestdyslexiasession",
-      "community": 17,
+      "community": 0,
       "norm_label": "getlatestdyslexiasession()"
     },
     {
@@ -2601,7 +2655,7 @@
       "source_file": "services/firebase/dyslexiaAssessment.ts",
       "source_location": "L39",
       "id": "firebase_dyslexiaassessment_savedyslexiataskresult",
-      "community": 1,
+      "community": 0,
       "norm_label": "savedyslexiataskresult()"
     },
     {
@@ -2617,34 +2671,43 @@
       "label": "saveProfile()",
       "file_type": "code",
       "source_file": "services/firebase/firestore.ts",
-      "source_location": "L7",
+      "source_location": "L9",
       "id": "firebase_firestore_saveprofile",
-      "community": 4,
+      "community": 2,
       "norm_label": "saveprofile()"
     },
     {
       "label": "getProfile()",
       "file_type": "code",
       "source_file": "services/firebase/firestore.ts",
-      "source_location": "L12",
+      "source_location": "L14",
       "id": "firebase_firestore_getprofile",
       "community": 6,
       "norm_label": "getprofile()"
     },
     {
+      "label": "uploadHandwritingImage()",
+      "file_type": "code",
+      "source_file": "services/firebase/firestore.ts",
+      "source_location": "L20",
+      "id": "firebase_firestore_uploadhandwritingimage",
+      "community": 6,
+      "norm_label": "uploadhandwritingimage()"
+    },
+    {
       "label": "saveTestResult()",
       "file_type": "code",
       "source_file": "services/firebase/firestore.ts",
-      "source_location": "L18",
+      "source_location": "L27",
       "id": "firebase_firestore_savetestresult",
-      "community": 2,
+      "community": 3,
       "norm_label": "savetestresult()"
     },
     {
       "label": "getTestHistory()",
       "file_type": "code",
       "source_file": "services/firebase/firestore.ts",
-      "source_location": "L27",
+      "source_location": "L36",
       "id": "firebase_firestore_gettesthistory",
       "community": 6,
       "norm_label": "gettesthistory()"
@@ -2653,7 +2716,7 @@
       "label": "getRecentTests()",
       "file_type": "code",
       "source_file": "services/firebase/firestore.ts",
-      "source_location": "L37",
+      "source_location": "L46",
       "id": "firebase_firestore_getrecenttests",
       "community": 6,
       "norm_label": "getrecenttests()"
@@ -2662,7 +2725,7 @@
       "label": "getTestsByDisorder()",
       "file_type": "code",
       "source_file": "services/firebase/firestore.ts",
-      "source_location": "L47",
+      "source_location": "L56",
       "id": "firebase_firestore_gettestsbydisorder",
       "community": 6,
       "norm_label": "gettestsbydisorder()"
@@ -2671,7 +2734,7 @@
       "label": "saveExerciseCompletion()",
       "file_type": "code",
       "source_file": "services/firebase/firestore.ts",
-      "source_location": "L53",
+      "source_location": "L62",
       "id": "firebase_firestore_saveexercisecompletion",
       "community": 6,
       "norm_label": "saveexercisecompletion()"
@@ -2680,7 +2743,7 @@
       "label": "getExerciseLogs()",
       "file_type": "code",
       "source_file": "services/firebase/firestore.ts",
-      "source_location": "L66",
+      "source_location": "L77",
       "id": "firebase_firestore_getexerciselogs",
       "community": 6,
       "norm_label": "getexerciselogs()"
@@ -2689,7 +2752,7 @@
       "label": "getDashboardData()",
       "file_type": "code",
       "source_file": "services/firebase/firestore.ts",
-      "source_location": "L77",
+      "source_location": "L88",
       "id": "firebase_firestore_getdashboarddata",
       "community": 6,
       "norm_label": "getdashboarddata()"
@@ -2700,7 +2763,7 @@
       "source_file": "services/firebase/init.ts",
       "source_location": "L1",
       "id": "services_firebase_init_ts",
-      "community": 40,
+      "community": 43,
       "norm_label": "init.ts"
     },
     {
@@ -2709,25 +2772,16 @@
       "source_file": "services/scoring/dysgraphia.ts",
       "source_location": "L1",
       "id": "services_scoring_dysgraphia_ts",
-      "community": 7,
+      "community": 11,
       "norm_label": "dysgraphia.ts"
-    },
-    {
-      "label": "getRiskLevel()",
-      "file_type": "code",
-      "source_file": "services/scoring/dysgraphia.ts",
-      "source_location": "L3",
-      "id": "scoring_dysgraphia_getrisklevel",
-      "community": 7,
-      "norm_label": "getrisklevel()"
     },
     {
       "label": "analyzeDysgraphia()",
       "file_type": "code",
       "source_file": "services/scoring/dysgraphia.ts",
-      "source_location": "L9",
+      "source_location": "L4",
       "id": "scoring_dysgraphia_analyzedysgraphia",
-      "community": 7,
+      "community": 11,
       "norm_label": "analyzedysgraphia()"
     },
     {
@@ -2735,8 +2789,8 @@
       "file_type": "code",
       "source_file": "store/useAppStore.ts",
       "source_location": "L1",
-      "id": "c_users_admin_downloads_neurotrack_store_useappstore_ts",
-      "community": 4,
+      "id": "store_useappstore_ts",
+      "community": 2,
       "norm_label": "useappstore.ts"
     },
     {
@@ -2745,7 +2799,7 @@
       "source_file": "store/useAppStore.ts",
       "source_location": "L7",
       "id": "store_useappstore_calculatestreakandpoints",
-      "community": 4,
+      "community": 2,
       "norm_label": "calculatestreakandpoints()"
     },
     {
@@ -2754,15 +2808,96 @@
       "source_file": "types/index.ts",
       "source_location": "L1",
       "id": "types_index_ts",
-      "community": 41,
+      "community": 44,
       "norm_label": "index.ts"
+    },
+    {
+      "label": "ProfileScreen()",
+      "file_type": "code",
+      "source_file": "app/profile.tsx",
+      "source_location": "L11",
+      "community": 2,
+      "norm_label": "profilescreen()",
+      "id": "app_profile_profilescreen"
+    },
+    {
+      "label": "RootLayout()",
+      "file_type": "code",
+      "source_file": "app/_layout.tsx",
+      "source_location": "L41",
+      "community": 1,
+      "norm_label": "rootlayout()",
+      "id": "app_layout_rootlayout"
+    },
+    {
+      "label": "[disorder].tsx",
+      "file_type": "code",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L1",
+      "community": 3,
+      "norm_label": "[disorder].tsx",
+      "id": "app_results_disorder_tsx"
+    },
+    {
+      "label": "fetchExplanation()",
+      "file_type": "code",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L45",
+      "community": 3,
+      "norm_label": "fetchexplanation()",
+      "id": "results_disorder_fetchexplanation"
+    },
+    {
+      "label": "handleSaveAndContinue()",
+      "file_type": "code",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L63",
+      "community": 3,
+      "norm_label": "handlesaveandcontinue()",
+      "id": "results_disorder_handlesaveandcontinue"
+    },
+    {
+      "label": "getMetricCards()",
+      "file_type": "code",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L80",
+      "community": 3,
+      "norm_label": "getmetriccards()",
+      "id": "results_disorder_getmetriccards"
+    },
+    {
+      "label": "getInsightsList()",
+      "file_type": "code",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L98",
+      "community": 3,
+      "norm_label": "getinsightslist()",
+      "id": "results_disorder_getinsightslist"
+    },
+    {
+      "label": "getRiskLevel()",
+      "file_type": "code",
+      "source_file": "services/scoring/dysgraphia.ts",
+      "source_location": "L3",
+      "community": 11,
+      "norm_label": "getrisklevel()",
+      "id": "scoring_dysgraphia_getrisklevel"
+    },
+    {
+      "label": "useAppStore.ts",
+      "file_type": "code",
+      "source_file": "store/useAppStore.ts",
+      "source_location": "L1",
+      "community": 2,
+      "norm_label": "useappstore.ts",
+      "id": "c_users_admin_downloads_neurotrack_store_useappstore_ts"
     },
     {
       "label": "handleSubmit()",
       "file_type": "code",
       "source_file": "app/tests/dysgraphia.tsx",
       "source_location": "L40",
-      "community": 7,
+      "community": 11,
       "norm_label": "handlesubmit()",
       "id": "tests_dysgraphia_handlesubmit"
     },
@@ -2771,7 +2906,7 @@
       "file_type": "code",
       "source_file": "services/scoring/dysgraphia.ts",
       "source_location": "L1",
-      "community": 7,
+      "community": 11,
       "norm_label": "dysgraphia.ts",
       "id": "c_users_admin_downloads_neurotrack_services_scoring_dysgraphia_ts"
     },
@@ -2780,7 +2915,7 @@
       "file_type": "code",
       "source_file": "tailwind.config.js",
       "source_location": "L1",
-      "community": 42,
+      "community": 45,
       "norm_label": "tailwind.config.js",
       "id": "c_users_admin_downloads_neurotrack_tailwind_config_js"
     },
@@ -2789,7 +2924,7 @@
       "file_type": "code",
       "source_file": "app/index.tsx",
       "source_location": "L1",
-      "community": 0,
+      "community": 1,
       "norm_label": "index.tsx",
       "id": "c_users_admin_downloads_neurotrack_app_index_tsx"
     },
@@ -2798,7 +2933,7 @@
       "file_type": "code",
       "source_file": "app/profile.tsx",
       "source_location": "L1",
-      "community": 4,
+      "community": 2,
       "norm_label": "profile.tsx",
       "id": "c_users_admin_downloads_neurotrack_app_profile_tsx"
     },
@@ -2807,7 +2942,7 @@
       "file_type": "code",
       "source_file": "app/progress.tsx",
       "source_location": "L1",
-      "community": 15,
+      "community": 17,
       "norm_label": "progress.tsx",
       "id": "c_users_admin_downloads_neurotrack_app_progress_tsx"
     },
@@ -2816,7 +2951,7 @@
       "file_type": "code",
       "source_file": "app/_layout.tsx",
       "source_location": "L1",
-      "community": 0,
+      "community": 1,
       "norm_label": "_layout.tsx",
       "id": "c_users_admin_downloads_neurotrack_app_layout_tsx"
     },
@@ -2825,7 +2960,7 @@
       "file_type": "code",
       "source_file": "app/(auth)/onboarding.tsx",
       "source_location": "L1",
-      "community": 4,
+      "community": 2,
       "norm_label": "onboarding.tsx",
       "id": "c_users_admin_downloads_neurotrack_app_auth_onboarding_tsx"
     },
@@ -2834,7 +2969,7 @@
       "file_type": "code",
       "source_file": "app/(auth)/profile-setup.tsx",
       "source_location": "L1",
-      "community": 4,
+      "community": 2,
       "norm_label": "profile-setup.tsx",
       "id": "c_users_admin_downloads_neurotrack_app_auth_profile_setup_tsx"
     },
@@ -2843,7 +2978,7 @@
       "file_type": "code",
       "source_file": "app/(tabs)/add.tsx",
       "source_location": "L1",
-      "community": 18,
+      "community": 19,
       "norm_label": "add.tsx",
       "id": "c_users_admin_downloads_neurotrack_app_tabs_add_tsx"
     },
@@ -2879,7 +3014,7 @@
       "file_type": "code",
       "source_file": "app/(tabs)/tests.tsx",
       "source_location": "L1",
-      "community": 7,
+      "community": 16,
       "norm_label": "tests.tsx",
       "id": "c_users_admin_downloads_neurotrack_app_tabs_tests_tsx"
     },
@@ -2897,7 +3032,7 @@
       "file_type": "code",
       "source_file": "app/results/[disorder].tsx",
       "source_location": "L1",
-      "community": 2,
+      "community": 3,
       "norm_label": "[disorder].tsx",
       "id": "c_users_admin_downloads_neurotrack_app_results_disorder_tsx"
     },
@@ -2906,7 +3041,7 @@
       "file_type": "code",
       "source_file": "app/tests/asd.tsx",
       "source_location": "L1",
-      "community": 12,
+      "community": 13,
       "norm_label": "asd.tsx",
       "id": "c_users_admin_downloads_neurotrack_app_tests_asd_tsx"
     },
@@ -2915,7 +3050,7 @@
       "file_type": "code",
       "source_file": "app/tests/asd.tsx",
       "source_location": "L26",
-      "community": 12,
+      "community": 13,
       "norm_label": "handleselectoption()",
       "id": "tests_asd_handleselectoption"
     },
@@ -2924,7 +3059,7 @@
       "file_type": "code",
       "source_file": "app/tests/asd.tsx",
       "source_location": "L32",
-      "community": 12,
+      "community": 13,
       "norm_label": "handlenext()",
       "id": "tests_asd_handlenext"
     },
@@ -2933,7 +3068,7 @@
       "file_type": "code",
       "source_file": "app/tests/asd.tsx",
       "source_location": "L40",
-      "community": 12,
+      "community": 13,
       "norm_label": "handleback()",
       "id": "tests_asd_handleback"
     },
@@ -2942,7 +3077,7 @@
       "file_type": "code",
       "source_file": "app/tests/asd.tsx",
       "source_location": "L48",
-      "community": 12,
+      "community": 13,
       "norm_label": "handlesubmit()",
       "id": "tests_asd_handlesubmit"
     },
@@ -2951,7 +3086,7 @@
       "file_type": "code",
       "source_file": "app/tests/dysgraphia.tsx",
       "source_location": "L1",
-      "community": 7,
+      "community": 11,
       "norm_label": "dysgraphia.tsx",
       "id": "c_users_admin_downloads_neurotrack_app_tests_dysgraphia_tsx"
     },
@@ -2960,7 +3095,7 @@
       "file_type": "code",
       "source_file": "app/tests/dyslexia.tsx",
       "source_location": "L48",
-      "community": 2,
+      "community": 3,
       "norm_label": "startrecording()",
       "id": "tests_dyslexia_startrecording"
     },
@@ -2969,7 +3104,7 @@
       "file_type": "code",
       "source_file": "app/tests/dyslexia.tsx",
       "source_location": "L66",
-      "community": 2,
+      "community": 3,
       "norm_label": "stoprecording()",
       "id": "tests_dyslexia_stoprecording"
     },
@@ -2978,7 +3113,7 @@
       "file_type": "code",
       "source_file": "app/tests/dyslexia.tsx",
       "source_location": "L93",
-      "community": 2,
+      "community": 3,
       "norm_label": "handlesubmit()",
       "id": "tests_dyslexia_handlesubmit"
     },
@@ -2987,7 +3122,7 @@
       "file_type": "code",
       "source_file": "app/tests/adhd/completion.tsx",
       "source_location": "L6",
-      "community": 23,
+      "community": 22,
       "norm_label": "completionscreen()",
       "id": "adhd_completion_completionscreen"
     },
@@ -2996,7 +3131,7 @@
       "file_type": "code",
       "source_file": "app/tests/adhd/questionnaire.tsx",
       "source_location": "L27",
-      "community": 9,
+      "community": 8,
       "norm_label": "loaddata()",
       "id": "adhd_questionnaire_loaddata"
     },
@@ -3005,7 +3140,7 @@
       "file_type": "code",
       "source_file": "app/tests/adhd/questionnaire.tsx",
       "source_location": "L83",
-      "community": 9,
+      "community": 8,
       "norm_label": "saveprogress()",
       "id": "adhd_questionnaire_saveprogress"
     },
@@ -3014,7 +3149,7 @@
       "file_type": "code",
       "source_file": "components/ui/Badge.tsx",
       "source_location": "L1",
-      "community": 43,
+      "community": 46,
       "norm_label": "badge.tsx",
       "id": "c_users_admin_downloads_neurotrack_components_ui_badge_tsx"
     },
@@ -3023,7 +3158,7 @@
       "file_type": "code",
       "source_file": "components/ui/CustomTabBar.tsx",
       "source_location": "L1",
-      "community": 19,
+      "community": 18,
       "norm_label": "customtabbar.tsx",
       "id": "c_users_admin_downloads_neurotrack_components_ui_customtabbar_tsx"
     },
@@ -3032,7 +3167,7 @@
       "file_type": "code",
       "source_file": "constants/colors.ts",
       "source_location": "L1",
-      "community": 44,
+      "community": 47,
       "norm_label": "colors.ts",
       "id": "c_users_admin_downloads_neurotrack_constants_colors_ts"
     },
@@ -3041,7 +3176,7 @@
       "file_type": "code",
       "source_file": "constants/questions.ts",
       "source_location": "L1",
-      "community": 45,
+      "community": 48,
       "norm_label": "questions.ts",
       "id": "c_users_admin_downloads_neurotrack_constants_questions_ts"
     },
@@ -3050,7 +3185,7 @@
       "file_type": "code",
       "source_file": "hooks/useAuth.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 1,
       "norm_label": "useauth.ts",
       "id": "c_users_admin_downloads_neurotrack_hooks_useauth_ts"
     },
@@ -3059,7 +3194,7 @@
       "file_type": "code",
       "source_file": "services/scoring/adhd.ts",
       "source_location": "L1",
-      "community": 10,
+      "community": 9,
       "norm_label": "adhd.ts",
       "id": "c_users_admin_downloads_neurotrack_services_scoring_adhd_ts"
     },
@@ -3068,7 +3203,7 @@
       "file_type": "code",
       "source_file": "services/scoring/adhd.ts",
       "source_location": "L3",
-      "community": 10,
+      "community": 9,
       "norm_label": "getrisklevel()",
       "id": "scoring_adhd_getrisklevel"
     },
@@ -3077,7 +3212,7 @@
       "file_type": "code",
       "source_file": "services/scoring/adhd.ts",
       "source_location": "L9",
-      "community": 10,
+      "community": 9,
       "norm_label": "analyzeadhd()",
       "id": "scoring_adhd_analyzeadhd"
     },
@@ -3086,7 +3221,7 @@
       "file_type": "code",
       "source_file": "services/scoring/asd.ts",
       "source_location": "L1",
-      "community": 12,
+      "community": 13,
       "norm_label": "asd.ts",
       "id": "c_users_admin_downloads_neurotrack_services_scoring_asd_ts"
     },
@@ -3095,7 +3230,7 @@
       "file_type": "code",
       "source_file": "services/scoring/asd.ts",
       "source_location": "L3",
-      "community": 12,
+      "community": 13,
       "norm_label": "getrisklevel()",
       "id": "scoring_asd_getrisklevel"
     },
@@ -3104,7 +3239,7 @@
       "file_type": "code",
       "source_file": "services/scoring/asd.ts",
       "source_location": "L9",
-      "community": 12,
+      "community": 13,
       "norm_label": "analyzeasd()",
       "id": "scoring_asd_analyzeasd"
     },
@@ -3113,7 +3248,7 @@
       "file_type": "code",
       "source_file": "services/scoring/dyslexia.ts",
       "source_location": "L1",
-      "community": 2,
+      "community": 3,
       "norm_label": "dyslexia.ts",
       "id": "c_users_admin_downloads_neurotrack_services_scoring_dyslexia_ts"
     },
@@ -3122,7 +3257,7 @@
       "file_type": "code",
       "source_file": "services/scoring/dyslexia.ts",
       "source_location": "L6",
-      "community": 2,
+      "community": 3,
       "norm_label": "getrisklevel()",
       "id": "scoring_dyslexia_getrisklevel"
     },
@@ -3131,7 +3266,7 @@
       "file_type": "code",
       "source_file": "services/scoring/dyslexia.ts",
       "source_location": "L12",
-      "community": 2,
+      "community": 3,
       "norm_label": "comparetexts()",
       "id": "scoring_dyslexia_comparetexts"
     },
@@ -3140,7 +3275,7 @@
       "file_type": "code",
       "source_file": "services/scoring/dyslexia.ts",
       "source_location": "L31",
-      "community": 2,
+      "community": 3,
       "norm_label": "comparespelling()",
       "id": "scoring_dyslexia_comparespelling"
     },
@@ -3149,7 +3284,7 @@
       "file_type": "code",
       "source_file": "services/scoring/dyslexia.ts",
       "source_location": "L44",
-      "community": 2,
+      "community": 3,
       "norm_label": "analyzedyslexia()",
       "id": "scoring_dyslexia_analyzedyslexia"
     },
@@ -3158,7 +3293,7 @@
       "file_type": "code",
       "source_file": "types/index.ts",
       "source_location": "L1",
-      "community": 46,
+      "community": 49,
       "norm_label": "index.ts",
       "id": "c_users_admin_downloads_neurotrack_types_index_ts"
     },
@@ -3167,7 +3302,7 @@
       "file_type": "code",
       "source_file": "babel.config.js",
       "source_location": "L1",
-      "community": 47,
+      "community": 50,
       "norm_label": "babel.config.js",
       "id": "babel_config_js"
     },
@@ -3176,7 +3311,7 @@
       "file_type": "code",
       "source_file": "expo-env.d.ts",
       "source_location": "L1",
-      "community": 48,
+      "community": 51,
       "norm_label": "expo-env.d.ts",
       "id": "expo_env_d_ts"
     },
@@ -3185,7 +3320,7 @@
       "file_type": "code",
       "source_file": "firebase.config.js",
       "source_location": "L1",
-      "community": 49,
+      "community": 52,
       "norm_label": "firebase.config.js",
       "id": "firebase_config_js"
     },
@@ -3194,7 +3329,7 @@
       "file_type": "code",
       "source_file": "gemini.config.js",
       "source_location": "L1",
-      "community": 50,
+      "community": 53,
       "norm_label": "gemini.config.js",
       "id": "gemini_config_js"
     },
@@ -3203,7 +3338,7 @@
       "file_type": "code",
       "source_file": "tailwind.config.js",
       "source_location": "L1",
-      "community": 51,
+      "community": 54,
       "norm_label": "tailwind.config.js",
       "id": "tailwind_config_js"
     },
@@ -3221,7 +3356,7 @@
       "file_type": "code",
       "source_file": "app/tests/adhd.tsx",
       "source_location": "L49",
-      "community": 10,
+      "community": 9,
       "norm_label": "startreactionround()",
       "id": "tests_adhd_startreactionround"
     },
@@ -3230,7 +3365,7 @@
       "file_type": "code",
       "source_file": "app/tests/adhd.tsx",
       "source_location": "L61",
-      "community": 10,
+      "community": 9,
       "norm_label": "handlereactiontap()",
       "id": "tests_adhd_handlereactiontap"
     },
@@ -3239,7 +3374,7 @@
       "file_type": "code",
       "source_file": "app/tests/adhd.tsx",
       "source_location": "L107",
-      "community": 10,
+      "community": 9,
       "norm_label": "seqlengthforlevel()",
       "id": "tests_adhd_seqlengthforlevel"
     },
@@ -3248,7 +3383,7 @@
       "file_type": "code",
       "source_file": "app/tests/adhd.tsx",
       "source_location": "L109",
-      "community": 10,
+      "community": 9,
       "norm_label": "startmemoryround()",
       "id": "tests_adhd_startmemoryround"
     },
@@ -3257,7 +3392,7 @@
       "file_type": "code",
       "source_file": "app/tests/adhd.tsx",
       "source_location": "L131",
-      "community": 10,
+      "community": 9,
       "norm_label": "handlememorytap()",
       "id": "tests_adhd_handlememorytap"
     },
@@ -3266,7 +3401,7 @@
       "file_type": "code",
       "source_file": "app/tests/adhd.tsx",
       "source_location": "L200",
-      "community": 10,
+      "community": 9,
       "norm_label": "handlesubmit()",
       "id": "tests_adhd_handlesubmit"
     },
@@ -3275,7 +3410,7 @@
       "file_type": "code",
       "source_file": "app/tests/adhd.tsx",
       "source_location": "L226",
-      "community": 10,
+      "community": 9,
       "norm_label": "avgreactionms()",
       "id": "tests_adhd_avgreactionms"
     },
@@ -3284,7 +3419,7 @@
       "file_type": "code",
       "source_file": "components/ui/Badge.tsx",
       "source_location": "L1",
-      "community": 52,
+      "community": 55,
       "norm_label": "badge.tsx",
       "id": "components_ui_badge_tsx"
     },
@@ -3293,7 +3428,7 @@
       "file_type": "code",
       "source_file": "components/ui/Button.tsx",
       "source_location": "L1",
-      "community": 53,
+      "community": 56,
       "norm_label": "button.tsx",
       "id": "components_ui_button_tsx"
     },
@@ -3302,7 +3437,7 @@
       "file_type": "code",
       "source_file": "components/ui/Card.tsx",
       "source_location": "L1",
-      "community": 7,
+      "community": 16,
       "norm_label": "card.tsx",
       "id": "components_ui_card_tsx"
     },
@@ -3311,7 +3446,7 @@
       "file_type": "code",
       "source_file": "components/ui/ProgressBar.tsx",
       "source_location": "L1",
-      "community": 54,
+      "community": 57,
       "norm_label": "progressbar.tsx",
       "id": "components_ui_progressbar_tsx"
     },
@@ -3320,7 +3455,7 @@
       "file_type": "code",
       "source_file": "components/ui/RiskMeter.tsx",
       "source_location": "L1",
-      "community": 2,
+      "community": 3,
       "norm_label": "riskmeter.tsx",
       "id": "components_ui_riskmeter_tsx"
     },
@@ -3329,7 +3464,7 @@
       "file_type": "code",
       "source_file": "components/ui/TextFix.tsx",
       "source_location": "L1",
-      "community": 55,
+      "community": 58,
       "norm_label": "textfix.tsx",
       "id": "components_ui_textfix_tsx"
     },
@@ -3338,7 +3473,7 @@
       "file_type": "code",
       "source_file": "constants/exercises.ts",
       "source_location": "L1",
-      "community": 56,
+      "community": 59,
       "norm_label": "exercises.ts",
       "id": "constants_exercises_ts"
     },
@@ -3347,7 +3482,7 @@
       "file_type": "code",
       "source_file": "constants/questions.ts",
       "source_location": "L1",
-      "community": 57,
+      "community": 60,
       "norm_label": "questions.ts",
       "id": "constants_questions_ts"
     },
@@ -3356,7 +3491,7 @@
       "file_type": "code",
       "source_file": "services/gemini.ts",
       "source_location": "L1",
-      "community": 2,
+      "community": 3,
       "norm_label": "gemini.ts",
       "id": "services_gemini_ts"
     },
@@ -3365,7 +3500,7 @@
       "file_type": "code",
       "source_file": "services/scoring/adhd.ts",
       "source_location": "L1",
-      "community": 10,
+      "community": 9,
       "norm_label": "adhd.ts",
       "id": "services_scoring_adhd_ts"
     },
@@ -3374,7 +3509,7 @@
       "file_type": "code",
       "source_file": "services/scoring/asd.ts",
       "source_location": "L1",
-      "community": 12,
+      "community": 13,
       "norm_label": "asd.ts",
       "id": "services_scoring_asd_ts"
     },
@@ -3383,18 +3518,9 @@
       "file_type": "code",
       "source_file": "services/scoring/dyslexia.ts",
       "source_location": "L1",
-      "community": 2,
+      "community": 3,
       "norm_label": "dyslexia.ts",
       "id": "services_scoring_dyslexia_ts"
-    },
-    {
-      "label": "useAppStore.ts",
-      "file_type": "code",
-      "source_file": "store/useAppStore.ts",
-      "source_location": "L1",
-      "community": 4,
-      "norm_label": "useappstore.ts",
-      "id": "store_useappstore_ts"
     }
   ],
   "links": [
@@ -3446,11 +3572,51 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/profile.tsx",
-      "source_location": "L11",
+      "source_location": "L26",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "app_profile_tsx",
-      "target": "app_profile_profilescreen"
+      "target": "app_profile_handlelogout"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/profile.tsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_profile_tsx",
+      "target": "app_profile_getdisplayname"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/profile.tsx",
+      "source_location": "L52",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_profile_tsx",
+      "target": "app_profile_handlesavename"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/profile.tsx",
+      "source_location": "L68",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_profile_tsx",
+      "target": "app_profile_handleaddchild"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/profile.tsx",
+      "source_location": "L98",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_profile_tsx",
+      "target": "app_profile_handleremovechild"
     },
     {
       "relation": "contains",
@@ -3459,8 +3625,30 @@
       "source_location": "L11",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "c_users_admin_downloads_neurotrack_app_profile_tsx",
+      "source": "app_profile_tsx",
       "target": "app_profile_profilescreen"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/profile.tsx",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "app_profile_handlesavename",
+      "target": "firebase_firestore_saveprofile"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/profile.tsx",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "app_profile_handleaddchild",
+      "target": "firebase_firestore_saveprofile"
     },
     {
       "relation": "contains",
@@ -3683,27 +3871,6 @@
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "app_layout_tsx",
-      "target": "app_layout_rootlayout"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "app/_layout.tsx",
-      "source_location": "L47",
-      "weight": 1.0,
-      "source": "app_layout_rootlayout",
-      "target": "hooks_useauth_useauth"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/_layout.tsx",
-      "source_location": "L39",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "c_users_admin_downloads_neurotrack_app_layout_tsx",
       "target": "app_layout_rootlayout"
     },
     {
@@ -4497,6 +4664,47 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/tests.tsx",
+      "source_location": "L94",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_tabs_tests_tsx",
+      "target": "tabs_tests_handletestpress"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/tests.tsx",
+      "source_location": "L103",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_tabs_tests_tsx",
+      "target": "tabs_tests_proceedwithtest"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/tests.tsx",
+      "source_location": "L109",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_tabs_tests_tsx",
+      "target": "tabs_tests_handlechildselect"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(tabs)/tests.tsx",
+      "source_location": "L123",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tabs_tests_handlechildselect",
+      "target": "tabs_tests_proceedwithtest"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "app/(tabs)/_layout.tsx",
       "source_location": "L4",
       "weight": 1.0,
@@ -4513,141 +4721,6 @@
       "confidence_score": 1.0,
       "source": "c_users_admin_downloads_neurotrack_app_tabs_layout_tsx",
       "target": "tabs_layout_tablayout"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_results_disorder_tsx",
-      "target": "ui_riskmeter_riskmeter"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_results_disorder_tsx",
-      "target": "services_gemini_explainresult"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_results_disorder_tsx",
-      "target": "firebase_firestore_savetestresult"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L45",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_results_disorder_tsx",
-      "target": "results_disorder_fetchexplanation"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L63",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_results_disorder_tsx",
-      "target": "results_disorder_handlesaveandcontinue"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L80",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_results_disorder_tsx",
-      "target": "results_disorder_getmetriccards"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L129",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_results_disorder_tsx",
-      "target": "results_disorder_getinsightslist"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L47",
-      "weight": 1.0,
-      "source": "results_disorder_fetchexplanation",
-      "target": "services_gemini_explainresult"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L45",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "c_users_admin_downloads_neurotrack_app_results_disorder_tsx",
-      "target": "results_disorder_fetchexplanation"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L68",
-      "weight": 1.0,
-      "source": "results_disorder_handlesaveandcontinue",
-      "target": "firebase_firestore_savetestresult"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L63",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "c_users_admin_downloads_neurotrack_app_results_disorder_tsx",
-      "target": "results_disorder_handlesaveandcontinue"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L80",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "c_users_admin_downloads_neurotrack_app_results_disorder_tsx",
-      "target": "results_disorder_getmetriccards"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/results/[disorder].tsx",
-      "source_location": "L129",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "c_users_admin_downloads_neurotrack_app_results_disorder_tsx",
-      "target": "results_disorder_getinsightslist"
     },
     {
       "relation": "imports",
@@ -4894,9 +4967,9 @@
       "source_file": "app/tests/dysgraphia.tsx",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_tests_dysgraphia_tsx",
-      "target": "ui_card_card",
-      "confidence_score": 1.0
+      "target": "ui_card_card"
     },
     {
       "relation": "imports",
@@ -4908,6 +4981,28 @@
       "confidence_score": 1.0,
       "source": "app_tests_dysgraphia_tsx",
       "target": "scoring_dysgraphia_analyzedysgraphia"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_tests_dysgraphia_tsx",
+      "target": "services_cloudinary_uploadimagetocloudinary"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_tests_dysgraphia_tsx",
+      "target": "firebase_firestore_savetestresult"
     },
     {
       "relation": "contains",
@@ -4935,9 +5030,9 @@
       "source_file": "app/tests/dysgraphia.tsx",
       "source_location": "L54",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_tests_dysgraphia_tsx",
-      "target": "tests_dysgraphia_handleanalyze",
-      "confidence_score": 1.0
+      "target": "tests_dysgraphia_handleanalyze"
     },
     {
       "relation": "contains",
@@ -4945,9 +5040,9 @@
       "source_file": "app/tests/dysgraphia.tsx",
       "source_location": "L131",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_tests_dysgraphia_tsx",
-      "target": "tests_dysgraphia_handleback",
-      "confidence_score": 1.0
+      "target": "tests_dysgraphia_handleback"
     },
     {
       "relation": "contains",
@@ -4966,9 +5061,9 @@
       "source_file": "app/tests/dysgraphia.tsx",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_dysgraphia_pickimage",
-      "target": "tests_dysgraphia_handleanalyze",
-      "confidence_score": 1.0
+      "target": "tests_dysgraphia_handleanalyze"
     },
     {
       "relation": "contains",
@@ -4987,9 +5082,9 @@
       "source_file": "app/tests/dysgraphia.tsx",
       "source_location": "L50",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_dysgraphia_takephoto",
-      "target": "tests_dysgraphia_handleanalyze",
-      "confidence_score": 1.0
+      "target": "tests_dysgraphia_handleanalyze"
     },
     {
       "relation": "contains",
@@ -5007,10 +5102,32 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L65",
+      "weight": 1.0,
+      "source": "tests_dysgraphia_handleanalyze",
+      "target": "services_cloudinary_uploadimagetocloudinary"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/tests/dysgraphia.tsx",
       "source_location": "L118",
       "weight": 1.0,
       "source": "tests_dysgraphia_handleanalyze",
       "target": "scoring_dysgraphia_analyzedysgraphia"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/tests/dysgraphia.tsx",
+      "source_location": "L136",
+      "weight": 1.0,
+      "source": "tests_dysgraphia_handleanalyze",
+      "target": "firebase_firestore_savetestresult"
     },
     {
       "relation": "imports",
@@ -7774,6 +7891,17 @@
       "source_location": "L5",
       "weight": 1.0,
       "confidence_score": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "ui_riskmeter_riskmeter"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "c_users_admin_downloads_neurotrack_app_results_disorder_tsx",
       "target": "ui_riskmeter_riskmeter"
     },
@@ -7992,6 +8120,17 @@
       "target": "hooks_useauth_useauth"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/_layout.tsx",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "app_layout_rootlayout",
+      "target": "hooks_useauth_useauth"
+    },
+    {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -8022,6 +8161,16 @@
       "confidence_score": 1.0,
       "source": "c_users_admin_downloads_neurotrack_hooks_useauth_ts",
       "target": "hooks_useauth_useauth"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/cloudinary.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "services_cloudinary_ts",
+      "target": "services_cloudinary_uploadimagetocloudinary"
     },
     {
       "relation": "contains",
@@ -8083,6 +8232,28 @@
       "confidence_score": 1.0,
       "source": "services_gemini_ts",
       "target": "services_gemini_callgemini"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "services_gemini_explainresult"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "results_disorder_fetchexplanation",
+      "target": "services_gemini_explainresult"
     },
     {
       "relation": "imports",
@@ -8476,6 +8647,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "services/firebase/firestore.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "services_firebase_firestore_ts",
+      "target": "firebase_firestore_uploadhandwritingimage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/firebase/firestore.ts",
       "source_location": "L29",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -8594,6 +8775,28 @@
       "source_location": "L7",
       "weight": 1.0,
       "confidence_score": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "firebase_firestore_savetestresult"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "results_disorder_handlesaveandcontinue",
+      "target": "firebase_firestore_savetestresult"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "c_users_admin_downloads_neurotrack_app_results_disorder_tsx",
       "target": "firebase_firestore_savetestresult"
     },
@@ -8656,21 +8859,21 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "services/scoring/dysgraphia.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "services_scoring_dysgraphia_ts",
-      "target": "scoring_dysgraphia_getrisklevel"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "services/scoring/dysgraphia.ts",
       "source_location": "L9",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "services_scoring_dysgraphia_ts",
       "target": "scoring_dysgraphia_analyzedysgraphia"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/dysgraphia.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "services_scoring_dysgraphia_ts",
+      "target": "scoring_dysgraphia_getrisklevel"
     },
     {
       "relation": "calls",
@@ -8681,16 +8884,6 @@
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "scoring_dysgraphia_analyzedysgraphia",
-      "target": "scoring_dysgraphia_getrisklevel"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "services/scoring/dysgraphia.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "c_users_admin_downloads_neurotrack_services_scoring_dysgraphia_ts",
       "target": "scoring_dysgraphia_getrisklevel"
     },
     {
@@ -8732,6 +8925,16 @@
       "source_location": "L7",
       "weight": 1.0,
       "confidence_score": 1.0,
+      "source": "store_useappstore_ts",
+      "target": "store_useappstore_calculatestreakandpoints"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "store/useAppStore.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "c_users_admin_downloads_neurotrack_store_useappstore_ts",
       "target": "store_useappstore_calculatestreakandpoints"
     },
@@ -8749,12 +8952,112 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "store/useAppStore.ts",
-      "source_location": "L7",
+      "source_file": "app/profile.tsx",
+      "source_location": "L11",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "store_useappstore_ts",
-      "target": "store_useappstore_calculatestreakandpoints"
+      "source": "c_users_admin_downloads_neurotrack_app_profile_tsx",
+      "target": "app_profile_profilescreen"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/_layout.tsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "c_users_admin_downloads_neurotrack_app_layout_tsx",
+      "target": "app_layout_rootlayout"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "results_disorder_fetchexplanation"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L63",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "results_disorder_handlesaveandcontinue"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L80",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "results_disorder_getmetriccards"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L129",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_results_disorder_tsx",
+      "target": "results_disorder_getinsightslist"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "c_users_admin_downloads_neurotrack_app_results_disorder_tsx",
+      "target": "results_disorder_fetchexplanation"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L63",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "c_users_admin_downloads_neurotrack_app_results_disorder_tsx",
+      "target": "results_disorder_handlesaveandcontinue"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L80",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "c_users_admin_downloads_neurotrack_app_results_disorder_tsx",
+      "target": "results_disorder_getmetriccards"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/results/[disorder].tsx",
+      "source_location": "L129",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "c_users_admin_downloads_neurotrack_app_results_disorder_tsx",
+      "target": "results_disorder_getinsightslist"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/scoring/dysgraphia.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "c_users_admin_downloads_neurotrack_services_scoring_dysgraphia_ts",
+      "target": "scoring_dysgraphia_getrisklevel"
     },
     {
       "relation": "contains",
@@ -9099,5 +9402,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "f7e88eb29238f5ea699f61c487bfd35c533d21f3"
+  "built_at_commit": "48bcbc4c6a6638c3d01636bf1673920cf7d0ed2b"
 }

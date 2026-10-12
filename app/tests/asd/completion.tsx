@@ -9,10 +9,11 @@ import { StatusBar } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { AsdIasqResult } from '../../../types';
+import { saveTestResult } from '../../../services/firebase/firestore';
 
 export default function ASDCompletionScreen() {
   const router = useRouter();
-  const { user, setLatestResult } = useAppStore();
+  const { user, currentChildId, setLatestResult, addTestResult } = useAppStore();
   const { assessmentId, informant } = useLocalSearchParams<{ assessmentId: string, informant: string }>();
 
   useEffect(() => {
@@ -36,6 +37,7 @@ export default function ASDCompletionScreen() {
         if (!scoring) return;
 
         const interpretation = aData.interpretation;
+        const assignedChildId = aData.childId || currentChildId || undefined;
 
         // Build the AsdIasqResult matching types/index.ts
         const finalResult: AsdIasqResult = {
@@ -52,7 +54,16 @@ export default function ASDCompletionScreen() {
           developmentalHistory: iData.developmentalHistory,
           functioningContext: iData.functioningContext,
           date: new Date().toISOString(),
+          childId: assignedChildId,
         };
+
+        if (user?.uid) {
+          const resultToSave = Object.fromEntries(
+            Object.entries(finalResult as any).filter(([, v]) => v !== undefined)
+          ) as any;
+          await saveTestResult(user.uid, resultToSave);
+          addTestResult(finalResult);
+        }
 
         if (isMounted) {
           setLatestResult(finalResult);

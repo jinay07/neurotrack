@@ -16,9 +16,16 @@ export default function ProgressScreen() {
   const [selectedDisorder, setSelectedDisorder] = useState<string>('all');
   const [selectedHistoryType, setSelectedHistoryType] = useState<'tests' | 'exercises'>('tests');
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const isStandaloneProgressPage = pathname === '/progress-details';
   const activeInsightsDate = selectedInsightsDate ?? new Date();
   const navTitle = pathname === '/streaks' ? 'My Streaks' : 'My Progress';
+
+  const handleBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/(tabs)/dashboard');
+    }
+  };
 
   const getTotalDays = () => {
     if (!profile?.createdAt) return 1;
@@ -118,13 +125,9 @@ export default function ProgressScreen() {
       {/* Nav header — matches dyslexia pattern */}
       <View style={{ paddingTop: insets.top, backgroundColor: '#FFFFFF' }}>
         <View style={styles.navBar}>
-          {isStandaloneProgressPage ? (
-            <TouchableOpacity onPress={() => router.back()} style={styles.navBackBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-              <Ionicons name={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'} size={26} color="#111" />
-            </TouchableOpacity>
-          ) : (
-            <View style={styles.navSpacer} />
-          )}
+          <TouchableOpacity onPress={handleBack} style={styles.navBackBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+            <Ionicons name={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'} size={26} color="#111" />
+          </TouchableOpacity>
           <Text style={styles.navTitle}>{navTitle}</Text>
           <View style={styles.navSpacer} />
         </View>

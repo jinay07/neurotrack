@@ -54,7 +54,8 @@ export default function NonwordDecodingScreen() {
 
   const age = profile?.age ?? 0;
   const gradeStr = profile?.grade || null;
-  const gradeNum = gradeStr ? parseInt(gradeStr, 10) : null;
+  const gradeMatch = gradeStr ? gradeStr.match(/\d+/) : null;
+  const gradeNum = gradeMatch ? parseInt(gradeMatch[0], 10) : (gradeStr && /kindergarten|kg/i.test(gradeStr) ? 1 : null);
   const grade = gradeNum !== null && !isNaN(gradeNum) ? gradeNum : null;
 
   // Retrieve correct form configuration

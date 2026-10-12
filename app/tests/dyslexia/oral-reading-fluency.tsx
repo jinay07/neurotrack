@@ -21,7 +21,8 @@ export default function OralReadingFluencyScreen() {
   
   const age = currentProfile?.age || 0;
   const gradeStr = currentProfile?.grade || null;
-  const gradeNum = gradeStr ? parseInt(gradeStr, 10) : null;
+  const gradeMatch = gradeStr ? gradeStr.match(/\d+/) : null;
+  const gradeNum = gradeMatch ? parseInt(gradeMatch[0], 10) : (gradeStr && /kindergarten|kg/i.test(gradeStr) ? 1 : null);
   const grade = gradeNum !== null && !isNaN(gradeNum) ? gradeNum : null;
   const form = useMemo(() => getORFFormForChild(age, grade), [age, grade]);
 
@@ -802,8 +803,8 @@ const styles = StyleSheet.create({
   instructionNote: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, backgroundColor: '#F8F9FF', borderRadius: 10, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: '#E0E7FF' },
   instructionNoteText: { flex: 1, fontSize: 14, color: '#4B5563', lineHeight: 20 },
 
-  ctaShadow: { backgroundColor: '#FFFFFF', borderRadius: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 20, elevation: 12 },
-  ctaButton: { backgroundColor: Colors.primary, borderRadius: 20, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  ctaShadow: { backgroundColor: '#FFFFFF', borderRadius: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 20, elevation: 12 },
+  ctaButton: { backgroundColor: Colors.primary, borderRadius: 24, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
   ctaButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
   
   centerContent: { alignItems: 'center', paddingVertical: 20 },

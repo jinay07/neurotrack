@@ -77,7 +77,8 @@ export default function SpellingScreen() {
 
   const age = profile?.age ?? 0;
   const gradeStr = profile?.grade || null;
-  const gradeNum = gradeStr ? parseInt(gradeStr, 10) : null;
+  const gradeMatch = gradeStr ? gradeStr.match(/\d+/) : null;
+  const gradeNum = gradeMatch ? parseInt(gradeMatch[0], 10) : (gradeStr && /kindergarten|kg/i.test(gradeStr) ? 1 : null);
   const grade = gradeNum !== null && !isNaN(gradeNum) ? gradeNum : null;
 
   const [screen, setScreen] = useState<ScreenState>('intro');
@@ -582,8 +583,8 @@ const styles = StyleSheet.create({
   researchLabel: { fontSize: 12, fontWeight: '700', color: '#6B7280', width: 70 },
   researchValue: { fontSize: 12, color: '#374151', flex: 1, flexWrap: 'wrap' },
 
-  ctaShadow: { backgroundColor: '#FFFFFF', borderRadius: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 20, elevation: 12 },
-  ctaButton: { backgroundColor: Colors.primary, borderRadius: 20, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  ctaShadow: { backgroundColor: '#FFFFFF', borderRadius: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 20, elevation: 12 },
+  ctaButton: { backgroundColor: Colors.primary, borderRadius: 24, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
   ctaButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
 
   successIconCircle: { width: 96, height: 96, borderRadius: 48, backgroundColor: '#E8F5E9', alignItems: 'center', justifyContent: 'center', marginBottom: 20 },

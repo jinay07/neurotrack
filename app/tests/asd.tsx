@@ -12,6 +12,7 @@ import { createAsdAssessment } from '../../services/firebase/assessment';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Colors } from '../../constants/colors';
+import { TestHistoryList } from '../../components/ui/TestHistoryList';
 
 type Step = 'intro' | 'informant' | 'routing' | 'unsupported' | 'error';
 type InformantSelection = 'parent' | 'caregiver';
@@ -19,7 +20,10 @@ type InformantSelection = 'parent' | 'caregiver';
 export default function ASDScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { user, profile } = useAppStore();
+  const { user, profile, recentTests, currentChildId, setLatestResult } = useAppStore();
+
+  const activeChild = profile?.children?.find(c => c.id === currentChildId);
+  const asdHistory = recentTests.filter(t => t.disorder === 'asd' && (!currentChildId || t.childId === currentChildId));
 
   const [currentStep, setCurrentStep] = useState<Step>('intro');
   const [informant, setInformant] = useState<InformantSelection>('parent');
@@ -33,7 +37,9 @@ export default function ASDScreen() {
   };
 
   const handleInformantSelection = async () => {
-    if (!profile?.age) {
+    const age = activeChild?.age ?? profile?.age;
+
+    if (!age) {
       setErrorMessage('Child age is missing from your profile. Please update your onboarding information.');
       setCurrentStep('error');
       return;
@@ -44,8 +50,6 @@ export default function ASDScreen() {
       return;
     }
 
-    const age = profile.age;
-
     if (age < 3 || age > 18) {
       setCurrentStep('unsupported');
       return;
@@ -55,7 +59,7 @@ export default function ASDScreen() {
     setIsProcessing(true);
 
     try {
-      const assessmentId = await createAsdAssessment(user.uid, age, informant);
+      const assessmentId = await createAsdAssessment(user.uid, age, informant, currentChildId || undefined);
       router.push({ pathname: '/tests/asd/developmental-history', params: { assessmentId, informant } } as any);
     } catch (e: any) {
       setErrorMessage(e.message || 'Failed to create assessment.');
@@ -172,6 +176,21 @@ export default function ASDScreen() {
                 icon={<Ionicons name="arrow-forward" size={20} color="#FFFFFF" />} 
                 iconPosition="right"
                 onPress={handleStart} 
+              />
+            </View>
+
+            {/* Test History Section */}
+            <View style={{ marginTop: 40, marginBottom: 16 }}>
+              <Text style={{ fontSize: 20, fontWeight: '800', color: '#111827', marginBottom: 16 }}>
+                Past Results
+              </Text>
+              <TestHistoryList 
+                results={asdHistory} 
+                onPressItem={(result) => {
+                  setLatestResult(result);
+                  router.push({ pathname: '/results/asd' });
+                }}
+                getChildName={(childId) => profile?.children?.find(c => c.id === childId)?.name || 'Unknown Child'}
               />
             </View>
           </Animated.View>

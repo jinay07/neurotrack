@@ -4,7 +4,7 @@
     "hash": "e51cbbd063252e7852bbba41774df9c6"
   },
   "D:\\neurotrack\\expo-env.d.ts": {
-    "mtime": 1789821078.508936,
+    "mtime": 1791400106.0466514,
     "hash": "0dd9dccdb4b08595bc83df70d6a154d3"
   },
   "D:\\neurotrack\\firebase.config.js": {
@@ -20,32 +20,32 @@
     "hash": "769ac0844761e9926b9e7036ea7d538c"
   },
   "D:\\neurotrack\\app\\profile.tsx": {
-    "mtime": 1789823160.8072014,
-    "hash": "8e107e91a4639044bde90db40364bb03"
+    "mtime": 1791298299.9453843,
+    "hash": "f84c64abfa3ee8ec9bdbc16616a18592"
   },
   "D:\\neurotrack\\app\\progress.tsx": {
-    "mtime": 1789823160.809214,
-    "hash": "0b5d3612eb85b760dd14e5ca2e7e497a"
+    "mtime": 1791294508.9275846,
+    "hash": "401b8db9cf18f63e09362c557ab32f4e"
   },
   "D:\\neurotrack\\app\\_layout.tsx": {
-    "mtime": 1789823778.9563994,
-    "hash": "38e2d79575c4b569708d585b496bcb04"
+    "mtime": 1791400228.5612903,
+    "hash": "5c15c7a34b0c6768147654c5fe5d5b20"
   },
   "D:\\neurotrack\\app\\(auth)\\login.tsx": {
-    "mtime": 1789806833.3485858,
-    "hash": "0991fff27fe5d5a1b935e5eca4c8b1b3"
+    "mtime": 1791297898.6314087,
+    "hash": "c8030a7f8d34ddb1e848c444c899caf1"
   },
   "D:\\neurotrack\\app\\(auth)\\onboarding.tsx": {
-    "mtime": 1789823160.8051913,
-    "hash": "10281a46d6274f75a6290c760668c514"
+    "mtime": 1791294508.919911,
+    "hash": "c74ee81219b3625f6603c859084f5826"
   },
   "D:\\neurotrack\\app\\(auth)\\profile-setup.tsx": {
-    "mtime": 1789806833.3664186,
-    "hash": "6db371854f020fb976a7b49bf0c157a0"
+    "mtime": 1791294508.919911,
+    "hash": "b22d35827eb5d4f758a2aabb54f354e9"
   },
   "D:\\neurotrack\\app\\(auth)\\signup.tsx": {
-    "mtime": 1789806833.3737423,
-    "hash": "d84463a16e302888756fecd7a13ed401"
+    "mtime": 1791297979.4764402,
+    "hash": "b870c006aeb216ccb27636e0112d5459"
   },
   "D:\\neurotrack\\app\\(auth)\\_layout.tsx": {
     "mtime": 1789806833.379637,
@@ -56,32 +56,36 @@
     "hash": "82b4d28f1ae7c88694a1fb04cf55c2f7"
   },
   "D:\\neurotrack\\app\\(tabs)\\dashboard.tsx": {
-    "mtime": 1789823160.8051913,
-    "hash": "25a0cef4735802c8b098f966c8f7f677"
+    "mtime": 1791354798.1628397,
+    "hash": "453cc30517817be2aa8d60733c98b23b"
   },
   "D:\\neurotrack\\app\\(tabs)\\exercises.tsx": {
-    "mtime": 1789822593.9805932,
-    "hash": "3c8549b8830bf2929aeaa2a351da2b29"
+    "mtime": 1791294508.9230638,
+    "hash": "e412c5d219144f8e445999738700e860"
   },
   "D:\\neurotrack\\app\\(tabs)\\streaks.tsx": {
     "mtime": 1789823881.8439994,
     "hash": "a59f7629b643ba31c242876f7e5a72c3"
   },
   "D:\\neurotrack\\app\\(tabs)\\tests.tsx": {
-    "mtime": 1789822583.46054,
-    "hash": "ab3e213395aa6cef2edd2b3fc9ce6fb5"
+    "mtime": 1791298665.3792534,
+    "hash": "cd45f9ce899741165548886b2cda5b7b"
   },
   "D:\\neurotrack\\app\\(tabs)\\_layout.tsx": {
     "mtime": 1789823604.1028652,
     "hash": "bbaa25c1483c3408425091ab6166c6ce"
   },
-  "D:\\neurotrack\\app\\results\\asd.tsx": {
-    "mtime": 1789823160.8101623,
-    "hash": "cf10f871494c35c7abdd9f3ff7fa1444"
+  "D:\\neurotrack\\app\\results\\adhd.tsx": {
+    "mtime": 1791400935.8618932,
+    "hash": "a8596584532269f42c48ea6943c4813d"
   },
-  "D:\\neurotrack\\app\\results\\[disorder].tsx": {
-    "mtime": 1789975269.9877877,
-    "hash": "3a50e1c2eceee291586b77447d7eafa1"
+  "D:\\neurotrack\\app\\results\\asd.tsx": {
+    "mtime": 1791400913.3959002,
+    "hash": "d347e305be934e27c55eb3a0619231f3"
+  },
+  "D:\\neurotrack\\app\\results\\dysgraphia.tsx": {
+    "mtime": 1791400876.5926292,
+    "hash": "ee7a6008d676d600eeac3fa903ba47fa"
   },
   "D:\\neurotrack\\app\\tests\\adhd.tsx": {
     "mtime": 1789823160.8144927,
@@ -92,16 +96,16 @@
     "hash": "3eb60ca83d53fe35f6b2ef860846fd78"
   },
   "D:\\neurotrack\\app\\tests\\dysgraphia.tsx": {
-    "mtime": 1789975269.9985282,
-    "hash": "9ac2bb5acaa13b9f16fbe5c7135dbc20"
+    "mtime": 1791400530.1767838,
+    "hash": "7c44fcbc86f182d1b11d9e20fbf93b45"
   },
   "D:\\neurotrack\\app\\tests\\dyslexia.tsx": {
-    "mtime": 1789823160.822636,
-    "hash": "7f364131b2eae3e9e1360c6653fab77e"
+    "mtime": 1791401242.243611,
+    "hash": "0fd2a9be1edd1d6edeca3a0779f4b9df"
   },
   "D:\\neurotrack\\app\\tests\\adhd\\attention.tsx": {
-    "mtime": 1789823160.8132956,
-    "hash": "3ff959f8be3faa70507ceb88b3c5efb5"
+    "mtime": 1791294521.0969217,
+    "hash": "543a87c0d67a736f607939cfe8c8cb59"
   },
   "D:\\neurotrack\\app\\tests\\adhd\\completion.tsx": {
     "mtime": 1789815403.9555244,
@@ -116,8 +120,8 @@
     "hash": "6ef67eb4bb989ebad667bddceaa2c4b2"
   },
   "D:\\neurotrack\\app\\tests\\adhd\\working-memory.tsx": {
-    "mtime": 1789823160.8144927,
-    "hash": "c1e56931f3f1b0736a0f1aa1e68667b6"
+    "mtime": 1791354784.0711641,
+    "hash": "c4d17edf1ca9ec49f65d7d72e1364daf"
   },
   "D:\\neurotrack\\app\\tests\\asd\\completion.tsx": {
     "mtime": 1789815392.8720772,
@@ -156,7 +160,7 @@
     "hash": "2461059f781378bb9052b282e1187af0"
   },
   "D:\\neurotrack\\app\\tests\\dyslexia\\results.tsx": {
-    "mtime": 1789823160.821298,
+    "mtime": 1791401572.0241897,
     "hash": "23785edbe7704e38f31894d50b007a8c"
   },
   "D:\\neurotrack\\app\\tests\\dyslexia\\sound-awareness.tsx": {
@@ -164,8 +168,8 @@
     "hash": "70586b39ef0a9b2d5b8a40ca11005cf2"
   },
   "D:\\neurotrack\\app\\tests\\dyslexia\\spelling.tsx": {
-    "mtime": 1789815427.6623285,
-    "hash": "74ed1131599cd8cbd9c51a3540147c6f"
+    "mtime": 1791294521.1004286,
+    "hash": "a3735d12259b00e9f8e942d9d8105c58"
   },
   "D:\\neurotrack\\app\\tests\\dyslexia\\word-reading.tsx": {
     "mtime": 1789823160.822636,
@@ -190,6 +194,10 @@
   "D:\\neurotrack\\components\\ui\\RiskMeter.tsx": {
     "mtime": 1777043326.264035,
     "hash": "dc90cb2cf562f2c274ccea3604765f85"
+  },
+  "D:\\neurotrack\\components\\ui\\TestHistoryList.tsx": {
+    "mtime": 1791401757.8068926,
+    "hash": "2d26d04e39324cbc72aae5b446938596"
   },
   "D:\\neurotrack\\components\\ui\\TextFix.tsx": {
     "mtime": 1777738092.3449464,
@@ -244,8 +252,12 @@
     "hash": "42593404d4b92b43bb6773be90d20673"
   },
   "D:\\neurotrack\\hooks\\useAuth.ts": {
-    "mtime": 1789975270.0067537,
-    "hash": "d0658fddc3cd26281056f27145c42b32"
+    "mtime": 1791298088.2919464,
+    "hash": "0a58f023ea5547cd03806271be1577a2"
+  },
+  "D:\\neurotrack\\services\\cloudinary.ts": {
+    "mtime": 1791294508.9807844,
+    "hash": "dd1c62d926b04195d861a79a8668672a"
   },
   "D:\\neurotrack\\services\\dyslexiaGuidance.ts": {
     "mtime": 1789732868.1304162,
@@ -260,32 +272,32 @@
     "hash": "c51584dbbf58086a0b72281942217175"
   },
   "D:\\neurotrack\\services\\firebase\\auth.ts": {
-    "mtime": 1786703349.1339316,
-    "hash": "c583d9ec7b453ce42eb5695f135ac57c"
+    "mtime": 1791294508.9855385,
+    "hash": "48a18a461adbd8e1e7d8450be93a57a9"
   },
   "D:\\neurotrack\\services\\firebase\\dyslexiaAssessment.ts": {
     "mtime": 1789731863.8719306,
     "hash": "29430f2d2d42efdcbcc7b73dd7ba1dc1"
   },
   "D:\\neurotrack\\services\\firebase\\firestore.ts": {
-    "mtime": 1785917423.0652378,
-    "hash": "98a53b8243a94099af118342ff501dec"
+    "mtime": 1791294508.9855385,
+    "hash": "645a8e720523103b70c2fbc46b4c0e71"
   },
   "D:\\neurotrack\\services\\firebase\\init.ts": {
-    "mtime": 1785916658.6926115,
-    "hash": "7849a24dbc4124d09d2e835d00c26b04"
+    "mtime": 1791294508.9874175,
+    "hash": "e7e649a3baeddc2636c5fe17794cd219"
   },
   "D:\\neurotrack\\services\\scoring\\dysgraphia.ts": {
-    "mtime": 1789975270.076012,
-    "hash": "49b0270c5ee980f0bbee560ee13acab8"
+    "mtime": 1791304578.6562562,
+    "hash": "6695df3b6b10af873f30c37c4de9b01c"
   },
   "D:\\neurotrack\\store\\useAppStore.ts": {
-    "mtime": 1785916576.3644524,
-    "hash": "082bdd6fe23cd62cb2f14ee94a30e1b2"
+    "mtime": 1791294508.9963338,
+    "hash": "9a2decd0f70a019d6666a97631b13009"
   },
   "D:\\neurotrack\\types\\index.ts": {
-    "mtime": 1789975270.115831,
-    "hash": "824594be17ed725daecde8878e95c204"
+    "mtime": 1791304553.8152165,
+    "hash": "8d59a7b74f035750cc075fe843fefd67"
   },
   "D:\\neurotrack\\Correct order.txt": {
     "mtime": 1789324258.202388,

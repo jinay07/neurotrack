@@ -61,6 +61,7 @@ export interface DysgraphiaResult {
   rawProbability?: string;
   imageUrl?: string;
   localImageBase64?: string;
+  childId?: string;
 }
 
 export interface DyslexiaResult {
@@ -76,6 +77,7 @@ export interface DyslexiaResult {
   transcription?: string;
   expectedText?: string;
   date: string;
+  childId?: string;
 }
 
 export interface ASDResult {
@@ -86,6 +88,7 @@ export interface ASDResult {
   behavioralSummary: string[];
   aiExplanation?: string;
   date: string;
+  childId?: string;
 }
 
 export interface AsdIasqResult {
@@ -111,6 +114,7 @@ export interface AsdIasqResult {
   developmentalHistory?: any;
   functioningContext?: any;
   aiExplanation?: string;
+  childId?: string;
 }
 
 export interface ADHDResult {
@@ -123,6 +127,7 @@ export interface ADHDResult {
   focusInsights: string[];
   aiExplanation?: string;
   date: string;
+  childId?: string;
 }
 
 export type TestResult = (DysgraphiaResult | DyslexiaResult | ASDResult | AsdIasqResult | ADHDResult) & { childId?: string };

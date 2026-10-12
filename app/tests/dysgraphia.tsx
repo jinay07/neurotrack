@@ -133,8 +133,12 @@ export default function DysgraphiaScreen() {
         if (currentChildId) {
           (parsedResult as any).childId = currentChildId;
         }
-        await saveTestResult(user.uid, parsedResult as any);
-        addTestResult(parsedResult as any);
+        // Firestore rejects undefined values — strip them before saving
+        const resultToSave = Object.fromEntries(
+          Object.entries(parsedResult as any).filter(([, v]) => v !== undefined)
+        ) as any;
+        await saveTestResult(user.uid, resultToSave);
+        addTestResult(resultToSave);
       }
 
       setLatestResult(parsedResult);

@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { Platform,  View, StyleSheet, ScrollView, TouchableOpacity, Modal, Alert, KeyboardAvoidingView } from 'react-native';
+import React, { useState, useRef, useEffect } from 'react';
+import { Platform, View, StyleSheet, ScrollView, TouchableOpacity, Modal, Alert, Keyboard, Animated } from 'react-native';
 import { Text, TextInput } from '../components/ui/TextFix';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
-import { useAppStore, calculateStreakAndPoints } from '../store/useAppStore';
+import { useAppStore, calculateStreakAndPoints, formatGradeDisplay } from '../store/useAppStore';
 import { useRouter } from 'expo-router';
 import { signOut } from '../services/firebase/auth';
 import { saveProfile } from '../services/firebase/firestore';
@@ -20,6 +20,56 @@ export default function ProfileScreen() {
   const [newChildName, setNewChildName] = useState('');
   const [newChildAge, setNewChildAge] = useState('');
   const [newChildGrade, setNewChildGrade] = useState('');
+  const ageRef = useRef<any>(null);
+  const gradeRef = useRef<any>(null);
+  const keyboardPaddingAnim = useRef(new Animated.Value(0)).current;
+  const lockedOffsetRef = useRef<number>(0);
+
+  useEffect(() => {
+    const showEvent = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    const hideEvent = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+
+    const showSub = Keyboard.addListener(showEvent, (e) => {
+      const h = e.endCoordinates?.height || 0;
+      // On iOS, shift slightly down by 26px to eliminate the gap between card and keyboard
+      const targetOffset = Math.max(0, h - (Platform.OS === 'ios' ? 26 : 0));
+
+      // Lock offset so subsequent focus events (e.g. focusing Age or Grade)
+      // do not recalculate or jump higher
+      if (lockedOffsetRef.current === 0) {
+        lockedOffsetRef.current = targetOffset;
+        Animated.timing(keyboardPaddingAnim, {
+          toValue: targetOffset,
+          duration: Platform.OS === 'ios' ? (e.duration || 250) : 150,
+          useNativeDriver: false,
+        }).start();
+      }
+    });
+
+    const hideSub = Keyboard.addListener(hideEvent, (e) => {
+      lockedOffsetRef.current = 0;
+      Animated.timing(keyboardPaddingAnim, {
+        toValue: 0,
+        duration: Platform.OS === 'ios' ? (e.duration || 250) : 150,
+        useNativeDriver: false,
+      }).start();
+    });
+
+    return () => {
+      showSub.remove();
+      hideSub.remove();
+    };
+  }, []);
+
+  const closeAddChildModal = () => {
+    Keyboard.dismiss();
+    lockedOffsetRef.current = 0;
+    keyboardPaddingAnim.setValue(0);
+    setShowAddChild(false);
+    setNewChildName('');
+    setNewChildAge('');
+    setNewChildGrade('');
+  };
   
   const { points } = React.useMemo(() => calculateStreakAndPoints(exerciseLogs), [exerciseLogs]);
 
@@ -86,10 +136,7 @@ export default function ProfileScreen() {
       };
       await saveProfile(user.uid, updatedProfile);
       setProfile(updatedProfile);
-      setShowAddChild(false);
-      setNewChildName('');
-      setNewChildAge('');
-      setNewChildGrade('');
+      closeAddChildModal();
     } catch (error) {
       console.error('Failed to add child:', error);
     }
@@ -192,7 +239,7 @@ export default function ProfileScreen() {
             <ListItem 
               icon="school-outline" 
               title="Grade" 
-              value={child.grade ? (/^\d+$/.test(child.grade) ? `Grade ${child.grade}` : child.grade) : 'Not provided'} 
+              value={child.grade || child.age ? formatGradeDisplay(child.grade, child.age) : 'Not provided'} 
               isLast 
             />
           </View>
@@ -236,45 +283,75 @@ export default function ProfileScreen() {
       </ScrollView>
 
       {/* Add Child Modal */}
-      <Modal visible={showAddChild} animationType="slide" transparent>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
-          <View style={styles.modalOverlay}>
-            <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setShowAddChild(false)} />
+      <Modal
+        visible={showAddChild}
+        animationType="slide"
+        transparent
+        statusBarTranslucent
+        onRequestClose={closeAddChildModal}
+      >
+        <Animated.View style={[styles.modalOverlay, { paddingBottom: keyboardPaddingAnim }]}>
+          <TouchableOpacity
+            style={StyleSheet.absoluteFill}
+            activeOpacity={1}
+            onPress={closeAddChildModal}
+          />
           <View style={styles.modalContent}>
             <View style={styles.modalDragIndicator} />
             <Text style={styles.modalTitle}>Add Child</Text>
             
             <Text style={styles.inputLabel}>Child Name</Text>
-            <TextInput style={styles.modalInput} value={newChildName} onChangeText={setNewChildName} placeholder="e.g. Alex" />
+            <TextInput
+              style={styles.modalInput}
+              value={newChildName}
+              onChangeText={setNewChildName}
+              placeholder="e.g. Alex"
+              returnKeyType="next"
+              onSubmitEditing={() => ageRef.current?.focus()}
+            />
             
-            <View style={{flexDirection: 'row', gap: 12}}>
-              <View style={{flex: 1}}>
+            <View style={{ flexDirection: 'row', gap: 12 }}>
+              <View style={{ flex: 1 }}>
                 <Text style={styles.inputLabel}>Age</Text>
                 <TextInput
+                  ref={ageRef}
                   style={styles.modalInput}
                   value={newChildAge}
                   onChangeText={(val) => {
-                    setNewChildAge(val);
-                    const numAge = parseInt(val, 10);
-                    if (!isNaN(numAge) && numAge >= 6) {
-                      setNewChildGrade(String(Math.max(1, numAge - 5)));
-                    } else if (val === '') {
+                    const digits = val.replace(/[^0-9]/g, '');
+                    setNewChildAge(digits);
+                    if (digits) {
+                      const numAge = parseInt(digits, 10);
+                      if (!isNaN(numAge) && numAge > 0) {
+                        const autoGrade = numAge <= 5 ? 'Kindergarten / Grade 1' : String(Math.min(12, numAge - 5));
+                        setNewChildGrade(autoGrade);
+                      }
+                    } else {
                       setNewChildGrade('');
                     }
                   }}
-                  placeholder="e.g. 7"
+                  placeholder="e.g. 5"
                   keyboardType="numeric"
                   maxLength={2}
+                  returnKeyType="next"
+                  onSubmitEditing={() => gradeRef.current?.focus()}
                 />
               </View>
-              <View style={{flex: 1}}>
+              <View style={{ flex: 1 }}>
                 <Text style={styles.inputLabel}>Grade</Text>
-                <TextInput style={styles.modalInput} value={newChildGrade} onChangeText={setNewChildGrade} placeholder="e.g. 2nd" />
+                <TextInput
+                  ref={gradeRef}
+                  style={styles.modalInput}
+                  value={newChildGrade}
+                  onChangeText={setNewChildGrade}
+                  placeholder="e.g. Kindergarten / Grade 1 or 2"
+                  returnKeyType="done"
+                />
               </View>
             </View>
 
             <View style={styles.modalActions}>
-              <TouchableOpacity style={styles.modalBtnCancel} onPress={() => setShowAddChild(false)}>
+              <TouchableOpacity style={styles.modalBtnCancel} onPress={closeAddChildModal}>
                 <Text style={styles.modalBtnCancelText}>Cancel</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.modalBtnSave} onPress={handleAddChild}>
@@ -282,8 +359,7 @@ export default function ProfileScreen() {
               </TouchableOpacity>
             </View>
           </View>
-          </View>
-        </KeyboardAvoidingView>
+        </Animated.View>
       </Modal>
     </View>
   );
@@ -442,7 +518,7 @@ const styles = StyleSheet.create({
   },
   modalInput: {
     backgroundColor: '#F5F5F5',
-    borderRadius: 12,
+    borderRadius: 24,
     paddingHorizontal: 16,
     height: 52,
     marginBottom: 16,
@@ -456,7 +532,7 @@ const styles = StyleSheet.create({
   modalBtnCancel: {
     flex: 1,
     paddingVertical: 14,
-    borderRadius: 12,
+    borderRadius: 24,
     backgroundColor: '#F0F0F0',
     alignItems: 'center',
   },
@@ -469,7 +545,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#196450',
     paddingVertical: 14,
-    borderRadius: 12,
+    borderRadius: 24,
     alignItems: 'center',
   },
   modalBtnSaveText: {

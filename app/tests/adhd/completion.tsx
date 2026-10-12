@@ -87,9 +87,9 @@ const styles = StyleSheet.create({
   successText: { fontSize: 15, color: '#666', textAlign: 'center', lineHeight: 22, marginBottom: 20 },
   infoBanner: { flexDirection: 'row', alignItems: 'flex-start', backgroundColor: '#F0F9F6', borderWidth: 1, borderColor: '#C8E6C9', borderRadius: 14, padding: 16, gap: 12 },
   infoBannerText: { flex: 1, fontSize: 14, fontWeight: '500', color: '#196450', lineHeight: 20 },
-  cardShadow: { backgroundColor: '#FFFFFF', borderRadius: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 20, elevation: 12, marginBottom: 12 },
-  ctaButton: { backgroundColor: '#196450', borderRadius: 20, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  cardShadow: { backgroundColor: '#FFFFFF', borderRadius: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 20, elevation: 12, marginBottom: 12 },
+  ctaButton: { backgroundColor: '#196450', borderRadius: 24, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
   ctaButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
-  cancelBtnFilled: { backgroundColor: '#F5F5F5', borderRadius: 20, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center' },
+  cancelBtnFilled: { backgroundColor: '#F5F5F5', borderRadius: 24, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center' },
   cancelBtnFilledText: { color: '#333', fontSize: 16, fontWeight: '600' },
 });

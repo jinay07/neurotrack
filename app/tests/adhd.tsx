@@ -12,6 +12,7 @@ import { createAdhdAssessment } from '../../services/firebase/assessment';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Colors } from '../../constants/colors';
+import { TestHistoryList } from '../../components/ui/TestHistoryList';
 
 type Step = 'intro' | 'informant' | 'routing' | 'unsupported' | 'placeholder' | 'error';
 type InformantSelection = 'parent' | 'teacher' | 'parent+teacher';
@@ -19,7 +20,10 @@ type InformantSelection = 'parent' | 'teacher' | 'parent+teacher';
 export default function ADHDScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { user, profile } = useAppStore();
+  const { user, profile, recentTests, currentChildId, setLatestResult } = useAppStore();
+
+  const activeChild = profile?.children?.find(c => c.id === currentChildId);
+  const adhdHistory = recentTests.filter(t => t.disorder === 'adhd' && (!currentChildId || t.childId === currentChildId));
 
   const [currentStep, setCurrentStep] = useState<Step>('intro');
   const [informant, setInformant] = useState<InformantSelection>(() => {
@@ -36,7 +40,10 @@ export default function ADHDScreen() {
   };
 
   const handleInformantSelection = async () => {
-    if (!profile?.age) {
+    const age = activeChild?.age ?? profile?.age;
+    const grade = activeChild?.grade ?? profile?.grade ?? 'Unknown';
+
+    if (!age) {
       setErrorMessage('Child age is missing from your profile. Please update your onboarding information.');
       setCurrentStep('error');
       return;
@@ -46,9 +53,6 @@ export default function ADHDScreen() {
       setCurrentStep('error');
       return;
     }
-
-    const age = profile.age;
-    const grade = profile.grade || 'Unknown';
 
     if (age < 6 || age > 17) {
       setCurrentStep('unsupported');
@@ -61,7 +65,7 @@ export default function ADHDScreen() {
     setIsProcessing(true);
 
     try {
-      const assessmentId = await createAdhdAssessment(user.uid, age, grade, informant, questionnaireType);
+      const assessmentId = await createAdhdAssessment(user.uid, age, grade, informant, questionnaireType, currentChildId || undefined);
       const startingInformant = informant === 'parent+teacher' ? 'parent' : informant;
       // Proceed to the SWAN questionnaire
       router.push({ pathname: '/tests/adhd/questionnaire', params: { assessmentId, informant: startingInformant } } as any);
@@ -180,6 +184,21 @@ export default function ADHDScreen() {
                 icon={<Ionicons name="arrow-forward" size={20} color="#FFFFFF" />} 
                 iconPosition="right"
                 onPress={handleStart} 
+              />
+            </View>
+
+            {/* Test History Section */}
+            <View style={{ marginTop: 40, marginBottom: 16 }}>
+              <Text style={{ fontSize: 20, fontWeight: '800', color: '#111827', marginBottom: 16 }}>
+                Past Results
+              </Text>
+              <TestHistoryList 
+                results={adhdHistory} 
+                onPressItem={(result) => {
+                  setLatestResult(result);
+                  router.push({ pathname: '/results/adhd' });
+                }}
+                getChildName={(childId) => profile?.children?.find(c => c.id === childId)?.name || 'Unknown Child'}
               />
             </View>
           </Animated.View>

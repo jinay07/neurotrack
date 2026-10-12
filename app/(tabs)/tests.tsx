@@ -7,7 +7,7 @@ import { Card } from '../../components/ui/Card';
 import { StatusBar } from 'expo-status-bar';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useAppStore } from '../../store/useAppStore';
+import { useAppStore, formatGradeDisplay } from '../../store/useAppStore';
 
 const TEST_MIN_AGES: Record<string, number> = {
   dyslexia: 5,
@@ -230,7 +230,7 @@ export default function TestsScreen() {
                     {child.name}
                   </Text>
                   <Text style={styles.childMeta}>
-                    {child.age ? `${child.age} yrs` : 'Age unknown'} • {child.grade ? (/^\d+$/.test(child.grade) ? `Grade ${child.grade}` : child.grade) : 'Grade unknown'}
+                    {child.age ? `${child.age} yrs` : 'Age unknown'} • {formatGradeDisplay(child.grade, child.age)}
                   </Text>
                 </View>
                 <Ionicons name="chevron-forward" size={20} color="#CCC" />

@@ -21,6 +21,10 @@ import {
   completeWorkingMemoryTask,
   getAdhdAssessment,
 } from '../../../services/firebase/assessment';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '../../../services/firebase/init';
+import { saveTestResult } from '../../../services/firebase/firestore';
+import { ADHDResult } from '../../../types';
 import {
   getWorkingMemoryConfig,
   WorkingMemoryConfig,
@@ -66,7 +70,7 @@ export default function WorkingMemoryTaskScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { assessmentId } = useLocalSearchParams<{ assessmentId: string }>();
-  const { user } = useAppStore();
+  const { user, currentChildId, setLatestResult, addTestResult } = useAppStore();
 
   const [phase, setPhase] = useState<Phase>('intro');
   const [practiceIndex, setPracticeIndex] = useState(0);
@@ -97,6 +101,7 @@ export default function WorkingMemoryTaskScreen() {
   
   const playbackTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const isSavingRef = useRef(false);
+  const savePromiseRef = useRef<Promise<any> | null>(null);
   const lastTapRef = useRef(0);
 
   // Animations
@@ -466,12 +471,90 @@ export default function WorkingMemoryTaskScreen() {
     if (!user || !assessmentId || !config || isSavingRef.current) return;
     isSavingRef.current = true;
 
-    try {
-      const metrics = calculateWMMetrics(taskRounds);
-      await completeWorkingMemoryTask(user.uid, assessmentId, config, metrics, taskRounds);
-    } catch (e) {
-      console.error('Error saving WM task:', e);
-    }
+    savePromiseRef.current = (async () => {
+      try {
+        const metrics = calculateWMMetrics(taskRounds);
+        await completeWorkingMemoryTask(user.uid, assessmentId, config, metrics, taskRounds);
+
+        // Fetch assessment and questionnaire scoring to construct complete ADHDResult
+        const aData = await getAdhdAssessment(user.uid, assessmentId);
+        const attMetrics = aData?.games?.attention?.metrics;
+
+        let inattentionAvg: number | undefined;
+        let hyperactivityAvg: number | undefined;
+        let combinedAvg: number | undefined;
+        let informantUsed = aData?.informantType || 'parent';
+        if (informantUsed === 'parent+teacher') informantUsed = 'parent';
+
+        try {
+          const iSnap = await getDoc(
+            doc(db, 'users', user.uid, 'assessments', assessmentId, 'informants', informantUsed)
+          );
+          if (iSnap.exists()) {
+            const scoring = iSnap.data()?.questionnaire?.scoring;
+            if (scoring) {
+              inattentionAvg = scoring.inattentionAverage;
+              hyperactivityAvg = scoring.hyperactivityImpulsivityAverage;
+              combinedAvg = scoring.combinedAverage;
+            }
+          }
+        } catch (err) {
+          console.warn('Could not fetch informant scoring', err);
+        }
+
+        const memoryAccuracy = Math.round((metrics.positionAccuracy || metrics.sequenceAccuracy || 0) * 100);
+        const avgReactionTime = Math.round(attMetrics?.meanReactionTimeMs || metrics?.meanResponseCompletionTimeMs || 380);
+        const missedTaps = attMetrics?.omissionErrors ?? attMetrics?.commissionErrors ?? (config?.measuredRoundCount ? config.measuredRoundCount - metrics.correctSequences : 0);
+
+        const isHighRisk = (combinedAvg !== undefined && combinedAvg >= 1.0) ||
+                           (inattentionAvg !== undefined && inattentionAvg >= 1.5) ||
+                           (hyperactivityAvg !== undefined && hyperactivityAvg >= 1.5) ||
+                           memoryAccuracy < 50;
+
+        const focusInsights: string[] = [];
+        if (inattentionAvg !== undefined && inattentionAvg >= 1.0) {
+          focusInsights.push('Observer noted frequent challenges with sustained attention and focus.');
+        }
+        if (hyperactivityAvg !== undefined && hyperactivityAvg >= 1.0) {
+          focusInsights.push('Elevated motor activity and impulse control challenges noted.');
+        }
+        if (memoryAccuracy < 70) {
+          focusInsights.push(`Visual working memory accuracy was ${memoryAccuracy}%, indicating potential difficulty with multi-step sequential recall.`);
+        } else {
+          focusInsights.push('Demonstrated solid visual working memory during sequential recall tasks.');
+        }
+        if (missedTaps > 2) {
+          focusInsights.push(`${missedTaps} missed or off-target responses recorded during rapid-response segments.`);
+        }
+
+        const rawScore = combinedAvg !== undefined 
+          ? Math.max(0, Math.round(((combinedAvg + 3) / 6) * 100))
+          : Math.round((memoryAccuracy + (100 - Math.min(100, missedTaps * 15))) / 2);
+
+        const assignedChildId = aData?.childId || currentChildId || undefined;
+
+        const finalAdhdResult: ADHDResult = {
+          disorder: 'adhd',
+          riskLevel: isHighRisk ? 'High' : 'Low',
+          score: rawScore,
+          avgReactionTime,
+          missedTaps,
+          memoryAccuracy,
+          focusInsights,
+          date: new Date().toISOString(),
+          childId: assignedChildId,
+        };
+
+        const resultToSave = Object.fromEntries(
+          Object.entries(finalAdhdResult as any).filter(([, v]) => v !== undefined)
+        ) as any;
+        await saveTestResult(user.uid, resultToSave);
+        addTestResult(finalAdhdResult);
+        setLatestResult(finalAdhdResult);
+      } catch (e) {
+        console.error('Error saving WM task / ADHD result:', e);
+      }
+    })();
   };
 
   const handleBeginTask = async () => {
@@ -778,9 +861,12 @@ export default function WorkingMemoryTaskScreen() {
 
         <View style={[s.footer, { paddingBottom: insets.bottom || 24 }]}>
           <View style={s.cardShadow}>
-            <TouchableOpacity style={s.ctaBtn} activeOpacity={0.85} onPress={() => {
+            <TouchableOpacity style={s.ctaBtn} activeOpacity={0.85} onPress={async () => {
               if (fadeIntervalRef.current) clearInterval(fadeIntervalRef.current);
               try { if (bgMusic) bgMusic.pause(); } catch(e) {}
+              if (savePromiseRef.current) {
+                try { await savePromiseRef.current; } catch (e) {}
+              }
               router.replace('/results/adhd' as any);
             }}>
               <Text style={s.ctaBtnText}>View Results</Text>
@@ -833,8 +919,8 @@ const s = StyleSheet.create({
 
   centered: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 28 },
   footer: { paddingHorizontal: 20, paddingTop: 12 },
-  cardShadow: { backgroundColor: '#FFFFFF', borderRadius: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 20, elevation: 12 },
-  ctaBtn: { backgroundColor: GREEN, borderRadius: 20, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  cardShadow: { backgroundColor: '#FFFFFF', borderRadius: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 20, elevation: 12 },
+  ctaBtn: { backgroundColor: GREEN, borderRadius: 24, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
   ctaBtnText: { color: '#FFF', fontSize: 16, fontWeight: '700' },
 
   introIcon: { width: 96, height: 96, borderRadius: 48, backgroundColor: '#E8F5E9', alignItems: 'center', justifyContent: 'center', marginBottom: 24 },

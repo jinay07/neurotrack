@@ -878,10 +878,10 @@ const s = StyleSheet.create({
   // ── Shared ──
   centered: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 28 },
   footer: { paddingHorizontal: 20, paddingTop: 12 },
-  cardShadow: { backgroundColor: '#FFFFFF', borderRadius: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 20, elevation: 12 },
-  ctaBtn: { backgroundColor: GREEN, borderRadius: 20, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  cardShadow: { backgroundColor: '#FFFFFF', borderRadius: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 20, elevation: 12 },
+  ctaBtn: { backgroundColor: GREEN, borderRadius: 24, width: '100%', paddingVertical: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
   ctaBtnText: { color: '#FFF', fontSize: 16, fontWeight: '700' },
-  galaxyCtaBtn: { backgroundColor: 'transparent', borderRadius: 20, width: '100%', height: 60, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: GALAXY.starGold },
+  galaxyCtaBtn: { backgroundColor: 'transparent', borderRadius: 24, width: '100%', height: 60, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: GALAXY.starGold },
   galaxyCtaBtnText: { color: GALAXY.starGold, fontSize: 16, fontWeight: '700' },
 
   // ── White-screen elements ──
