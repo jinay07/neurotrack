@@ -13,13 +13,17 @@ import { Card } from '../../components/ui/Card';
 import { Colors } from '../../constants/colors';
 import { analyzeDysgraphia } from '../../services/scoring/dysgraphia';
 import { uploadImageToCloudinary } from '../../services/cloudinary';
+import { TestHistoryList } from '../../components/ui/TestHistoryList';
+import { saveTestResult } from '../../services/firebase/firestore';
 
 type Step = 'intro' | 'upload' | 'analyzing';
 
 export default function DysgraphiaScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { user, setLatestResult } = useAppStore();
+  const { user, profile, setLatestResult, recentTests, currentChildId, addTestResult } = useAppStore();
+
+  const dysgraphiaHistory = recentTests.filter(t => t.disorder === 'dysgraphia' && (!currentChildId || t.childId === currentChildId));
 
   const [currentStep, setCurrentStep] = useState<Step>('intro');
   const [imageUri, setImageUri] = useState<string | null>(null);
@@ -122,10 +126,22 @@ export default function DysgraphiaScreen() {
       console.log("============================");
       
       const parsedResult = analyzeDysgraphia(predictionStr, probabilityStr, base64Image, cloudinaryUrl || undefined);
+      
+      // Save it to firebase if logged in
+      if (user?.uid) {
+        // Tag with current child
+        if (currentChildId) {
+          (parsedResult as any).childId = currentChildId;
+        }
+        await saveTestResult(user.uid, parsedResult as any);
+        addTestResult(parsedResult as any);
+      }
+
       setLatestResult(parsedResult);
       
       // Navigate directly to the results screen
-      router.replace({ pathname: '/results/[disorder]', params: { disorder: 'dysgraphia' } } as any);
+      // Route directly to new Dysgraphia-specific result screen
+      router.replace({ pathname: '/results/dysgraphia', params: { assessmentId: eventId } } as any);
       
     } catch (error: any) {
       console.error("API Error details:", error);
@@ -196,6 +212,21 @@ export default function DysgraphiaScreen() {
               iconPosition="right"
               onPress={() => setCurrentStep('upload')} 
             />
+
+            {/* Test History Section */}
+            <View style={{ marginTop: 40, marginBottom: 16 }}>
+              <Text style={{ fontSize: 20, fontWeight: '800', color: '#111827', marginBottom: 16 }}>
+                Past Results
+              </Text>
+              <TestHistoryList 
+                results={dysgraphiaHistory} 
+                onPressItem={(result) => {
+                  setLatestResult(result);
+                  router.push({ pathname: '/results/dysgraphia' });
+                }}
+                getChildName={(childId) => profile?.children?.find(c => c.id === childId)?.name || 'Unknown Child'}
+              />
+            </View>
           </Animated.View>
         )}
 

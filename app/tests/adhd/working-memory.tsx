@@ -240,8 +240,9 @@ export default function WorkingMemoryTaskScreen() {
   useEffect(() => {
     return () => {
       if (fadeIntervalRef.current) clearInterval(fadeIntervalRef.current);
+      if (bgMusic) bgMusic.pause();
     };
-  }, []);
+  }, [bgMusic]);
 
   const playGameSound = async (type: 'correct' | 'incorrect') => {
     try {
@@ -780,10 +781,10 @@ export default function WorkingMemoryTaskScreen() {
             <TouchableOpacity style={s.ctaBtn} activeOpacity={0.85} onPress={() => {
               if (fadeIntervalRef.current) clearInterval(fadeIntervalRef.current);
               try { if (bgMusic) bgMusic.pause(); } catch(e) {}
-              router.navigate('/(tabs)/dashboard' as any);
+              router.replace('/results/adhd' as any);
             }}>
-              <Text style={s.ctaBtnText}>Return to Dashboard</Text>
-              <Ionicons name="home" size={20} color="#FFF" />
+              <Text style={s.ctaBtnText}>View Results</Text>
+              <Ionicons name="arrow-forward" size={20} color="#FFF" />
             </TouchableOpacity>
           </View>
         </View>

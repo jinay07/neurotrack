@@ -12,7 +12,7 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
 import { StatusBar } from 'react-native';
-import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, FadeOut } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 
@@ -237,7 +237,7 @@ export default function SpellingScreen() {
   if (screen === 'intro') {
     return (
       <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
-        <StatusBar style="dark" />
+        <ExpoStatusBar style="dark" />
         <View style={{ paddingTop: insets.top, backgroundColor: '#FFFFFF' }}>
           <View style={styles.navBar}>
             <View style={styles.navSpacer} />
@@ -329,7 +329,7 @@ export default function SpellingScreen() {
     
     return (
       <LinearGradient colors={['#F4F7FB', '#E0E7FF']} style={{ flex: 1 }}>
-        <StatusBar style="dark" />
+        <ExpoStatusBar style="dark" />
         <View style={{ paddingTop: insets.top, backgroundColor: 'transparent' }}>
           <View style={styles.navBar}>
             <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
@@ -409,7 +409,7 @@ export default function SpellingScreen() {
   if (screen === 'practice_complete') {
     return (
       <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
-        <StatusBar style="dark" />
+        <ExpoStatusBar style="dark" />
         <View style={{ paddingTop: insets.top, backgroundColor: '#FFFFFF' }}>
           <View style={styles.navBar}>
             <View style={styles.navSpacer} />
@@ -444,7 +444,7 @@ export default function SpellingScreen() {
     
     return (
       <LinearGradient colors={['#F4F7FB', '#E0E7FF']} style={{ flex: 1 }}>
-        <StatusBar style="dark" />
+        <ExpoStatusBar style="dark" />
         <View style={{ paddingTop: insets.top, backgroundColor: 'transparent' }}>
           <View style={styles.navBar}>
             <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>

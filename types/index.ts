@@ -46,8 +46,10 @@ export interface UserProfile {
 
 export interface DysgraphiaResult {
   disorder: 'dysgraphia';
-  riskLevel: RiskLevel;
+  riskLevel?: RiskLevel;
   score: number;
+  screenPositive?: boolean;
+  probability?: number;
   letterConsistency?: number;
   wordSpacing?: number;
   lineAlignment?: number;

@@ -345,12 +345,13 @@ export default function AttentionTaskScreen() {
     return () => subscription.remove();
   }, [phase, bgMusic]);
 
-  // Cleanup fade interval on unmount
+  // Cleanup fade interval and pause audio on unmount
   useEffect(() => {
     return () => {
       if (fadeIntervalRef.current) clearInterval(fadeIntervalRef.current);
+      if (bgMusic) bgMusic.pause();
     };
-  }, []);
+  }, [bgMusic]);
 
   const playGameSound = async (type: 'go' | 'nogo') => {
     try {

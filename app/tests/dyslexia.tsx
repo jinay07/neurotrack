@@ -11,13 +11,16 @@ import Animated, { FadeIn, FadeInDown, FadeInUp } from 'react-native-reanimated'
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Colors } from '../../constants/colors';
+import { TestHistoryList } from '../../components/ui/TestHistoryList';
 
 type Step = 'intro' | 'age_4_5' | 'age_6_8' | 'age_9_13' | 'age_14_18' | 'unsupported';
 
 export default function DyslexiaScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { profile } = useAppStore();
+  const { profile, recentTests, currentChildId } = useAppStore();
+
+  const dyslexiaHistory = recentTests.filter(t => t.disorder === 'dyslexia' && (!currentChildId || t.childId === currentChildId));
 
   const [currentStep, setCurrentStep] = useState<Step>('intro');
 
@@ -99,6 +102,23 @@ export default function DyslexiaScreen() {
               iconPosition="right"
               onPress={handleStart} 
             />
+
+            {/* Test History Section */}
+            <View style={{ marginTop: 40, marginBottom: 16 }}>
+              <Text style={{ fontSize: 20, fontWeight: '800', color: '#111827', marginBottom: 16 }}>
+                Past Results
+              </Text>
+              <TestHistoryList 
+                results={dyslexiaHistory} 
+                onPressItem={(result) => {
+                  // In a real app we'd load the result back into state
+                  // For now, this requires hooking into dyslexia store state, 
+                  // but we'll navigate to results as a placeholder
+                  router.push({ pathname: '/tests/dyslexia/results' });
+                }}
+                getChildName={(childId) => profile?.children?.find(c => c.id === childId)?.name || 'Unknown Child'}
+              />
+            </View>
           </Animated.View>
         )}
 

@@ -608,7 +608,7 @@ export default function DashboardScreen() {
               <View key={cat.id}>
                 <BottomSheetTouchableOpacity
                   style={styles.listItem}
-                  onPress={() => router.push('/(tabs)/tests' as any)}
+                  onPress={() => router.push({ pathname: '/(tabs)/tests', params: { highlight: cat.id } } as any)}
                 >
                   <View style={[styles.listIconBox, { borderColor: cat.color }]}>
                     <MaterialCommunityIcons
@@ -694,10 +694,8 @@ export default function DashboardScreen() {
                     {
                       backgroundColor:
                         test.riskLevel === 'High'
-                          ? '#FFEBEE'
-                          : test.riskLevel === 'Medium'
-                            ? '#FFF3E0'
-                            : '#E8F5E9',
+                          ? '#FFFBEB' // Amber bg for threshold met
+                          : '#E8F5E9', // Green bg for threshold not met
                     },
                   ]}
                 >
@@ -707,14 +705,12 @@ export default function DashboardScreen() {
                       {
                         color:
                           test.riskLevel === 'High'
-                            ? '#C62828'
-                            : test.riskLevel === 'Medium'
-                              ? '#EF6C00'
-                              : '#2E7D32',
+                            ? '#D97706' // Amber text
+                            : '#196450', // Green text
                       },
                     ]}
                   >
-                    {test.riskLevel} Risk
+                    {test.riskLevel === 'High' ? 'Threshold Met' : 'Threshold Not Met'}
                   </Text>
                 </View>
               </View>
@@ -747,7 +743,7 @@ export default function DashboardScreen() {
                     {child.name}
                   </Text>
                   <Text style={styles.childMeta}>
-                    {child.age ? `${child.age} yrs` : 'Age unknown'} • {child.grade || 'Grade unknown'}
+                    {child.age ? `${child.age} yrs` : 'Age unknown'} • {child.grade ? (/^\d+$/.test(child.grade) ? `Grade ${child.grade}` : child.grade) : 'Grade unknown'}
                   </Text>
                 </View>
                 {child.id === currentChildId && (
@@ -1122,7 +1118,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    padding: 24,
+    paddingHorizontal: 24,
+    paddingTop: 10,
     paddingBottom: 24,
     minWidth: '100%',
     zIndex: 10,
@@ -1151,7 +1148,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
+    borderBottomColor: '#E0E0E0',
   },
   childAvatar: {
     width: 44,
@@ -1178,6 +1175,8 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     backgroundColor: '#F0F9F6',
     borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#196450',
   },
   manageBtnText: {
     color: '#196450',

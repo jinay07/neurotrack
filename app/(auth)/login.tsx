@@ -9,6 +9,7 @@ import {
   StyleSheet,
   ActivityIndicator,
   Animated,
+  Image,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -38,7 +39,7 @@ const FacebookBrandIcon = () => (
 export default function LoginScreen() {
   const router = useRouter();
   const [mode, setMode] = useState<AuthMode>('phone');
-  const [isSignInMode, setIsSignInMode] = useState(false);
+  const [isSignInMode, setIsSignInMode] = useState(true);
   const fadeAnim = React.useRef(new Animated.Value(1)).current;
   
   // Phone state
@@ -208,9 +209,11 @@ export default function LoginScreen() {
         </View>
 
         <View style={styles.logoRow}>
-          <View style={styles.logoCircle}>
-            <Text style={styles.logoEmoji}>🧠</Text>
-          </View>
+          <Image
+            source={require('../../assets/images/neurotrack_logo.png')}
+            style={{ width: 44, height: 44, marginRight: 10 }}
+            resizeMode="contain"
+          />
           <Text style={styles.brandName}>NeuroTrack</Text>
         </View>
       </View>
@@ -227,77 +230,27 @@ export default function LoginScreen() {
             {isSignInMode ? 'Welcome Back, Log in to Continue' : "Let's Create Your Account"}
           </Text>
 
-          {/* ── Phone Mode ── */}
-          {mode === 'phone' && (
-            <>
-              {/* Separated Country Code and Phone Input */}
-              <View style={styles.phoneInputContainer}>
-                <TouchableOpacity style={styles.countryCodeBox}>
-                  <Text style={styles.countryCodeText}>{countryCode}</Text>
-                  <Ionicons name="chevron-down" size={16} color="#000" style={{ marginLeft: 4 }} />
-                </TouchableOpacity>
-
-                <TextInput
-                  style={[styles.phoneInputBox, phoneError ? styles.inputError : null]}
-                  placeholder="Enter your phone number"
-                  placeholderTextColor={Colors.muted}
-                  value={phone}
-                  onChangeText={handlePhoneChange}
-                  keyboardType="numeric"
-                  maxLength={12}
-                />
-              </View>
-              {phoneError ? <Text style={styles.errorText}>{phoneError}</Text> : null}
-
-              <TouchableOpacity 
-                style={styles.whatsappRow} 
-                onPress={() => setWhatsappOptIn(!whatsappOptIn)}
-                activeOpacity={0.8}
-              >
-                <View style={[styles.checkbox, whatsappOptIn && styles.checkboxActive]}>
-                  {whatsappOptIn && <FontAwesome5 name="check" size={12} color="#196450" />}
-                </View>
-                <Text style={styles.whatsappText}>
-                  Receive updates and reminders on Whatsapp
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[styles.continueBtn, phone && phone.length >= 7 ? styles.continueBtnActive : styles.continueBtnDisabled]}
-                onPress={handlePhoneContinue}
-                disabled={!phone}
-              >
-                <Text style={[styles.continueBtnText, phone && phone.length >= 7 ? styles.continueBtnTextActive : styles.continueBtnTextDisabled]}>
-                  Continue
-                </Text>
-              </TouchableOpacity>
-            </>
-          )}
-
-          {/* ── Email Mode ── */}
-          {mode === 'email' && (
-            <>
-              <TextInput
-                style={[styles.emailInputBox, emailError ? styles.inputError : null, emailError ? { marginBottom: 8 } : null]}
-                placeholder="Enter your email"
-                placeholderTextColor={Colors.muted}
-                value={email}
-                onChangeText={handleEmailChange}
-                autoCapitalize="none"
-                keyboardType="email-address"
-              />
-              {emailError ? <Text style={styles.errorText}>{emailError}</Text> : null}
-              
-              {/* Continuous Password Container */}
-              <View style={[styles.passwordContainer, passwordError ? styles.inputError : null, passwordError ? { marginBottom: 8 } : null]}>
-                <TextInput
-                  style={styles.passwordInputInner}
-                  placeholder="Min. 8 chars, 1 uppercase, 1 num, 1 special"
-                  placeholderTextColor={Colors.muted}
-                  value={password}
-                  onChangeText={handlePasswordChange}
-                  secureTextEntry={!showPassword}
-                />
+          <TextInput
+            style={[styles.emailInputBox, emailError ? styles.inputError : null, emailError ? { marginBottom: 8 } : null]}
+            placeholder="Enter your email"
+            placeholderTextColor={Colors.muted}
+            value={email}
+            onChangeText={handleEmailChange}
+            autoCapitalize="none"
+            keyboardType="email-address"
+          />
+          {emailError ? <Text style={styles.errorText}>{emailError}</Text> : null}
+          
+          {/* Continuous Password Container */}
+          <View style={[styles.passwordContainer, passwordError ? styles.inputError : null, passwordError ? { marginBottom: 8 } : null]}>
+            <TextInput
+              style={styles.passwordInputInner}
+              placeholder="Enter your password"
+              placeholderTextColor={Colors.muted}
+              value={password}
+              onChangeText={handlePasswordChange}
+              secureTextEntry={!showPassword}
+            />
                 <TouchableOpacity
                   style={styles.eyeBtn}
                   onPress={() => setShowPassword(!showPassword)}
@@ -330,26 +283,10 @@ export default function LoginScreen() {
                   </Text>
                 )}
               </TouchableOpacity>
-            </>
-          )}
-
           {/* ── Divider ── */}
           <View style={styles.divider}>
             <Text style={styles.dividerText}>or continue with</Text>
           </View>
-
-          {/* ── Toggle Auth Mode (Wide Social Button Style) ── */}
-          {mode === 'phone' ? (
-            <TouchableOpacity style={styles.socialWide} onPress={() => setMode('email')}>
-              <MaterialCommunityIcons name="email-outline" size={20} color="black" style={styles.socialWideIcon} />
-              <Text style={styles.socialWideText}>Email</Text>
-            </TouchableOpacity>
-          ) : (
-            <TouchableOpacity style={styles.socialWide} onPress={() => setMode('phone')}>
-              <Ionicons name="call-outline" size={20} color="black" style={styles.socialWideIcon} />
-              <Text style={styles.socialWideText}>Phone Number</Text>
-            </TouchableOpacity>
-          )}
 
           {/* ── Social Buttons Row ── */}
           <View style={styles.socialRow}>

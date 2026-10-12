@@ -11,6 +11,7 @@
       "bundleIdentifier": "com.neurotrack.app"
     },
     "android": {
+      "versionCode": 1,
       "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/branding/adaptive-icon-foreground.png",

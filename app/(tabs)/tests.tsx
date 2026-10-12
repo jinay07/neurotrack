@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Platform, StatusBar as RNStatusBar, Modal, Alert } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Colors } from '../../constants/colors';
 import { Card } from '../../components/ui/Card';
 import { StatusBar } from 'expo-status-bar';
@@ -18,11 +18,27 @@ const TEST_MIN_AGES: Record<string, number> = {
 
 export default function TestsScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams();
+  const highlight = params.highlight as string;
   const insets = useSafeAreaInsets();
   const { profile, currentChildId, setCurrentChildId } = useAppStore();
 
+  const scrollViewRef = useRef<ScrollView>(null);
+  const cardLayouts = useRef<Record<string, number>>({});
+
   const [showChildModal, setShowChildModal] = useState(false);
   const [selectedTest, setSelectedTest] = useState<{ id: string; route: string } | null>(null);
+
+  useEffect(() => {
+    if (highlight && cardLayouts.current[highlight] !== undefined) {
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({
+          y: cardLayouts.current[highlight] - 20, // offset for padding
+          animated: true,
+        });
+      }, 500); // 500ms delay to ensure everything is rendered before scrolling
+    }
+  }, [highlight]);
 
   const tests = [
     {
@@ -124,6 +140,7 @@ export default function TestsScreen() {
 
       {/* Content area — no footer bg color, transparent behind tab bar */}
       <ScrollView
+        ref={scrollViewRef}
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: 120 }}
         showsVerticalScrollIndicator={true}
         style={{ flex: 1, backgroundColor: '#FFFFFF' }}
@@ -143,6 +160,9 @@ export default function TestsScreen() {
             activeOpacity={0.9}
             onPress={() => handleTestPress(test.id, test.route)}
             style={{ marginBottom: 24 }}
+            onLayout={(e) => {
+              cardLayouts.current[test.id] = e.nativeEvent.layout.y;
+            }}
           >
             {/* Outer view holds the shadow — no overflow so shadow is never clipped */}
             <View style={styles.cardShadow}>
@@ -210,7 +230,7 @@ export default function TestsScreen() {
                     {child.name}
                   </Text>
                   <Text style={styles.childMeta}>
-                    {child.age ? `${child.age} yrs` : 'Age unknown'} • {child.grade || 'Grade unknown'}
+                    {child.age ? `${child.age} yrs` : 'Age unknown'} • {child.grade ? (/^\d+$/.test(child.grade) ? `Grade ${child.grade}` : child.grade) : 'Grade unknown'}
                   </Text>
                 </View>
                 <Ionicons name="chevron-forward" size={20} color="#CCC" />
@@ -340,7 +360,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    padding: 24,
+    paddingHorizontal: 24,
+    paddingTop: 10,
     paddingBottom: 24,
     minWidth: '100%',
     zIndex: 10,
@@ -375,7 +396,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
+    borderBottomColor: '#E0E0E0',
   },
   childAvatar: {
     width: 44,
@@ -402,6 +423,8 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     backgroundColor: '#F0F9F6',
     borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#196450',
   },
   manageBtnText: {
     color: '#196450',

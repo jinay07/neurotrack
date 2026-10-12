@@ -1,10 +1,5 @@
 import { DysgraphiaResult, RiskLevel } from '../../types';
 
-const getRiskLevel = (riskScore: number): RiskLevel => {
-  if (riskScore < 35) return 'Low';
-  if (riskScore < 65) return 'Medium';
-  return 'High';
-};
 
 export const analyzeDysgraphia = (
   predictionText: string, 
@@ -30,12 +25,13 @@ export const analyzeDysgraphia = (
     issues.push('No significant dysgraphic patterns were detected by the AI.');
   }
 
-  const riskLevel = getRiskLevel(probability);
+  const screenPositive = probability >= 50;
 
   return {
     disorder: 'dysgraphia',
-    riskLevel,
     score: overallScore,
+    screenPositive,
+    probability,
     issues,
     method: 'upload',
     date: new Date().toISOString(),

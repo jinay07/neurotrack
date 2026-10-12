@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Platform,  View, StyleSheet, ScrollView, TouchableOpacity, Modal, Alert } from 'react-native';
+import { Platform,  View, StyleSheet, ScrollView, TouchableOpacity, Modal, Alert, KeyboardAvoidingView } from 'react-native';
 import { Text, TextInput } from '../components/ui/TextFix';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
@@ -24,10 +24,22 @@ export default function ProfileScreen() {
   const { points } = React.useMemo(() => calculateStreakAndPoints(exerciseLogs), [exerciseLogs]);
 
   const handleLogout = () => {
-    signOut().then(() => {
-      reset();
-      router.replace('/(auth)/login');
-    });
+    Alert.alert('Log Out', 'Are you sure you want to log out?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Log Out',
+        style: 'destructive',
+        onPress: () => {
+          signOut().then(() => {
+            reset();
+            if (router.canDismiss()) {
+              router.dismissAll();
+            }
+            router.replace('/(auth)/login');
+          });
+        },
+      },
+    ]);
   };
 
   const getDisplayName = () => {
@@ -180,7 +192,7 @@ export default function ProfileScreen() {
             <ListItem 
               icon="school-outline" 
               title="Grade" 
-              value={child.grade || 'Not provided'} 
+              value={child.grade ? (/^\d+$/.test(child.grade) ? `Grade ${child.grade}` : child.grade) : 'Not provided'} 
               isLast 
             />
           </View>
@@ -225,8 +237,9 @@ export default function ProfileScreen() {
 
       {/* Add Child Modal */}
       <Modal visible={showAddChild} animationType="slide" transparent>
-        <View style={styles.modalOverlay}>
-          <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setShowAddChild(false)} />
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
+          <View style={styles.modalOverlay}>
+            <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setShowAddChild(false)} />
           <View style={styles.modalContent}>
             <View style={styles.modalDragIndicator} />
             <Text style={styles.modalTitle}>Add Child</Text>
@@ -237,7 +250,22 @@ export default function ProfileScreen() {
             <View style={{flexDirection: 'row', gap: 12}}>
               <View style={{flex: 1}}>
                 <Text style={styles.inputLabel}>Age</Text>
-                <TextInput style={styles.modalInput} value={newChildAge} onChangeText={setNewChildAge} placeholder="e.g. 7" keyboardType="numeric" />
+                <TextInput
+                  style={styles.modalInput}
+                  value={newChildAge}
+                  onChangeText={(val) => {
+                    setNewChildAge(val);
+                    const numAge = parseInt(val, 10);
+                    if (!isNaN(numAge) && numAge >= 6) {
+                      setNewChildGrade(String(Math.max(1, numAge - 5)));
+                    } else if (val === '') {
+                      setNewChildGrade('');
+                    }
+                  }}
+                  placeholder="e.g. 7"
+                  keyboardType="numeric"
+                  maxLength={2}
+                />
               </View>
               <View style={{flex: 1}}>
                 <Text style={styles.inputLabel}>Grade</Text>
@@ -254,7 +282,8 @@ export default function ProfileScreen() {
               </TouchableOpacity>
             </View>
           </View>
-        </View>
+          </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -382,7 +411,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    padding: 24,
+    paddingHorizontal: 24,
+    paddingTop: 10,
     paddingBottom: 40,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: -4 },

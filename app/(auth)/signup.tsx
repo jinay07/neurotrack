@@ -8,6 +8,7 @@ import {
   ScrollView,
   StyleSheet,
   ActivityIndicator,
+  Image,
 } from 'react-native';
 import { useRouter, Link } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -90,9 +91,11 @@ export default function SignupScreen() {
         style={styles.header}
       >
         <View style={styles.logoRow}>
-          <View style={styles.logoCircle}>
-            <Text style={styles.logoEmoji}>🧠</Text>
-          </View>
+          <Image
+            source={require('../../assets/images/neurotrack_logo.png')}
+            style={{ width: 44, height: 44, marginRight: 10 }}
+            resizeMode="contain"
+          />
           <Text style={styles.brandName}>NeuroTrack</Text>
         </View>
         <Text style={styles.headerTagline}>
@@ -128,7 +131,7 @@ export default function SignupScreen() {
           <View style={[styles.passwordContainer, passwordError ? styles.inputError : null, passwordError ? { marginBottom: 8 } : null]}>
             <TextInput
               style={[styles.input, { flex: 1, marginBottom: 0 }, passwordError ? { borderWidth: 0 } : null]}
-              placeholder="Min. 8 chars, 1 uppercase, 1 num, 1 special"
+              placeholder="Enter your password"
               placeholderTextColor={Colors.muted}
               value={password}
               onChangeText={handlePasswordChange}
@@ -160,10 +163,6 @@ export default function SignupScreen() {
             <View style={styles.dividerLine} />
           </View>
 
-          <TouchableOpacity style={styles.socialWide} onPress={() => router.push('/(auth)/login')}>
-            <Text style={styles.socialWideIcon}>📱</Text>
-            <Text style={styles.socialWideText}>Phone Number</Text>
-          </TouchableOpacity>
 
           <View style={styles.socialRow}>
             <TouchableOpacity style={styles.socialBtn}>
@@ -186,7 +185,7 @@ export default function SignupScreen() {
 
           <View style={styles.existingRow}>
             <Text style={styles.existingText}>Already have an account? </Text>
-            <Link href="/(auth)/login" asChild>
+            <Link href="/(auth)/login" asChild replace>
               <TouchableOpacity>
                 <Text style={styles.existingLink}>Sign In</Text>
               </TouchableOpacity>

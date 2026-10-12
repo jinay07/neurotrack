@@ -22,7 +22,7 @@ export const useAuth = () => {
           const profile = await getUserProfile(firebaseUser.uid);
           
           const inAuthGroup = segmentsRef.current[0] === '(auth)';
-          const isIndex = !segmentsRef.current[0] || segmentsRef.current.length === 0;
+          const isIndex = (segmentsRef.current as string[]).length === 0;
 
           if (profile) {
             setProfile(profile);
@@ -38,14 +38,17 @@ export const useAuth = () => {
           }
         } else {
           reset();
-          const isIndex = !segmentsRef.current[0] || segmentsRef.current.length === 0;
+          const isIndex = (segmentsRef.current as string[]).length === 0;
           if (segmentsRef.current[0] !== '(auth)' && !isIndex) {
+            if (router.canDismiss()) {
+              router.dismissAll();
+            }
             router.replace('/(auth)/login');
           }
         }
       } catch (error) {
         console.error('Auth state change error:', error);
-        const isIndex = !segmentsRef.current[0] || segmentsRef.current.length === 0;
+        const isIndex = (segmentsRef.current as string[]).length === 0;
         if (!isIndex) {
           router.replace('/(auth)/login');
         }

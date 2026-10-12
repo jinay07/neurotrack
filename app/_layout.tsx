@@ -75,7 +75,9 @@ export default function RootLayout() {
           <Stack.Screen name="tests/dyslexia" />
           <Stack.Screen name="tests/asd" />
           <Stack.Screen name="tests/adhd" />
-          <Stack.Screen name="results/[disorder]" />
+          <Stack.Screen name="results/adhd" />
+          <Stack.Screen name="results/asd" />
+          <Stack.Screen name="results/dysgraphia" />
         </Stack>
       </GestureHandlerRootView>
     </SafeAreaProvider>

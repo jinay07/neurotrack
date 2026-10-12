@@ -4,7 +4,7 @@
     "hash": "e51cbbd063252e7852bbba41774df9c6"
   },
   "D:\\neurotrack\\expo-env.d.ts": {
-    "mtime": 1788705838.5825005,
+    "mtime": 1789821078.508936,
     "hash": "0dd9dccdb4b08595bc83df70d6a154d3"
   },
   "D:\\neurotrack\\firebase.config.js": {
@@ -15,105 +15,161 @@
     "mtime": 1777488170.1993558,
     "hash": "4c21785133ecb268abc9d0bfb04fcbac"
   },
-  "D:\\neurotrack\\tailwind.config.js": {
-    "mtime": 1777043326.2911527,
-    "hash": "a0c06cb664899f30abe918e1c953bb94"
-  },
   "D:\\neurotrack\\app\\index.tsx": {
-    "mtime": 1777043326.2526007,
-    "hash": "c86a52604fac148072ca2fa66f2d8d18"
+    "mtime": 1789824134.4367144,
+    "hash": "769ac0844761e9926b9e7036ea7d538c"
   },
   "D:\\neurotrack\\app\\profile.tsx": {
-    "mtime": 1777738132.584685,
-    "hash": "7f044b7ea9d55088644b876369dd49e5"
+    "mtime": 1789823160.8072014,
+    "hash": "8e107e91a4639044bde90db40364bb03"
   },
   "D:\\neurotrack\\app\\progress.tsx": {
-    "mtime": 1777466087.8128037,
-    "hash": "14d0c40b2f9fd9490dfef603862513cc"
+    "mtime": 1789823160.809214,
+    "hash": "0b5d3612eb85b760dd14e5ca2e7e497a"
   },
   "D:\\neurotrack\\app\\_layout.tsx": {
-    "mtime": 1777737827.5891092,
-    "hash": "75383dcfa959c0d90e92bb4df2be862f"
+    "mtime": 1789823778.9563994,
+    "hash": "38e2d79575c4b569708d585b496bcb04"
   },
   "D:\\neurotrack\\app\\(auth)\\login.tsx": {
-    "mtime": 1786703360.1069138,
-    "hash": "08d28178fe586db0474cbf31b4f0ce7b"
+    "mtime": 1789806833.3485858,
+    "hash": "0991fff27fe5d5a1b935e5eca4c8b1b3"
   },
   "D:\\neurotrack\\app\\(auth)\\onboarding.tsx": {
-    "mtime": 1777204193.849844,
-    "hash": "e519ca4a94c6f849130dee520872cda5"
+    "mtime": 1789823160.8051913,
+    "hash": "10281a46d6274f75a6290c760668c514"
   },
   "D:\\neurotrack\\app\\(auth)\\profile-setup.tsx": {
-    "mtime": 1777043326.2445998,
-    "hash": "d94a411545b93bd124d96389a94c76d3"
+    "mtime": 1789806833.3664186,
+    "hash": "6db371854f020fb976a7b49bf0c157a0"
   },
   "D:\\neurotrack\\app\\(auth)\\signup.tsx": {
-    "mtime": 1786703337.5535443,
-    "hash": "07643312c8460991ac9b15914afdb17a"
+    "mtime": 1789806833.3737423,
+    "hash": "d84463a16e302888756fecd7a13ed401"
   },
   "D:\\neurotrack\\app\\(auth)\\_layout.tsx": {
-    "mtime": 1777043326.2414165,
+    "mtime": 1789806833.379637,
     "hash": "e62a586c719b178b748d1e4577ac86ab"
   },
   "D:\\neurotrack\\app\\(tabs)\\add.tsx": {
-    "mtime": 1777466087.8128037,
-    "hash": "798acad4d9a3da1b0b9c24716fa1ba09"
+    "mtime": 1789806833.3961704,
+    "hash": "82b4d28f1ae7c88694a1fb04cf55c2f7"
   },
   "D:\\neurotrack\\app\\(tabs)\\dashboard.tsx": {
-    "mtime": 1777737599.4222677,
-    "hash": "7690df0e71f2609b8d6236413c6f7cd7"
+    "mtime": 1789823160.8051913,
+    "hash": "25a0cef4735802c8b098f966c8f7f677"
   },
   "D:\\neurotrack\\app\\(tabs)\\exercises.tsx": {
-    "mtime": 1777482597.0083554,
-    "hash": "68d20faa5a8aa2ce0e9737b06362b6cd"
+    "mtime": 1789822593.9805932,
+    "hash": "3c8549b8830bf2929aeaa2a351da2b29"
   },
   "D:\\neurotrack\\app\\(tabs)\\streaks.tsx": {
-    "mtime": 1786703509.3608544,
-    "hash": "e028384ea4f97a9dd3292e925075f355"
+    "mtime": 1789823881.8439994,
+    "hash": "a59f7629b643ba31c242876f7e5a72c3"
   },
   "D:\\neurotrack\\app\\(tabs)\\tests.tsx": {
-    "mtime": 1777043326.2526007,
-    "hash": "917601a41908fc22196bd372eb282d66"
+    "mtime": 1789822583.46054,
+    "hash": "ab3e213395aa6cef2edd2b3fc9ce6fb5"
   },
   "D:\\neurotrack\\app\\(tabs)\\_layout.tsx": {
-    "mtime": 1777466087.810785,
-    "hash": "8eb15faa20a350f3378207acfd17d4ed"
+    "mtime": 1789823604.1028652,
+    "hash": "bbaa25c1483c3408425091ab6166c6ce"
+  },
+  "D:\\neurotrack\\app\\results\\asd.tsx": {
+    "mtime": 1789823160.8101623,
+    "hash": "cf10f871494c35c7abdd9f3ff7fa1444"
   },
   "D:\\neurotrack\\app\\results\\[disorder].tsx": {
-    "mtime": 1777488170.1961298,
-    "hash": "c37728eadd7853d8bf70306fe5172212"
+    "mtime": 1789975269.9877877,
+    "hash": "3a50e1c2eceee291586b77447d7eafa1"
   },
   "D:\\neurotrack\\app\\tests\\adhd.tsx": {
-    "mtime": 1788705687.7887676,
-    "hash": "08986762b6a5e2cae40ca87661dda238"
+    "mtime": 1789823160.8144927,
+    "hash": "849dcd5d61748a27871e3b39de5878a7"
   },
   "D:\\neurotrack\\app\\tests\\asd.tsx": {
-    "mtime": 1777490637.9546654,
-    "hash": "24cd9f71502a9123c187c43525504154"
+    "mtime": 1789823160.8190813,
+    "hash": "3eb60ca83d53fe35f6b2ef860846fd78"
   },
   "D:\\neurotrack\\app\\tests\\dysgraphia.tsx": {
-    "mtime": 1777043326.258935,
-    "hash": "a3610acec929f220cca96a25df799e3f"
+    "mtime": 1789975269.9985282,
+    "hash": "9ac2bb5acaa13b9f16fbe5c7135dbc20"
   },
   "D:\\neurotrack\\app\\tests\\dyslexia.tsx": {
-    "mtime": 1785919970.2496903,
-    "hash": "7fc57a4d7c1f5d1b218936ea74114728"
+    "mtime": 1789823160.822636,
+    "hash": "7f364131b2eae3e9e1360c6653fab77e"
+  },
+  "D:\\neurotrack\\app\\tests\\adhd\\attention.tsx": {
+    "mtime": 1789823160.8132956,
+    "hash": "3ff959f8be3faa70507ceb88b3c5efb5"
   },
   "D:\\neurotrack\\app\\tests\\adhd\\completion.tsx": {
-    "mtime": 1788705556.8882992,
-    "hash": "a83890a5117753e23c11a2820f4fc3ab"
+    "mtime": 1789815403.9555244,
+    "hash": "d93b6e99a206b5411b8c7a35d98e0f68"
   },
   "D:\\neurotrack\\app\\tests\\adhd\\intermediate.tsx": {
-    "mtime": 1788705702.7362163,
-    "hash": "b7b557d8c995583d5240810110d7a1fe"
+    "mtime": 1789806833.5323555,
+    "hash": "2a95c0eddca002a1a128d0a46881e5b7"
   },
   "D:\\neurotrack\\app\\tests\\adhd\\questionnaire.tsx": {
-    "mtime": 1788705720.1624553,
-    "hash": "26a87f4caacc26ab881ebb96874b8f22"
+    "mtime": 1789823160.8138838,
+    "hash": "6ef67eb4bb989ebad667bddceaa2c4b2"
   },
-  "D:\\neurotrack\\components\\ui\\Badge.tsx": {
-    "mtime": 1777043326.2609398,
-    "hash": "156084bccbdddcf9bc5f062d2c6b8e4c"
+  "D:\\neurotrack\\app\\tests\\adhd\\working-memory.tsx": {
+    "mtime": 1789823160.8144927,
+    "hash": "c1e56931f3f1b0736a0f1aa1e68667b6"
+  },
+  "D:\\neurotrack\\app\\tests\\asd\\completion.tsx": {
+    "mtime": 1789815392.8720772,
+    "hash": "cdf18a399597158516322d1aef4619ac"
+  },
+  "D:\\neurotrack\\app\\tests\\asd\\developmental-history.tsx": {
+    "mtime": 1789823160.8164992,
+    "hash": "a6f01322bb3046eb9788c361db102563"
+  },
+  "D:\\neurotrack\\app\\tests\\asd\\functioning-intro.tsx": {
+    "mtime": 1789823160.8164992,
+    "hash": "2e568f94b331a8166c4d6dbd1b79ec45"
+  },
+  "D:\\neurotrack\\app\\tests\\asd\\functioning.tsx": {
+    "mtime": 1789823160.8175075,
+    "hash": "7a26911d7f695e921009810c7b0a18cb"
+  },
+  "D:\\neurotrack\\app\\tests\\asd\\iasq-intro.tsx": {
+    "mtime": 1789823160.8175075,
+    "hash": "3a8f5735f488c4e3d96c28362427f3d4"
+  },
+  "D:\\neurotrack\\app\\tests\\asd\\questionnaire.tsx": {
+    "mtime": 1789823160.8185637,
+    "hash": "58343deb72758c6ee2f688ba477c4c08"
+  },
+  "D:\\neurotrack\\app\\tests\\dyslexia\\letter-sound.tsx": {
+    "mtime": 1789823160.8190813,
+    "hash": "0c34a9ff6cc3598125b93021109bcd8b"
+  },
+  "D:\\neurotrack\\app\\tests\\dyslexia\\nonword-decoding.tsx": {
+    "mtime": 1789823160.8190813,
+    "hash": "95c82eb0eed5df4060ce92d8b32fd4ae"
+  },
+  "D:\\neurotrack\\app\\tests\\dyslexia\\oral-reading-fluency.tsx": {
+    "mtime": 1789806833.7437751,
+    "hash": "2461059f781378bb9052b282e1187af0"
+  },
+  "D:\\neurotrack\\app\\tests\\dyslexia\\results.tsx": {
+    "mtime": 1789823160.821298,
+    "hash": "23785edbe7704e38f31894d50b007a8c"
+  },
+  "D:\\neurotrack\\app\\tests\\dyslexia\\sound-awareness.tsx": {
+    "mtime": 1789823160.821298,
+    "hash": "70586b39ef0a9b2d5b8a40ca11005cf2"
+  },
+  "D:\\neurotrack\\app\\tests\\dyslexia\\spelling.tsx": {
+    "mtime": 1789815427.6623285,
+    "hash": "74ed1131599cd8cbd9c51a3540147c6f"
+  },
+  "D:\\neurotrack\\app\\tests\\dyslexia\\word-reading.tsx": {
+    "mtime": 1789823160.822636,
+    "hash": "946c2f6b04eac101a7b5bc59b1f8068d"
   },
   "D:\\neurotrack\\components\\ui\\Button.tsx": {
     "mtime": 1777043326.2609398,
@@ -124,8 +180,8 @@
     "hash": "52234f89d80c0234dcc5e0b6384b173f"
   },
   "D:\\neurotrack\\components\\ui\\CustomTabBar.tsx": {
-    "mtime": 1777488170.271366,
-    "hash": "0536aa4ea4c6a54715d5ce63827da49b"
+    "mtime": 1789823614.5758095,
+    "hash": "616f98c8d79a62f467fdca54c2f43eff"
   },
   "D:\\neurotrack\\components\\ui\\ProgressBar.tsx": {
     "mtime": 1777043326.264035,
@@ -139,37 +195,77 @@
     "mtime": 1777738092.3449464,
     "hash": "fb61b950da4f24e85c5d0eaad4724498"
   },
+  "D:\\neurotrack\\constants\\ageBands.ts": {
+    "mtime": 1788863887.8472648,
+    "hash": "fc9bd15c8b978a2bcadb3c1ab2cfa3e5"
+  },
+  "D:\\neurotrack\\constants\\attentionTask.ts": {
+    "mtime": 1788863979.589284,
+    "hash": "f972c190925a82deeae8a1fa889f1a21"
+  },
   "D:\\neurotrack\\constants\\colors.ts": {
-    "mtime": 1777043326.2668834,
-    "hash": "b50a7f6f447cfc0fd07fd8fb1ff1bed3"
+    "mtime": 1789820024.6082308,
+    "hash": "3f1e508cb2b4e35ed7591a9b9180246f"
   },
   "D:\\neurotrack\\constants\\exercises.ts": {
     "mtime": 1777043326.2693403,
     "hash": "3832a93ef1070d0464d48fd36d7dd061"
   },
-  "D:\\neurotrack\\constants\\questions.ts": {
-    "mtime": 1777043326.2756286,
-    "hash": "49b8eb2e13cc9af85538bf69b9fe0a95"
+  "D:\\neurotrack\\constants\\iasqData.ts": {
+    "mtime": 1788935274.2725775,
+    "hash": "c1bb352794f1b0a7f2b446e98af11450"
   },
   "D:\\neurotrack\\constants\\swanData.ts": {
     "mtime": 1788705368.7296388,
     "hash": "0eb9b054a07bbee628621dd1cc084187"
   },
+  "D:\\neurotrack\\constants\\workingMemoryTask.ts": {
+    "mtime": 1788865149.758862,
+    "hash": "114669d225c5f784a0d8d2c60cc841de"
+  },
+  "D:\\neurotrack\\constants\\dyslexia\\aser.ts": {
+    "mtime": 1789563290.2340353,
+    "hash": "08cc560752ddb14a0f15b843bcda546f"
+  },
+  "D:\\neurotrack\\constants\\dyslexia\\egra.ts": {
+    "mtime": 1789624612.2298832,
+    "hash": "78cb0e3f8e88124abf6c263a96635267"
+  },
+  "D:\\neurotrack\\constants\\dyslexia\\nonword.ts": {
+    "mtime": 1789656540.1210573,
+    "hash": "78a2347b67426585fe7a757719bbb246"
+  },
+  "D:\\neurotrack\\constants\\dyslexia\\orf.ts": {
+    "mtime": 1789643172.9514744,
+    "hash": "10977936349f2f78eaffbd679da028d1"
+  },
+  "D:\\neurotrack\\constants\\dyslexia\\spelling.ts": {
+    "mtime": 1789670020.8867283,
+    "hash": "42593404d4b92b43bb6773be90d20673"
+  },
   "D:\\neurotrack\\hooks\\useAuth.ts": {
-    "mtime": 1777043326.2782097,
-    "hash": "61a93a1bb4b38fdf1354e2acce00498e"
+    "mtime": 1789975270.0067537,
+    "hash": "d0658fddc3cd26281056f27145c42b32"
+  },
+  "D:\\neurotrack\\services\\dyslexiaGuidance.ts": {
+    "mtime": 1789732868.1304162,
+    "hash": "6d5ff44db97cf85df1083702d3f3214f"
   },
   "D:\\neurotrack\\services\\gemini.ts": {
     "mtime": 1785916576.2569814,
     "hash": "ff30c01e2f3e4d6d95cdade87187c5f8"
   },
   "D:\\neurotrack\\services\\firebase\\assessment.ts": {
-    "mtime": 1788705423.6955316,
-    "hash": "a179358d6b75d3a1e11f734663f6520d"
+    "mtime": 1789150248.6856549,
+    "hash": "c51584dbbf58086a0b72281942217175"
   },
   "D:\\neurotrack\\services\\firebase\\auth.ts": {
     "mtime": 1786703349.1339316,
     "hash": "c583d9ec7b453ce42eb5695f135ac57c"
+  },
+  "D:\\neurotrack\\services\\firebase\\dyslexiaAssessment.ts": {
+    "mtime": 1789731863.8719306,
+    "hash": "29430f2d2d42efdcbcc7b73dd7ba1dc1"
   },
   "D:\\neurotrack\\services\\firebase\\firestore.ts": {
     "mtime": 1785917423.0652378,
@@ -179,33 +275,61 @@
     "mtime": 1785916658.6926115,
     "hash": "7849a24dbc4124d09d2e835d00c26b04"
   },
-  "D:\\neurotrack\\services\\scoring\\adhd.ts": {
-    "mtime": 1785916576.2569814,
-    "hash": "75bfd96931a59ffab94d542939be3ead"
-  },
-  "D:\\neurotrack\\services\\scoring\\asd.ts": {
-    "mtime": 1785916576.2569814,
-    "hash": "a6561d64c2fc19c7b718313e6edffd63"
-  },
   "D:\\neurotrack\\services\\scoring\\dysgraphia.ts": {
-    "mtime": 1785916576.258998,
-    "hash": "9f872ddb9795f6b20959b0483f937853"
-  },
-  "D:\\neurotrack\\services\\scoring\\dyslexia.ts": {
-    "mtime": 1785916576.258998,
-    "hash": "78a895fd561d8891aaa6bc485dafa8a4"
+    "mtime": 1789975270.076012,
+    "hash": "49b0270c5ee980f0bbee560ee13acab8"
   },
   "D:\\neurotrack\\store\\useAppStore.ts": {
     "mtime": 1785916576.3644524,
     "hash": "082bdd6fe23cd62cb2f14ee94a30e1b2"
   },
   "D:\\neurotrack\\types\\index.ts": {
-    "mtime": 1785916576.3650126,
-    "hash": "a00be22edd8046fd7a7e155943a6cb1e"
+    "mtime": 1789975270.115831,
+    "hash": "824594be17ed725daecde8878e95c204"
+  },
+  "D:\\neurotrack\\Correct order.txt": {
+    "mtime": 1789324258.202388,
+    "hash": "c56a85b49a9282f110c57a3ae1c9bbb7"
+  },
+  "D:\\neurotrack\\design.md": {
+    "mtime": 1789819212.5309072,
+    "hash": "628fbcc9e2c65530e8c00d5a0d7f8726"
   },
   "D:\\neurotrack\\README.md": {
     "mtime": 1777043326.163936,
     "hash": "b472a4eb182b09db81e089527892737a"
+  },
+  "D:\\neurotrack\\temp_egra_pdf.txt": {
+    "mtime": 1789638879.4249775,
+    "hash": "a6ee593bed4393a913a107a6f4327811"
+  },
+  "D:\\neurotrack\\temp_fp45.txt": {
+    "mtime": 1789638727.8480616,
+    "hash": "55a8f38421093b09d32d36b607812e03"
+  },
+  "D:\\neurotrack\\temp_fp45_clean.txt": {
+    "mtime": 1789638781.9201128,
+    "hash": "615ddb1b6f5f6a00671da7d07b23472f"
+  },
+  "D:\\neurotrack\\temp_fp45_utf8.txt": {
+    "mtime": 1789638758.2193127,
+    "hash": "31ac481e6728a9611a223f48124f3592"
+  },
+  "D:\\neurotrack\\temp_fp68.txt": {
+    "mtime": 1789638737.0986738,
+    "hash": "dc017e310e37d130d6e60d527202da83"
+  },
+  "D:\\neurotrack\\temp_fp68_clean.txt": {
+    "mtime": 1789638790.7908986,
+    "hash": "6ec386630b4c32b26ac09ee7bae76324"
+  },
+  "D:\\neurotrack\\temp_fp68_utf8.txt": {
+    "mtime": 1789638766.4844563,
+    "hash": "dcfe8352c6fba92157b17b27c791b9c6"
+  },
+  "D:\\neurotrack\\temp_m0108_pdf.txt": {
+    "mtime": 1789638935.4703033,
+    "hash": "8586ffddd07460f2c87f7b74147ae9ca"
   },
   "D:\\neurotrack\\docs\\adhd\\SWAN_Parent_Teacher_2024.pdf": {
     "mtime": 1788702101.441159,
@@ -215,28 +339,228 @@
     "mtime": 1788701769.072829,
     "hash": "a25b61a249814c07248e7c3342efcdcd"
   },
-  "D:\\neurotrack\\assets\\android-icon-background.png": {
-    "mtime": 1777043326.188587,
-    "hash": "2d65569cc0e2afdcea0af9f9902d4173"
+  "D:\\neurotrack\\docs\\asd\\iasq_validation_chakraborty_et_al_2021.pdf": {
+    "mtime": 1788930268.102125,
+    "hash": "fb4c6e8ce69077e9d726970b29ec3cd7"
   },
-  "D:\\neurotrack\\assets\\android-icon-foreground.png": {
-    "mtime": 1777043326.1890953,
-    "hash": "72e71a9c846c6aa4ae32476641a00e18"
+  "D:\\neurotrack\\docs\\dyslexia\\Cooper_2026_Spelling_Supplementary_Materials.pdf": {
+    "mtime": 1789662764.6754062,
+    "hash": "3d6d70bd7992ad85dd4983ebbb33f173"
+  },
+  "D:\\neurotrack\\docs\\dyslexia\\Do-It-Yourself-ASER-DIYA-English-Final_2023.pdf": {
+    "mtime": 1789561250.191471,
+    "hash": "a3705bf973de150eba2e0ccc4559b354"
+  },
+  "D:\\neurotrack\\docs\\dyslexia\\EGRA_Toolkit_Second_Edition.pdf": {
+    "mtime": 1789293637.85484,
+    "hash": "02bb34e9dab0f819f5ecec8df8bd248a"
+  },
+  "D:\\neurotrack\\docs\\dyslexia\\English_ASER-2018.pdf": {
+    "mtime": 1789561207.2191446,
+    "hash": "0e476a2d5310f0c41ed49242108efbca"
+  },
+  "D:\\neurotrack\\docs\\dyslexia\\M0108_Community-Data-Driven-Decision-Making.pdf": {
+    "mtime": 1789567744.146266,
+    "hash": "fc6d4e25ed91de2f121097bce0b63e9b"
   },
   "D:\\neurotrack\\assets\\android-icon-monochrome.png": {
     "mtime": 1777043326.1911094,
     "hash": "1e097dab989759fc0b69440092ca22cd"
   },
-  "D:\\neurotrack\\assets\\favicon.png": {
-    "mtime": 1777043326.192646,
-    "hash": "d9f444efbdfbe7931aa93beada07318a"
+  "D:\\neurotrack\\assets\\images\\app_logo_reference_on_mobile.png": {
+    "mtime": 1789815041.4322815,
+    "hash": "6d4ed8707578092d0eb7d0770b006d92"
   },
-  "D:\\neurotrack\\assets\\icon.png": {
-    "mtime": 1777043326.1976855,
-    "hash": "cb975bba2216ce10a60e6c0ffe9941a2"
+  "D:\\neurotrack\\assets\\images\\logo_references.png": {
+    "mtime": 1789802610.6795173,
+    "hash": "3fc99a9adbe01b907f0d4006d51c0ea1"
   },
-  "D:\\neurotrack\\assets\\splash-icon.png": {
-    "mtime": 1777043326.1990657,
-    "hash": "97dae5a0e62ad8551d8a31897b425e63"
+  "D:\\neurotrack\\assets\\images\\neurotrack-home-hero.png": {
+    "mtime": 1789799855.0464616,
+    "hash": "91fa562540f1fdca5d68dfc6be989cb0"
+  },
+  "D:\\neurotrack\\assets\\images\\neurotrack_logo.png": {
+    "mtime": 1789814777.761839,
+    "hash": "8d304ba5d925025a2caaaa3cd19bc8bc"
+  },
+  "D:\\neurotrack\\assets\\images\\neurotrack_splashscreen_reference.png": {
+    "mtime": 1789805809.2190886,
+    "hash": "40e0a814e8203dad24716e9e947662ca"
+  },
+  "D:\\neurotrack\\assets\\images\\branding\\adaptive-icon-foreground.png": {
+    "mtime": 1789821746.6808383,
+    "hash": "5f56a432c92ca55ad11e9eee641184d9"
+  },
+  "D:\\neurotrack\\assets\\images\\branding\\app-icon.png": {
+    "mtime": 1789821746.0529673,
+    "hash": "132dae8d0e2b3058733f39e40bf11545"
+  },
+  "D:\\neurotrack\\assets\\images\\branding\\favicon.png": {
+    "mtime": 1789821241.4340665,
+    "hash": "531c4188d9d2335ec57387b855324686"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\letter-sound\\m_sound.mp3": {
+    "mtime": 1789384549.9479587,
+    "hash": "3e93cac65307e5a9da9416f06c330080"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\letter-sound\\s_sound.mp3": {
+    "mtime": 1789384554.9408658,
+    "hash": "12f6413469e29a2176be4aa3af19e51b"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\letter-sound\\t_sound.mp3": {
+    "mtime": 1789384457.5198581,
+    "hash": "8b5b2e7ac61504dd7037fef356b16b5c"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\nonword decoding\\bremish.mp3": {
+    "mtime": 1789655748.8705387,
+    "hash": "37b5264ec54c56ea8915808b21303dec"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\nonword decoding\\dif.mp3": {
+    "mtime": 1789655308.8570566,
+    "hash": "479756972ea8b84fe4fab4b8dad5236b"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\nonword decoding\\drim.mp3": {
+    "mtime": 1789655596.405732,
+    "hash": "50adcb66cc545e024ed496263bbfd59c"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\nonword decoding\\mab.mp3": {
+    "mtime": 1789655308.8570566,
+    "hash": "e7b2a9c825cd4e4ec55561cd29ef9fc6"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\nonword decoding\\navlet.mp3": {
+    "mtime": 1789655596.4377844,
+    "hash": "f0e4ea0389d889c9268b29251b5d7044"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\nonword decoding\\nustation.mp3": {
+    "mtime": 1789655748.9067814,
+    "hash": "8e57317662dd1e003cc687fcd54c1827"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\nonword decoding\\plavical.mp3": {
+    "mtime": 1789655748.8960416,
+    "hash": "1a4b62b30307cf862ac88c0a10c92c21"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\nonword decoding\\ut.mp3": {
+    "mtime": 1789655308.8262053,
+    "hash": "0adaa560d503691f664229b2f51a6720"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\nonword decoding\\zemp.mp3": {
+    "mtime": 1789655596.405732,
+    "hash": "e5576b24f2ab6e7ee29e0648dd9f6f5d"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\achieve.mp3": {
+    "mtime": 1789669455.8805823,
+    "hash": "ba68468eea4ad6c89782e2740c87c69d"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\Bargain.mp3": {
+    "mtime": 1789669455.885906,
+    "hash": "e9b85a2527938d2e104f570dc80075a1"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\bruise.mp3": {
+    "mtime": 1789669455.8915691,
+    "hash": "087798414004c755cb02050852a0ba09"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\certain.mp3": {
+    "mtime": 1789669455.8915691,
+    "hash": "465121af46310d40760e21e830b1b2b2"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\definite.mp3": {
+    "mtime": 1789669455.90627,
+    "hash": "db277ec9856613a3b3a44e0afde03c33"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\difficult2.mp3": {
+    "mtime": 1789669455.908979,
+    "hash": "aae944d9653da9ee8a6ae937044523a0"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\especially.mp3": {
+    "mtime": 1789669455.908979,
+    "hash": "7f7e52731413ae7928fa69847e449c5d"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\familiar.mp3": {
+    "mtime": 1789669455.9201314,
+    "hash": "7a116174a1e5b52f1a54d16ae36cd62b"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\forward.mp3": {
+    "mtime": 1789669455.9231088,
+    "hash": "f301fc4d5ff2a04a2c910b4da16fd0e4"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\guard.mp3": {
+    "mtime": 1789669455.9283457,
+    "hash": "ae2e3903835c4abc59ea4ee9aee0072e"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\heart.mp3": {
+    "mtime": 1789669455.9283457,
+    "hash": "42c812dad154b57ee5cd5ad349b99f69"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\Immediately.mp3": {
+    "mtime": 1789669455.9422631,
+    "hash": "f9906d0ea733ce922c2cc89546c91f87"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\knowledge.mp3": {
+    "mtime": 1789669455.9457276,
+    "hash": "5586e2c834df6a564368aaa458ee7dc0"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\learn.mp3": {
+    "mtime": 1789669455.9526656,
+    "hash": "facb3b4ef654c42d5641549a4de558e9"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\library2.mp3": {
+    "mtime": 1789669455.954686,
+    "hash": "9b2e5049ba0fa321bacd35f857f2ae58"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\naughty.mp3": {
+    "mtime": 1789669455.9624326,
+    "hash": "6bf69883f6aaae9c20a414a84f0450aa"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\necessary.mp3": {
+    "mtime": 1789669455.9703739,
+    "hash": "1d9ea6a19b9dffab19233cc4639e7afe"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\Persuade.mp3": {
+    "mtime": 1789669455.9731302,
+    "hash": "7beb60b5a1654934c4e4839e9f28defc"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\pressure.mp3": {
+    "mtime": 1789669455.9731302,
+    "hash": "07f0453adde4a5d2f51da91a445a1899"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\privilege.mp3": {
+    "mtime": 1789669455.9861646,
+    "hash": "ed3f5fbd0f3b5280b101ddbf3abeb593"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\relevant.mp3": {
+    "mtime": 1789669455.989828,
+    "hash": "1d7da2760f16f38853380c02a1c04e2a"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\restaurant.mp3": {
+    "mtime": 1789669455.989828,
+    "hash": "88979d5da8c165de0eca8c9582257cbb"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\separate.mp3": {
+    "mtime": 1789669456.0020492,
+    "hash": "a7be6a0dc7f63fb3fc3237b39436b05d"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\soldier.mp3": {
+    "mtime": 1789669456.0020492,
+    "hash": "cbf8020ff0c8c10cfbf5580668e80069"
+  },
+  "D:\\neurotrack\\assets\\audio\\dyslexia\\spelling\\spelling-instructions.mp3": {
+    "mtime": 1789669456.0020492,
+    "hash": "7b01178566fc699286f552bb2e728f11"
+  },
+  "D:\\neurotrack\\assets\\sounds\\attention-bg-music.mp3": {
+    "mtime": 1788794322.3526833,
+    "hash": "68893a8a7a03b20b077cbccce641f07e"
+  },
+  "D:\\neurotrack\\assets\\sounds\\moon-wait.wav": {
+    "mtime": 1788787220.3035285,
+    "hash": "798047879096326520a0fd12b182a399"
+  },
+  "D:\\neurotrack\\assets\\sounds\\star-pop.mp3": {
+    "mtime": 1788797902.7795148,
+    "hash": "a63430307fa6be55c5281c1b548bb97e"
+  },
+  "D:\\neurotrack\\assets\\sounds\\working-memory-bg-music.mp3": {
+    "mtime": 1788859541.2239728,
+    "hash": "e456c62ebb324b712fadf0a2da11c411"
   }
 }

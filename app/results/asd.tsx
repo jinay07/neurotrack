@@ -124,7 +124,7 @@ export default function ASDResultScreen() {
   const outcomeColor = pos ? AMBER : GREEN;
   const outcomeBg   = pos ? AMBER_BG : GREEN_BG;
   const outcomeIcon  = pos ? 'alert-circle' : 'checkmark-circle';
-  const outcomeLabel = pos ? 'Further Evaluation Recommended' : 'Screening Threshold Not Met';
+  const outcomeLabel = pos ? 'Evaluation Recommended' : 'No Concerns Detected';
   const outcomeBody  = pos
     ? 'Your responses met the IASQ screening threshold. A comprehensive developmental evaluation by a qualified healthcare professional is recommended.'
     : 'Your responses did not meet the IASQ screening threshold for recommending further autism evaluation at this time.';
@@ -194,11 +194,11 @@ export default function ASDResultScreen() {
           {/* Status */}
           <View style={s.scoreBlock}>
             <View style={s.scoreValueWrap}>
-              <Text style={[s.scoreMain, { color: outcomeColor }]}>
-                {pos ? 'MET' : 'NOT MET'}
+              <Text style={[s.scoreMain, { color: outcomeColor, fontSize: 18, textAlign: 'center' }]} numberOfLines={2}>
+                {pos ? 'EVALUATION\nRECOMMENDED' : 'NO\nCONCERNS'}
               </Text>
             </View>
-            <Text style={s.scoreLabel}>Threshold</Text>
+            <Text style={s.scoreLabel}>Outcome</Text>
           </View>
 
         </Animated.View>
@@ -218,7 +218,7 @@ export default function ASDResultScreen() {
               : 'Unknown'}
           />
           <LabRow label="Questions Completed" value="10 / 10" />
-          <LabRow label="Outcome" value={pos ? 'Threshold Met' : 'Threshold Not Met'} accent={outcomeColor} />
+          <LabRow label="Outcome" value={pos ? 'Evaluation Recommended' : 'No Concerns Detected'} accent={outcomeColor} />
           <LabRow label="Source" value={result.instrument?.source || 'Chakraborty et al., 2021'} />
           <LabRow label="Licence" value={result.instrument?.license || 'CC0 Public Domain'} last />
         </Animated.View>
