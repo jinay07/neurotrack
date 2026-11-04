@@ -2,8 +2,8 @@ import { useRef, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
-import { StatusBar } from 'react-native';
+
+import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function CompletionScreen() {
@@ -27,7 +27,7 @@ export default function CompletionScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: '#FFFFFF', paddingTop: insets.top }}>
-      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
+      <StatusBar style="dark" />
 
       <View style={styles.centerContent}>
         <Animated.View style={{ transform: [{ scale: iconAnim }], marginBottom: 28 }}>

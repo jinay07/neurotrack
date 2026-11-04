@@ -23,7 +23,7 @@ export default function TestsScreen() {
   const insets = useSafeAreaInsets();
   const { profile, currentChildId, setCurrentChildId } = useAppStore();
 
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<any>(null);
   const cardLayouts = useRef<Record<string, number>>({});
 
   const [showChildModal, setShowChildModal] = useState(false);

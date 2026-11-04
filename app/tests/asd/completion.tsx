@@ -4,8 +4,8 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useAppStore } from '../../../store/useAppStore';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../../../services/firebase/init';
-import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
-import { StatusBar } from 'react-native';
+
+import { StatusBar } from 'expo-status-bar';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { AsdIasqResult } from '../../../types';
@@ -84,7 +84,7 @@ export default function ASDCompletionScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      <StatusBar style="light" />
       <Animated.View entering={FadeInDown.duration(600).springify()} style={styles.content}>
         <View style={styles.iconContainer}>
           <Ionicons name="checkmark-done" size={64} color="#FFFFFF" />

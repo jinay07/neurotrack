@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Text, TextInput, Platform, StatusBar as RNStatusBar } from 'react-native';
+import { Text, TextInput, Platform, StatusBar as RNStatusBar, LogBox } from 'react-native';
 import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
 import {
@@ -17,6 +17,10 @@ import { Colors } from '../constants/colors';
 import { useAssets } from 'expo-asset';
 
 SplashScreen.preventAutoHideAsync();
+
+LogBox.ignoreLogs([
+  '[Reanimated] Dependencies should only be used on the web',
+]);
 
 // ── Android text-clipping fix ─────────────────────────────────────────────────
 // On Android, custom fonts (like Nunito) add extra internal padding that causes
@@ -56,8 +60,8 @@ export default function RootLayout() {
   useEffect(() => {
     // Splash screen hiding is now handled by app/index.tsx to ensure seamless transition
     if (Platform.OS === 'android') {
-      RNStatusBar.setTranslucent(true);
-      RNStatusBar.setBackgroundColor('transparent');
+      (RNStatusBar as any).setTranslucent?.(true);
+      (RNStatusBar as any).setBackgroundColor?.('transparent');
     }
   }, [fontsLoaded, assetsLoaded]);
 

@@ -11,7 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
-import { StatusBar } from 'react-native';
+
 import Animated, { FadeIn, FadeInDown, FadeOut } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
@@ -521,7 +521,7 @@ export default function SpellingScreen() {
   if (screen === 'completed') {
     return (
       <View style={{ flex: 1, backgroundColor: '#196450', alignItems: 'center', justifyContent: 'center' }}>
-        <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+        <ExpoStatusBar style="light" />
         <Animated.View entering={FadeInDown.duration(600).springify()} style={{ width: '100%', alignItems: 'center', paddingHorizontal: 32 }}>
           <View style={{
             width: 100, height: 100, borderRadius: 50,

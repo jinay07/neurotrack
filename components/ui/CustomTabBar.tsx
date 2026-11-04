@@ -6,7 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { AddSheetOverlay } from '../../app/(tabs)/add';
 
-export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
+export function CustomTabBar(props: any) {
+  const { state, descriptors, navigation, emitter, navigateToTab } = props;
   const activeRoute = state.routes[state.index]?.name;
   if (activeRoute === 'streaks') return null;
 
@@ -26,19 +27,23 @@ export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarPro
     const isFocused = state.index === index;
 
     const onPress = () => {
-      const event = navigation.emit({
+      const event = (emitter || navigation)?.emit({
         type: 'tabPress',
         target: route.key,
         canPreventDefault: true,
       });
 
-      if (!isFocused && !event.defaultPrevented) {
-        navigation.navigate(route.name, route.params);
+      if (!isFocused && !event?.defaultPrevented) {
+        if (navigateToTab) {
+          navigateToTab(route.key);
+        } else if (navigation?.navigate) {
+          navigation.navigate(route.name, route.params);
+        }
       }
     };
 
     const onLongPress = () => {
-      navigation.emit({
+      (emitter || navigation)?.emit({
         type: 'tabLongPress',
         target: route.key,
       });
@@ -99,7 +104,7 @@ export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarPro
   );
 
   // Filter out the 'add' route if it still exists in the state
-  const sideRoutes = state.routes.filter(r => r.name !== 'add');
+  const sideRoutes = state.routes.filter((r: any) => r.name !== 'add');
   const leftTabs = sideRoutes.slice(0, 2);
   const rightTabs = sideRoutes.slice(2);
 
@@ -124,9 +129,9 @@ export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarPro
         pointerEvents="box-none"
       >
         <View style={styles.tabBar}>
-          {leftTabs.map((route) => renderTab(route, state.routes.indexOf(route)))}
+          {leftTabs.map((route: any) => renderTab(route, state.routes.indexOf(route)))}
           {renderAddButton()}
-          {rightTabs.map((route) => renderTab(route, state.routes.indexOf(route)))}
+          {rightTabs.map((route: any) => renderTab(route, state.routes.indexOf(route)))}
         </View>
       </View>
     </>

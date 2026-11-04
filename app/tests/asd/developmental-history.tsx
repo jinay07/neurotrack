@@ -105,7 +105,7 @@ export default function DevelopmentalHistoryScreen() {
   
   const optionAnims = useRef(Array(15).fill(0).map(() => new Animated.Value(0))).current;
   const optionScales = useOptionScaleAnims();
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<any>(null);
 
   const animateIn = (fromRight = true) => {
     const dir = fromRight ? 48 : -48;
